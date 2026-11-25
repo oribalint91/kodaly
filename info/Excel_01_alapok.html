@@ -7,47 +7,67 @@
  <link rel='stylesheet' href='../style.css?v=4'>
  <script type='text/javascript' src='../script.js?v=4'></script>
  <style>
-   
+   /* lépésről lépésre feladatok: minden lépés külön sorban, kis térközzel */
+   ol.lepesek li { margin-bottom: 6px; }
+   /* "Mi történt?" magyarázó dobozok */
+   .mi-tortent { margin-top: 10px; padding: 8px 10px; border-radius: 5px; }
+   /* ebbe az oszlopba dolgozunk – jelző a részek elején */
+   .oszlop-jelzo { display: inline-block; font-size: 0.85em; font-weight: bold; padding: 2px 8px; border-radius: 10px; background: var(--intro-bg); border: 1px solid var(--secondary); margin-bottom: 6px; }
+   /* billentyűkombinációk ne törjenek szét */
+   .gomb { white-space: nowrap; }
  </style>
 </head>
 <body >
 
  <h2>Excel: alapok</h2>
- <p class='intro'>Ebben a dokumentumban megismerkedünk az Ofice táblázatkezelő programjának, az Excelnek az alapjaival. Ha már foglalkoztál vele és csak átismételnéd, akkor haladhatsz gyorsabban a haladóknak szóló részekkel!
+ <p class='intro'>Ebben a gyakorlatban megismerkedünk az Office táblázatkezelő programjának, az <b>Excelnek</b> az alapjaival. Ha már dolgoztál vele, akkor most egy könnyű ismétlés lesz ez számodra. Nyiss meg egy <b>üres munkafüzetet</b>, és végig <b>ugyanabban</b> dolgozz, mert a későbbi feladatok a korábban beírt adatokra építenek!
+ <br>Ha már jól megy az összes alap feladat, a 💡-vel jelölt, lila keretes részeket is nézd meg – ezek a haladóknak szólnak. (A haladó itt most azt jelenti, aki már legalább egyszer foglalkozott a programmal, tehát, ha kérdés: igen, te haladó vagy.)
  <br>Egy kis segítség: ha <span class='ia' data-target='pelda' data-tipus='toggle'>így formázott részt látsz</span>, arra rákattintva extra magyarázat vagy kép jelenik meg.</p>
- <div class='lenyilo-tartalom' id='pelda'>Ez most csak egy példa tartalom, de máskor értelmes dolgokat találhatsz itt, pl. segítséget, ha nem értesz valamit teljesen.</div>
-   
+ <div class='lenyilo-tartalom' id='pelda'>Így! 🙂 Az egérmutatóknál például ezekre kattintva láthatod, hogyan néz ki az adott mutató.</div>
+
  <!-- témakör kártyája -->
  <div class='task-card'>
-   <h3>A program rövid bemutatása</h3>
-   
+   <h3>1. A program rövid bemutatása</h3>
+
    <div class='bemutatas'>
-      Táblázatkezelőt azért használunk, hogy adatokat rendben tarthassunk és azokkal elemző művleteket végezzünk. Egyrészt <b>jól átlátható</b>, ha táblázatosan jelenítünk meg adatokat, az összefüggéseket hamar meg lehet látni. Másrészt, mint majd látjuk, így könnyen adhatjuk pl. össze vagy átlagolhatjuk ki az egy sorban vagy oszlopban levő adatokat. Nagy előnye, hogy így nem kell minden számolást soronként elvégezni, mert a program könnyen elvégzi azt a teljes táblázatban.
+      Táblázatkezelőt azért használunk, hogy <b>rendben tartsuk az adatokat</b>, és <b>számolásokat</b> végezzünk velük.
+      <br>• A táblázatosan megjelenített adatok <b>jól átláthatók</b>, az összefüggések hamar észrevehetők.
+      <br>• Egy sor vagy oszlop adatait könnyen összeadhatjuk vagy átlagolhatjuk, és <b>nem kell minden számolást soronként elvégezni</b>: elég egyszer megmutatni a programnak, a többit ő számolja ki.
    </div>
-   
+
    <details>
      <summary>Alapfogalmak</summary>
-     <p>Nyisd meg a programot és válaszd az üres munkafüzet lehetőséget! Ebből már tudod is az egyik alapfogalmat: a fájlt, amibe dolgozunk, <b>Munkafüzetnek</b> hívjuk.
-    <br>A munkafüzeteken belül készíthetünk több lapot. Excelben ezeket az ablak alján lehet állítani, a bal oldalon. Egy-egy ilyen lapot <b>Munkalapnak</b> hívunk.</p>
-    <p>A munkalapokat sok-sok <b>cella</b> alkotja. Ezekbe lehet beírni az adatokat és a képleteket. A cellák <b>oszlopokba és sorokba</b> rendeződnek. Az oszlopokat (alapbeállítás szerint) <b>betűvel (vagy betűkkel)</b>, a sorokat pedig <b>számokkal</b> jelöljük. Egy cellára mindig <b>BetűSzám</b> formában hivatkozhatunk. Tehát, ha a bal felső sarokban levő celláról szeretnék beszélni, akkor azt mondhatom, hogy  az <b>A1</b> cella, az alatta levőnél pedig, hogy az <b>A2</b> cella stb.</p>
+     <p>Nyisd meg a programot, és válaszd az <b>Üres munkafüzet</b> lehetőséget!</p>
+     <ul>
+       <li><b>Munkafüzet</b>: maga a fájl, amibe dolgozunk.</li>
+       <li><b>Munkalap</b>: egy munkafüzeten belül több lap is lehet. Ezeket az ablak alján, bal oldalon látod és váltogathatod.</li>
+       <li><b>Cella</b>: a munkalap egy „kockája”. Ide írjuk az adatokat és a képleteket.</li>
+       <li>A cellák <b>oszlopokba</b> és <b>sorokba</b> rendeződnek. Az oszlopokat <b>betűvel</b> (A, B, C …), a sorokat <b>számmal</b> (1, 2, 3 …) jelöljük.</li>
+     </ul>
+     <p class='kiemeles'>Egy cellára mindig <b>BetűSzám</b> formában hivatkozunk: a bal felső cella az <b>A1</b>, az alatta levő az <b>A2</b>, a mellette levő a <b>B1</b>.</p>
    </details>
 
    <details>
     <summary>Navigáció a programban</summary>
-    <p>A munkalapokon tudsz egérrel és billentyűzettel is navigálni. Egérrel kattintva és a görgővel is dolgozhatsz; az egérmutatók jelentését a következő pontban látod. A nyílbillentyűkkel értelem szerint lehet navigálni a munkalapon. Ha a <span class="gomb">Shift</span> gombot nyomva tartod, akkor több egymással összeérő cellát jelölhetsz ki téglalapalakban. Ha nyomba tartod a <span class="gomb">ctrl</span> gombot és úgy nyomod meg az egyik nyilat, akkor a kijelölés a legutolsó/legelső olyan cellába ugrik, amelyikben van adat. Ha nincs ilyen, akkor a táblázat legelejére vagy legvégére ugrik. Nem kell tehát percekig nyomni a lefelé nyilat, <span class="gomb">ctrl + ↓</span>-lal rögtön megnézheted, hogy meddig tart a munkalap.
-    </p>
+    <p>A munkalapon egérrel (kattintás, görgetés) és billentyűzettel is mozoghatsz:</p>
+    <ul>
+      <li><span class="gomb">↑</span> <span class="gomb">↓</span> <span class="gomb">←</span> <span class="gomb">→</span> – egy cellát lépsz a nyíl irányába.</li>
+      <li><span class="gomb">Shift + nyíl</span> – több, egymás melletti cellát jelölsz ki téglalap alakban.</li>
+      <li><span class="gomb">Ctrl + nyíl</span> – az adott irányban az utolsó (vagy első) olyan cellára ugrasz, amelyikben van adat. Ha nincs ilyen, a munkalap legszélére ugrasz.</li>
+    </ul>
+    <p class='enyhe-kiemeles mi-tortent'>💡 Nem kell tehát percekig nyomni a lefelé nyilat: a <span class="gomb">Ctrl + ↓</span> rögtön megmutatja, meddig tartanak az adatok.</p>
    </details>
-   
+
    <details>
        <summary>Az egérmutatók jelentése</summary>
-       <p>Excelben nagyon fontos tudni, hogy melyik egérmutató mit csinál, mert minden kattintás mást és mást csinálhat eszerint.</p>
+       <p>Excelben <b>nagyon fontos figyelni, milyen az egérmutató</b>, mert attól függ, mit csinál a kattintás! Kattints a kiemelt szavakra, hogy lásd, hogyan néz ki az adott mutató.</p>
        <ul>
-        <li>A <span class="ia" data-target="kijeloles" data-tipus="modal">fehér kereszt alakú</span> egérmutató az általános. Ha ezt látod és kattintasz, akkor ki fogsz jelölni valamit. Mindegy, hogy már van-e valami kijelölve, ez mindig kijelöl cellákat. Amíg nyomva tartod az egér gombját, addig kijelölsz, tehát több cellát is ki tudsz jelölni egy blokkban. <br>
-        <div class="extra">Ha több részt jelölnél ki, de ezek nem egymás mellett vannak, akkor tartsd nyomva a <span class="gomb">ctrl</span> gombot, miközben kattintgatsz!</div></li>
-        <li>A <span class="ia" data-target="athelyez" data-tipus="modal">nyilas végű kereszt</span> mindig áthelyezi az aktuális kijelölést. Figyelj, hogy ha olyan helyre húzod, ahol már vannak adatok, akkor felülírod azokat!</li>
-        <li>A fekete nyíl alakú egérmutatókkal <span class="ia" data-target="sor" data-tipus="modal">teljes sorokat</span> vagy <span class="ia" data-target="oszlop" data-tipus="modal">teljes oszlopokat</span> jelölhetsz ki. Ha nyomva tartod az egér gombját, akkor egyszerre többet is kijelölhetsz.</li>
-        <li>Ezekkel az egérmutatókkal az <span class="ia" data-target="oszlop_meret" data-tipus="modal">oszlopokat</span> és a <span class="ia" data-target="sor_meret" data-tipus="modal">sorokat</span> tudod átméretezni.</li>
-        <li>Talán a legfontosabb a <span class="ia" data-target="fekete" data-tipus="modal">fekete kereszt alakú</span> egérmutató, amellyel <b>kiterjesztheted a tartalmat</b>. Erről lent írok bővebben, most csak annyit, hogy mindig <b>az aktuális kijelölés jobb alsó sarkába</b> kell vinni az egérmutatót, hogy elérd.</li>
+        <li><b>Kijelölés:</b> a <span class="ia" data-target="kijeloles" data-tipus="modal">vastag fehér kereszt</span> az általános mutató. Ezzel mindig cellákat jelölsz ki. Ha nyomva tartod az egérgombot, egyszerre több cellát is kijelölhetsz.
+        <div class="extra">Ha nem egymás melletti részeket jelölnél ki, tartsd nyomva a <span class="gomb">Ctrl</span> gombot, miközben kattintasz!</div></li>
+        <li><b>Áthelyezés:</b> a <span class="ia" data-target="athelyez" data-tipus="modal">négy nyilas kereszt</span> (a kijelölés szélén jelenik meg) áthelyezi a kijelölt cellákat. <b>Vigyázz:</b> ha olyan helyre húzod, ahol már vannak adatok, felülírod őket!</li>
+        <li><b>Teljes sor / oszlop kijelölése:</b> a sor- vagy oszlopfejléc fölött megjelenő fekete nyíllal <span class="ia" data-target="sor" data-tipus="modal">teljes sorokat</span> vagy <span class="ia" data-target="oszlop" data-tipus="modal">teljes oszlopokat</span> jelölhetsz ki.</li>
+        <li><b>Átméretezés:</b> a fejlécek határán megjelenő kétirányú nyíllal az <span class="ia" data-target="oszlop_meret" data-tipus="modal">oszlopok szélességét</span> és a <span class="ia" data-target="sor_meret" data-tipus="modal">sorok magasságát</span> állíthatod.</li>
+        <li><b>Kiterjesztés – a legfontosabb!</b> A <span class="ia" data-target="fekete" data-tipus="modal">vékony fekete kereszt</span> akkor jelenik meg, ha az egeret <b>a kijelölés jobb alsó sarkában levő kis négyzetre</b> viszed. Ezzel <b>kiterjesztheted a tartalmat</b> a szomszédos cellákra (lásd lent).</li>
        </ul>
     </details>
 
@@ -60,102 +80,195 @@
     <div class="rejtett-kep" id="fekete"><img src="kepek/excel-extend-fill-data-mouse-pointer.jpg" alt="A kép forrása: omnisecu.com (2026. 11. 06.)"></div>
 
     <details>
-     <summary>
-         Adatok beírása
-     </summary>
-     <p>A legegyszerűbb, hogy írhatsz be szöveget és számot. A program a formázással alapbeállítás szerint jelzi, hogy szöveges vagy számos adat van-e az adott cellában: a számokat mindig jobbra igazítva jeleníti meg, a szöveget balra.</p>
-     <p>Nem kell minden adatot kézzel beírni, pont ez a lényeg. Írd be az A1 cellába, hogy <i>alma</i>! Nyomj entert, majd menj vissza erre a cellára! A fekete kereszt alakú egérmutatóval terjeszd ki a tartalmát lefelé, kb. 5-10 cellába!</p>
-     <p>Ugyanezt számokkal is meg lehet csinálni. Írd be a B1-es cellába, hogy <i>15</i>, majd nyomj entert és terjeszd ki ezt is lefelé néhány sornyit!</p>
-     <p>Ennél azért tud izgalmasabb és hasznosabb dolgokat is a program, most már egy ilyen következik. Írd be a C1 cellába, hogy <i>1</i>, a C2-be (alá) pedig, hogy <i>3</i>! Jelöld ki a 3-ast és terjeszd ki lefelé! Most, hogy már láttad, hogy hogyan nem működik, nézzük meg, hogyan működik! Jelöld ki a <b>C1 és C2</b> cellákat együtt! Így menj a kijelölés jobb alsó sarkába, és a <b>fekete kereszt alakú egérmutatóval terjeszd ki a beírtakat</b>! Ha jól csináltad, a páratlan számokat kell látnod egymás alatt 1-től kezdődően.</p>
-     <p class="enyhe-kiemeles">Ami most történt, az az, hogy megmutattunk az Excelnek, hogy milyen szabályt szeretnénk alkalmazni, majd eszerint kiterjesztettük a kijelölés tartalmát, a többi cellára is alkalmaztuk azt a szabályt. Az elején, amikor csak a 3-as volt kijelölve, akkor a megmutatott "szabály" csak annyi volt, hogy "3", ezért egyszerűen telepakolta 3-asokkal a kiterjesztést. De amikor két cellát jelöltünk ki, akkor már ennek a kettőnek a tartalmát mutattuk meg a programnak, és egy számtani sorozatot kaptunk!</p>
+     <summary>Adatok beírása és kiterjesztése</summary>
+     <span class="oszlop-jelzo">📍 A, B és C oszlop</span>
+     <p>Egy cellába írhatsz <b>szöveget</b> és <b>számot</b>. A program alapból jelzi, melyik melyik: a <b>számokat jobbra</b>, a <b>szöveget balra</b> igazítja.</p>
+
+     <p><b>a) Szöveg kiterjesztése</b></p>
+     <ol class="lepesek">
+       <li>Írd be az <b>A1</b> cellába: <code class="inline">alma</code>, majd nyomj <span class="gomb">Enter</span>t!</li>
+       <li>Kattints vissza az A1 cellára!</li>
+       <li>A vékony fekete kereszttel húzd le a tartalmát kb. 5–10 cellányit!</li>
+     </ol>
+
+     <p><b>b) Szám kiterjesztése</b></p>
+     <ol class="lepesek">
+       <li>Írd be a <b>B1</b> cellába: <code class="inline">15</code>, majd nyomj <span class="gomb">Enter</span>t!</li>
+       <li>Ezt is terjeszd ki lefelé néhány sornyit!</li>
+     </ol>
+
+     <p><b>c) Szabály megmutatása</b></p>
+     <ol class="lepesek">
+       <li>Írd be a <b>C1</b> cellába: <code class="inline">1</code>, a <b>C2</b> cellába (alá): <code class="inline">3</code>!</li>
+       <li>Jelöld ki <b>csak a 3-ast</b>, és terjeszd ki lefelé! <i>(Így nem működik – csupa 3-ast kapsz.)</i></li>
+       <li>Vond vissza (<span class="gomb">Ctrl + Z</span>), majd jelöld ki <b>együtt a C1 és C2</b> cellát!</li>
+       <li>A kijelölés jobb alsó sarkából, a vékony fekete kereszttel terjeszd ki lefelé!</li>
+     </ol>
+     <p>Ha jól csináltad, a <b>páratlan számokat</b> látod egymás alatt 1-től kezdve. Ezekkel fogunk később számolni, ne töröld ki őket!</p>
+     <p class="enyhe-kiemeles mi-tortent"><b>❓ Mi történt?</b> Megmutattuk az Excelnek, milyen <b>szabályt</b> szeretnénk, és a kiterjesztés ezt a szabályt alkalmazta a többi cellára is.
+     <br>Amikor csak a 3-as volt kijelölve, a „szabály” annyi volt, hogy „3”, ezért csupa 3-ast kaptunk. Két cellából (1, 3) viszont már látta, hogy kettesével kell lépni.</p>
+     <p class="kiemeles">Jegyezd meg: ha két (vagy több) cellát jelölsz ki és úgy terjeszted ki, az Excel a köztük levő szabályt folytatja.</p>
     </details>
+
     <details class="extra">
         <summary>A kiterjesztés speciális esetei</summary>
-        <p>Excelben, amikor valami idővel kapcsolatos dolgot írunk be egy cellába, azt automatikusan folytatólagosan terjeszti ki, akkor is, ha nem adunk meg külön szabályt hozzá. Írd be az A5 cellába, hogy <i>hétfő</i>, majd jelöld ki, és terjeszd ki <b>felfelé</b>! Most terjeszd ki lefelé! Most így, hogy még mindig ki van jelölve a teljes kiterjesztés, húzd felfelé a kiterjesztő egérmutatót! <br>
-        <b>Mi történt?</b> A kiterjesztés felfelé is működik, ezt érdemes megjegyezni, mert segíthet később. A másik, hogy itt valóban elég volt egy adatot megadni. A harmadik pedig, hogy a kiterjesztést vissza is lehet vonni.</p>
-        <p>Most írd be a B15-ös cellába, hogy 10:00! Nyomj entert (vagy <span class="gomb">Tab</span>-ot), jelöld ki és terjeszd ki <b>jobbra</b>! Látod? Nem csak lefelé és felfelé, hanem jobbra és balra is működik a kiterjesztés! Most, hogy még ki van jelölve több cella ugyanabban a sorban, terjeszd ki lefelé! Így egy egész nagy tömböt hozhatsz létre egy szabály szerint – lesz, amikor ezt is hasznosítani fogjuk.</p>
-        <p>Végül írd be a B1-es cellába, hogy <i><u>1. feladat</u></i>! Jelöld ki és terjeszd ki lefelé! Amikor egy szöveges adat elején vagy végén szám van, kiterjesztéskor a program automatikusan továbblépteti a számozást.</p>
+        <p><b>a) Időpontok, napok</b></p>
+        <ol class="lepesek">
+          <li>Írd be az <b>A5</b> cellába: <code class="inline">hétfő</code>!</li>
+          <li>Jelöld ki, és terjeszd ki <b>felfelé</b>!</li>
+          <li>Most terjeszd ki <b>lefelé</b>!</li>
+          <li>Amíg a teljes kiterjesztés ki van jelölve, húzd a fekete keresztet <b>vissza felfelé</b>!</li>
+        </ol>
+        <p class="enyhe-kiemeles mi-tortent"><b>❓ Mi történt?</b> Három dolgot is láttál:
+        <br>• a kiterjesztés <b>felfelé is működik</b>;
+        <br>• az időhöz kapcsolódó adatoknál (napok, hónapok, időpontok) <b>elég egy cella</b>, a program magától folytatja;
+        <br>• a kiterjesztést visszahúzással <b>vissza is lehet vonni</b>.</p>
+
+        <p><b>b) Kiterjesztés oldalra és egy egész tömbre</b></p>
+        <ol class="lepesek">
+          <li>Írd be a <b>B15</b> cellába: <code class="inline">10:00</code>, és nyomj <span class="gomb">Enter</span>t (vagy <span class="gomb">Tab</span>-ot)!</li>
+          <li>Jelöld ki, és terjeszd ki <b>jobbra</b>! A kiterjesztés tehát balra és jobbra is működik.</li>
+          <li>Amíg a sor ki van jelölve, terjeszd ki <b>lefelé</b> is! Így egy egész tömböt tölthetsz ki egy szabály szerint.</li>
+        </ol>
+
+        <p><b>c) Szöveg számmal</b></p>
+        <ol class="lepesek">
+          <li>Írd be a <b>B1</b> cellába: <code class="inline">1. feladat</code>!</li>
+          <li>Jelöld ki, és terjeszd ki lefelé!</li>
+        </ol>
+        <p class="enyhe-kiemeles mi-tortent">Ha egy szöveg elején vagy végén <b>szám</b> áll, kiterjesztéskor a program automatikusan <b>továbblépteti a számozást</b>.</p>
     </details>
 </div>
 
  <div class="task-card">
-    <h3>A táblázat gondolkodni kezd</h3>
-    <p class="intro">Az adatok kiterjesztésénél már láttunk bizonyos mértékű gondolkodást, hiszen egy szabály alapján is kitölthettünk cellákat. Most még konkrétabban, még egyértelműbben utasítva fogjuk a programnak azt mondani, hogy gondolkodjon.</p>
+    <h3>2. A táblázat számolni kezd</h3>
+    <p class="intro">A kiterjesztésnél már láttuk, hogy a program egy szabály alapján képes kitölteni cellákat. Most még egyértelműbben megmondjuk neki, hogy <b>számoljon</b>.</p>
     <details>
         <summary>Egyszerű matematikai számolások</summary>
-        <p>Írd most be a D1 cellába, hogy <i><u>3+4</u></i>! Ha entert nyomsz, egyszerűen megjelenik, hogy "3+4". Most lépj vissza, és írj elé egy egyenlőségjelet! <b>Figyeld meg!</b> ha simán beírsz valamit egy olyan cellába, ahol már van valamilyen tartalom, azt felülírja a program! Ha nem szeretnéd, hogy eltűnjön, ami eddig volt benne, <span class="gomb">Esc</span>-pel kiléphetsz a cella szerkesztéséből. <span class="gomb">F2</span> gombbal, dupla kattintással vagy a szerkesztőlécben kattintással tudod megnyitni a cella tartalmát szerkesztésre. Ekkor ellépegethetsz a cellatartalom elejére és beírhatod az egyenlőségjelet az elejére.</p>
-        <p>Most jelöld ki a D2-től a D5-ig a cellákat! Írd be, hogy <i><u>=5-6</u></i>, majd nyomj <span class="gomb">Enter</span>t! <br>
-        A legelső cellában megjelenik az eredmény, de a többi üres marad! A fehér kijelölés lejjebb megy a teljes kijelölésen belül. Most (továbbra is anélkül, hogy kattintanál) írd be, hogy <i><u>=3*5</u></i>, és nyomj <span class="gomb">ctrl + Enter</span>t! (Vagyis ugye nyomva tartod a <span class="gomb">ctrl</span>-t és megnyomod az <span class="gomb">Enter</span>t.) <b>Mi történt?</b> A teljes kijelölésben (ott is, ahol az előbb már bekerült a -1) ez az új eredmény jelent meg. Ez is nagyon hasznos tud lenni!</p>
-        <p>Végül a D6-os cellába írd be, hogy <i><u>=5/2</u></i>! Ezzel végignéztük az összes matematikai alapműveletet.</p>
+        <span class="oszlop-jelzo">📍 D oszlop</span>
+        <p><b>a) Az egyenlőségjel</b></p>
+        <ol class="lepesek">
+          <li>Írd be a <b>D1</b> cellába: <code class="inline">3+4</code>, és nyomj <span class="gomb">Enter</span>t! A cellában egyszerűen „3+4” jelenik meg – a program szövegnek vette.</li>
+          <li>Nyisd meg újra a cellát szerkesztésre (lásd lent), és írj a tartalma <b>elé</b> egy egyenlőségjelet: <code class="inline">=3+4</code>! Enter után megjelenik az eredmény: 7.</li>
+        </ol>
+        <p class="kiemeles">Jegyezd meg: ha egy cella <b>egyenlőségjellel (=) kezdődik</b>, az Excel kiszámolja a tartalmát.</p>
+        <div class="extra"><b>Cella szerkesztése felülírás nélkül:</b> ha egy kijelölt cellába simán elkezdesz gépelni, a program <b>felülírja</b> a régi tartalmat! Ha csak módosítani szeretnél, nyomj <span class="gomb">F2</span>-t, kattints duplán a cellára, vagy kattints a <b>szerkesztőlécbe</b> (a menük alatti hosszú mező). Ha elrontottad, az <span class="gomb">Esc</span> gombbal mentés nélkül kiléphetsz.</div>
+
+        <p><b>b) Egyszerre több cellába</b></p>
+        <ol class="lepesek">
+          <li>Jelöld ki a <b>D2:D5</b> cellákat (D2-től D5-ig)!</li>
+          <li>Írd be: <code class="inline">=5-6</code>, és nyomj <span class="gomb">Enter</span>t! Csak az első cellában jelenik meg az eredmény (−1), a fehér „aktív” cella pedig eggyel lejjebb lép a kijelölésen belül.</li>
+          <li>Most – <b>kattintás nélkül</b> – írd be: <code class="inline">=3*5</code>, és nyomj <span class="gomb">Ctrl + Enter</span>t (tartsd nyomva a Ctrl-t, és közben nyomd meg az Entert)!</li>
+        </ol>
+        <p class="enyhe-kiemeles mi-tortent"><b>❓ Mi történt?</b> A <span class="gomb">Ctrl + Enter</span> a beírt tartalmat a <b>teljes kijelölés minden cellájába</b> beírja – oda is, ahol az előbb a −1 volt.</p>
+
+        <p><b>c) Osztás</b></p>
+        <ol class="lepesek">
+          <li>Írd be a <b>D6</b> cellába: <code class="inline">=5/2</code>!</li>
+        </ol>
+        <p class="kiemeles">A négy alapművelet jele Excelben: <b>+</b> összeadás, <b>−</b> kivonás, <b>*</b> szorzás, <b>/</b> osztás.</p>
     </details>
  </div>
 
  <div class="task-card">
-    <h3>Hivatkozások másik cellákra</h3>
-    <p class="intro">Az excel gondolkodása nem csak a számolásban nyilvánul meg, hanem pl. abban is, ahogy felhasználhat máshol megadott adatokat. Most ennek nézzük meg a részleteit.</p>
+    <h3>3. Hivatkozások más cellákra</h3>
+    <p class="intro">Az Excel nemcsak beírt számokkal tud számolni, hanem <b>más cellákban levő adatokat is fel tud használni</b>. Ezt nevezzük hivatkozásnak.</p>
     <details>
         <summary>Egyszerű hivatkozás</summary>
-        <p>Írd be a D6-os cellába, hogy <i><u>=A1</u></i>! Enter után a cellában ugyanaz jelenik meg, mint ami az A1-es cellában van. <br>
-        Írd most át az A1-es cella tartalmát, és figyeld meg, hogy az Enter megnyomása után a D6 tartalma is megváltozik!</p>
-        <p>Most jelöld ki a D6-os és a D7-es cellát! A kijelölést terjeszd ki lefelé kb. 10-15 sort! <br>
-        A kiterjesztésben minden második cellában megjeleik az, ami az A oszlop páros celláiban van, köztük végig egy-egy üres cella található. Kattints az egyik értéket tartalmazó (tehát nem üres) cellára! <i>Mit veszel észre?</i> <br>
-        A szerkesztőlécben, vagyis a képernyő tetején, a menük alatt látod, hogy <b>milyen képlet</b> szerepel a cellában – tehát nem csak a számolás utáni eredményt, hanem a mögötte lévő képletet nézheted meg! Vedd észre, hogy itt másik cellahivatkozás van, mint amit eredetileg beírtál! Erre később még visszatérünk. Azt is észreveheted, hogy ha elég sokáig terjesztetted ki a képletet, akkor idővel 0-k is megjelennek. <b>Ha üres cellára hivatkozom, azt 0-nak veszi a program.</b></p>
+        <span class="oszlop-jelzo">📍 D oszlop, a 8. sortól</span>
+        <ol class="lepesek">
+          <li>Írd be a <b>D8</b> cellába: <code class="inline">=A1</code>! Enter után ugyanaz jelenik meg benne, mint ami az A1 cellában van.</li>
+          <li>Írd át az <b>A1</b> cella tartalmát valami másra! Enter után a D8 tartalma is megváltozik.</li>
+          <li>Jelöld ki <b>együtt a D8 és D9</b> cellát (a D9 üres), és terjeszd ki lefelé kb. 10–15 sort!</li>
+          <li>Kattints az egyik <b>nem üres</b> cellára, és nézd meg a szerkesztőlécet!</li>
+        </ol>
+        <p class="enyhe-kiemeles mi-tortent"><b>❓ Mit veszel észre?</b>
+        <br>• Minden második cellában az A oszlop egy-egy adata jelenik meg (A1, A3, A5 …), köztük egy-egy üres cella – hiszen a „szabály” egy hivatkozás és egy üres cella volt.
+        <br>• A szerkesztőlécben nem az eredményt, hanem a <b>cella mögötti képletet</b> látod. És ez már <b>más cellára hivatkozik</b>, mint amit eredetileg beírtál! Erre később visszatérünk.
+        <br>• Ha elég messzire terjesztetted ki, <b>0</b>-k is megjelennek.</p>
+        <p class="kiemeles">Jegyezd meg: ha üres cellára hivatkozol, azt a program 0-nak veszi.</p>
     </details>
 
     <details>
         <summary>Számolás hivatkozásokkal</summary>
-        <p class="intro">Az eddigieket önmagukban ritkán használjuk. Komplex formában viszont gyakran előfordulnak.</p>
-        <p>Most az E oszlopban fogunk dolgozni, a C oszlopban szereplő páratlan számokkal. Számold ki az E1-es cellába a C1-es cella 3,5-szörösét! <br>
-        Ehhez írd be, hogy <i><u>=a1*3,5</u></i>! <b>Vedd észre!</b> Az Excelben nem számít, hogy kis- vagy nagybetűt írunk-e. Az Excel (a majd később látott programozással ellentétben) magyar beállítás szerint tizedesvesszőt használ.</p>
-        <p>Ha megvan az eredmény, akkor ezt a képletet szeretnénk a C oszlop valamennyi adatára alkalmazni. (Ez a mondat másképp: a C oszlop minden adatára szeretnénk alkalmazni. Ezt a megfogalmazást gyakran használják pl. felvételiben vagy érettségi feladatoknál.) A fekete kereszt alakú egérmutatóval olyat is csinálhatok, hogy a kijelölés kézi kiterjesztése helyett <b>duplán kattintok a kijelölés jobb alsó sarkában</b>. Ekkor a program automatikusan kiterjeszti addig, amíg vannak adatok a hivatkozott oszlopban.</p>
-        <p>Egy példát írtam, de bármilyen műveletet végezhetek számokkal és cellahivatkozásokkal is – már amennyiben a hivatkozott cella számokat tartalmaz (vagy visszavezethető arra, pl. van benne egy számolás, ami a végén ad egy számot).</p>
+        <span class="oszlop-jelzo">📍 E oszlop (a C oszlop páratlan számaival)</span>
+        <p>Feladat: számold ki az <b>E1</b> cellába a <b>C1</b> cella 3,5-szeresét, majd ugyanezt a C oszlop minden adatára!</p>
+        <ol class="lepesek">
+          <li>Írd be az <b>E1</b> cellába: <code class="inline">=c1*3,5</code>, és nyomj <span class="gomb">Enter</span>t!</li>
+          <li>Jelöld ki újra az E1-et, vidd az egeret a jobb alsó sarkába (vékony fekete kereszt), és <b>kattints duplán</b>!</li>
+        </ol>
+        <p class="enyhe-kiemeles mi-tortent"><b>❓ Mi történt?</b> A dupla kattintás <b>automatikusan addig terjeszti ki</b> a képletet, ameddig a szomszédos oszlopban adatok vannak. Nem kell kézzel húzogatni!</p>
+        <p class="kiemeles">Jegyezd meg:
+        <br>• Az Excelben mindegy, hogy kis- vagy nagybetűvel írod a cellahivatkozást (c1 = C1).
+        <br>• Magyar beállításnál <b>tizedesvesszőt</b> használunk (3,5) – a programozással ellentétben, ahol tizedespont van.</p>
+        <p>Bármilyen műveletet végezhetsz számokkal és cellahivatkozásokkal, ha a hivatkozott cellában szám van (vagy egy olyan képlet, aminek az eredménye szám).</p>
+        <p><i>Tipp: a feladatokban gyakran így fogalmaznak: „alkalmazd a képletet a C oszlop <b>valamennyi</b> adatára” – ez azt jelenti, hogy a C oszlop minden adatára.</i></p>
     </details>
 
     <details>
-        <summary>Nagyobb részek felhasználása: hivatkozás intervallumra</summary>
-        <p>Most írj be az F1-es cellába csak egy egyenlőségjelet, aztán kattints az A1-es cellára, és jelöld ki folyamtosan nyomva tartott egérgombbal az A1-estől a C5-ösig az egészet! Nyomj Entert, és láthatod: 15 cellába kerülnek adatok! A Szerkesztőlécben most a beírt képletet látod, de szürkén, a 15 celládat pedig kék vonal szegélyezi. És persze azt látod magukban a cellákban, ami az A és C oszlopok közt van. <b>Hogyan jelöli a program az intervallumot?</b> Az első és az utolsó cella közé tett kettősponttal. <b>Ezért fontos, hogy az osztást perjellel jelöljük.</b></p>
-        <p>Most írj be valamit a G1-es cellába! <b>Mi történik?</b> A program hibát dob, mert nem tudja kibontani az intervallumot! Az intervallumra való hivatkozás gyengébb, mint a direkt beírt adatok, erre mindig figyelni kell, ha ilyen intervallumot használsz!</p>
+        <summary>Hivatkozás intervallumra (több cellára egyszerre)</summary>
+        <span class="oszlop-jelzo">📍 F, G és H oszlop</span>
+        <ol class="lepesek">
+          <li>Írj be az <b>F1</b> cellába egy egyenlőségjelet: <code class="inline">=</code></li>
+          <li>Az egérgombot nyomva tartva jelöld ki az <b>A1</b> cellától a <b>C5</b> celláig a teljes területet!</li>
+          <li>Nyomj <span class="gomb">Enter</span>t!</li>
+        </ol>
+        <p class="enyhe-kiemeles mi-tortent"><b>❓ Mi történt?</b> Egyetlen képlettel <b>15 cellába</b> kerültek adatok (3 oszlop × 5 sor), a terület kék keretet kapott. A szerkesztőlécben a képlet: <code class="inline">=A1:C5</code></p>
+        <p class="kiemeles">Jegyezd meg: egy <b>intervallumot</b> (cellatartományt) az első és az utolsó cella közé tett <b>kettősponttal</b> jelölünk: <b>A1:C5</b>. Ezért nem lehet a kettőspont az osztás jele – osztani <b>perjellel (/)</b> kell.</p>
+        <ol class="lepesek" start="4">
+          <li>Most írj be bármit a <b>G1</b> cellába!</li>
+        </ol>
+        <p class="enyhe-kiemeles mi-tortent"><b>❓ Mi történt?</b> Az F1-ben hibaüzenet (<b>#KIBONTÁS!</b>) jelenik meg, és a 15 cella eltűnik. A program <b>nem írja felül</b> a kézzel beírt adatot, ezért nem tudja „kibontani” az eredményt. Ha intervallumot használsz, mindig figyelj rá, hogy legyen elég üres hely!</p>
     </details>
 
     <details>
-        <summary>Relatív és abszolút hivatkozások</summary>
-        <p class="intro">Gyakran előfordul, hogy sok értéket ugyanazzal a néhánnyal kell megszorozni. Tegyük fel, hogy osztály elmegy egy cukrászdába, és mindenki vesz valamennyi sütit. Ha felírjuk, hogy ki mennyit vett, akkor ezeket tehetjük egy oszlopba, egymás alá. Ha ki szeretném számolni, hogy ki mennyit fizetett, akkor azzal kell megszorozni. Ha az iskola ez után vissza tudja igényelni az ár egy részét, akkor érdemes cellahivatkozásokat használni.</p>
-        <p>Írd be a H1-es cellába, hogy 365! Az I1-esbe írd be, hogy <i><u>=c1*i1</u></i>! Nyomj Entert! A program kiszámolja az eredményt – ez nem új. Most terjeszd ki lefelé kicsit a képletet! <b>Mit tapasztalsz?</b> Alatta már csak 0-k szerepelnek! <b>Miért?</b> Nézd meg a Szerkesztőlécben! A másodikban már a H2-vel számol – de ez már üres!</p>
-        <p class="kiemeles">Ezt nevezzük relatív hivatkozásnak. Amikor beírom az I1-be, hogy H1, akkor valójában nem azt mondtam a programnak, hogy a H1-essel számoljon, hanem, hogy a bal szomszédjával. Amikor kiterjesztem a képletet, akkor <u>ezt</u> jegyzi meg, és mindig a saját szomszédjával (illetve a megfelelő távolságban levő cellával) számol.</p>
-        <p>Ha <b>fixálni szeretném</b> a hivatkozást, tehát tényleg a H1-es értékre van szükségem <u>mindig</u>, akkor ezt jeleznem kell. Kattints duplán az I1-esre, és jelöld ki a képletben az H1-et (elég csak belekattintani is)! Nyomd meg az <span class="gomb">F4</span>-et! A program erre két dollárjelet tesz, egyet a betű, egyet a szám elé. <u><b>Ez mondja a programnak, hogy fixen, mindig az adott sorral és az adott oszloppal számoljon abban a hivatkozással.</b></u></p>
+        <summary>Relatív és abszolút hivatkozás</summary>
+        <span class="oszlop-jelzo">📍 H és I oszlop</span>
+        <p class="intro"><b>A helyzet:</b> az osztály elmegy egy cukrászdába, és mindenki vesz néhány sütit. A <b>C oszlopban</b> legyen, hogy ki hány sütit vett (most ezek a páratlan számok), a <b>H1</b> cellában pedig egy süti ára. Ki mennyit fizetett? Mindenkinek a darabszámát <b>ugyanazzal az árral</b> kell megszorozni. Ha az ár egy cellában van, és később változik, elég azt az egy cellát átírni.</p>
+
+        <p><b>a) Az első próbálkozás</b></p>
+        <ol class="lepesek">
+          <li>Írd be a <b>H1</b> cellába: <code class="inline">365</code> (egy süti ára forintban)!</li>
+          <li>Írd be az <b>I1</b> cellába: <code class="inline">=c1*h1</code>, és nyomj <span class="gomb">Enter</span>t! A program kiszámolja az eredményt.</li>
+          <li>Terjeszd ki a képletet lefelé néhány sornyit!</li>
+        </ol>
+        <p class="enyhe-kiemeles mi-tortent"><b>❓ Mit tapasztalsz?</b> Alatta már csak <b>0</b>-k vannak! Kattints az I2-re, és nézd meg a szerkesztőlécet: ott már <b>=C2*H2</b> áll – a H2 viszont üres.</p>
+        <p class="kiemeles">Ez a <b>relatív hivatkozás</b>: amikor az I1-be azt írtam, hogy H1, a program valójában azt jegyezte meg, hogy „a <b>bal szomszédom</b>”. Kiterjesztéskor minden cella a saját bal szomszédjával számol (vagy általában: a cellához képest ugyanolyan távolságban levő cellával).</p>
+
+        <p><b>b) A hivatkozás rögzítése</b></p>
+        <ol class="lepesek">
+          <li>Kattints duplán az <b>I1</b> cellára, és kattints bele a képletben a <b>h1</b>-be!</li>
+          <li>Nyomd meg az <span class="gomb">F4</span> gombot! <i>(Laptopon lehet, hogy <span class="gomb">Fn + F4</span> kell.)</i> A képlet így változik: <code class="inline">=C1*$H$1</code></li>
+          <li>Nyomj <span class="gomb">Enter</span>t, és terjeszd ki újra lefelé a képletet!</li>
+        </ol>
+        <p class="enyhe-kiemeles mi-tortent"><b>❓ Mi történt?</b> Most már minden sorban helyes eredmény jelenik meg, mert mindegyik képlet a H1-es árral számol.</p>
+        <p class="kiemeles">Ez az <b>abszolút hivatkozás</b>: a <b>$</b> jelek (egy a betű, egy a szám előtt) azt mondják a programnak, hogy kiterjesztéskor se változtassa meg az oszlopot és a sort, <b>mindig pontosan ezzel a cellával</b> számoljon.</p>
     </details>
 
     <details hidden>
         <summary>Függvények használata</summary>
         <p class="intro">Sok összetettebb számolásra (és másokra is, de ezt majd később) használunk <b>függvényeket</b>. Ezek előre elkészített dolgok, amik csinálnak valamit. Most egy egyszerű függvényt próbálunk ki.</p>
-        <p>Írd be a J1-es cellába, hogy <i><u>=max(c:c)</u></i>! Ez az intervallum legnagyobb értékét fogja visszaadni. Természetesen csak számokon működik, ezért a C oszlopon alkalmazzuk.</p>
+        <p>Írd be a J1-es cellába, hogy <code class="inline">=max(c:c)</code>! Ez az intervallum legnagyobb értékét fogja visszaadni. Természetesen csak számokon működik, ezért a C oszlopon alkalmazzuk.</p>
         <p class="kiemeles">A függvényeket Excelben mindig a nevükkel jelöljük, majd utána egy zárójel következik. A zárójelbe írjuk a függvény argumentumait – azokat, amiket a függvény felhasznál a számolásaihoz.</p>
     </details>
 
  </div>
- 
- <div class="osszefoglalas"><u>Az Excel legfontosabb funkciói és alapismeretei</u>
+
+ <div class="osszefoglalas"><u>Összefoglalás: az Excel legfontosabb alapjai</u>
     <ul>
-        <li>Ha egyenlőségjelet írok egy cella elejére, akkor az Excel számolni fog: számot, cellahivatkozást vagy függvényt.</li>
-        <li>A cellákra BetűSzám (pl. A1) formában hivatkozhatunk.</li>
-        <li>A hivatkozás alapvetően relatív, ahhoz a cellához képest nézi a helyzetet, amelyikbe írom a képletet.</li>
-        <li>Ha fixen ugyanabban az egy cellában levő értékre van szükségem, akkor dollárjelekkel fixálhatom. Ezt az <span class="gomb">F4</span> gomb megnyomásával tehetem be a képletbe.</li>
-        <li>Ha több cellára szeretnék hivatkozni, a kezdő- és végcella közé kettőspontot kell tenni.</li>
+        <li>A cellákra <b>BetűSzám</b> formában hivatkozunk (pl. A1).</li>
+        <li><b>Kiterjesztés:</b> a kijelölés jobb alsó sarkában, a vékony fekete kereszttel. Két cellát kijelölve a köztük levő szabályt folytatja; dupla kattintással automatikusan kiterjeszt.</li>
+        <li>Ha egy cella <b>egyenlőségjellel (=)</b> kezdődik, az Excel számol: számmal, cellahivatkozással vagy függvénnyel.</li>
+        <li>Alapműveletek: <b>+ − * /</b>. A <span class="gomb">Ctrl + Enter</span> a teljes kijelölésbe beírja a tartalmat.</li>
+        <li>Több cellára (intervallumra) <b>kettősponttal</b> hivatkozunk: <b>A1:C5</b>.</li>
+        <li>A hivatkozás alapból <b>relatív</b>: ahhoz a cellához képest értendő, amelyikbe a képletet írtuk.</li>
+        <li>Ha mindig <b>ugyanarra az egy cellára</b> van szükség, <b>$</b> jelekkel rögzítjük (abszolút hivatkozás). Ezt az <span class="gomb">F4</span> gomb teszi be a képletbe.</li>
     </ul>
 </div>
- 
- <!-- kép svg kiemelésekkel -->
- <div class='rejtett-kep kep-svg-wrapper' id='inditas' hidden><img src='' alt=''>
-   <svg viewBox='0 0 x y' class='svg-reteg'>
-     <rect x='' y='' width='' height='' class='svg-kiemeles'></rect>
-     <path d='
-     M 0,0 L x0,y0 L x0,y1 Lx1,y1 Z
-     M x0v,y0v h szél v mag h -szél Z' fill='rgba(0,0,0,0.50)' fill-rule='evenodd'/>
-   </svg></div>
 
  <!-- 4. MODUL: KVÍZ -->
  <div class='task-card' hidden>
-   <h3>🎯 Gyakorlófeladatok: hardver, fájltípusok és operációs rendszer</h3>
+   <h3>🎯 Gyakorlófeladatok: Excel alapok</h3>
    <p>A rendszer az adatbankból minden alkalommal 10 véletlenszerű feladatot sorsol ki. A ⭐ csillaggal jelölt kérdések az alapkövetelményeket kérik számon, míg a 🌟 pluszpontos kérdésekkel extra pontokat lehet gyűjteni.</p>
 
    <div style='display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;'>
