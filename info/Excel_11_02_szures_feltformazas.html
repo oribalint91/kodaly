@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel – Szűrés és feltételes formázás</title>
+    <link rel="stylesheet" href="../style.css?v=4">
+    <script type="text/javascript" src="../script.js?v=4"></script>
+    <style>
+        .feladat { border-left: 4px solid var(--secondary); padding-left: 12px; }
+        ul.feladat, ol.feladat { padding-left: 32px; }
+    </style>
+</head>
+<body>
+
+<h2>🔎 Excel: Szűrés és feltételes formázás</h2>
+
+<div class="intro">
+    <p>Egy zeneiskola 36 növendékének adataival fogsz dolgozni. Megnézzük, hogyan lehet egy nagyobb táblázatból gyorsan kikeresni, amire szükséged van (<b>szűrés, rendezés</b>), és hogyan lehet a fontos adatokat automatikusan kiemelni (<b>feltételes formázás</b>).</p>
+    <p>Minden feladatnál először próbáld meg a keretes szöveg alapján, és csak akkor nyisd le a <i>Részletes útmutatót</i>, ha elakadtál! A végén nézd meg az <i>Ellenőrző értékeket</i>.</p>
+</div>
+
+<div class="task-card">
+    <h3>📋 Forrásadatok</h3>
+    <p><b>Növendékek</b> (ide: <code class="inline">A1</code>)</p>
+    <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Másolás</button>
+        <div class="table-wrap">
+            <table class="tema-tabla wide-table">
+                <tr><th>Név</th><th>Évfolyam</th><th>Hangszer</th><th>Tanár</th><th>Hangszer jegy</th><th>Szolfézs jegy</th><th>Hiányzás (óra)</th><th>Vizsgakoncert</th></tr>
+                <tr><td>Szabó Ábel</td><td>11</td><td>fuvola</td><td>Lengyel Kinga</td><td>2</td><td>4</td><td>10</td><td>nem</td></tr>
+                <tr><td>Lakatos Bence</td><td>10</td><td>zongora</td><td>Bartók Éva</td><td>4</td><td>5</td><td>23</td><td>nem</td></tr>
+                <tr><td>Kiss Emese</td><td>10</td><td>cselló</td><td>Sárközi Ádám</td><td>2</td><td>5</td><td>10</td><td>nem</td></tr>
+                <tr><td>Orbán Míra</td><td>12</td><td>fuvola</td><td>Lengyel Kinga</td><td>4</td><td>5</td><td>10</td><td>nem</td></tr>
+                <tr><td>Fekete Vince</td><td>10</td><td>klarinét</td><td>Lengyel Kinga</td><td>3</td><td>5</td><td>9</td><td>nem</td></tr>
+                <tr><td>Illés Júlia</td><td>9</td><td>hegedű</td><td>Sárközi Ádám</td><td>5</td><td>3</td><td>28</td><td>igen</td></tr>
+                <tr><td>Kovács Kata</td><td>9</td><td>zongora</td><td>Bartók Éva</td><td>5</td><td>1</td><td>41</td><td>igen</td></tr>
+                <tr><td>Vincze Dóra</td><td>9</td><td>zongora</td><td>Bartók Éva</td><td>3</td><td>4</td><td>2</td><td>nem</td></tr>
+                <tr><td>Jakab Gréta</td><td>10</td><td>klarinét</td><td>Lengyel Kinga</td><td>4</td><td>5</td><td>13</td><td>nem</td></tr>
+                <tr><td>Zsigmond Tamara</td><td>11</td><td>klarinét</td><td>Lengyel Kinga</td><td>5</td><td>5</td><td>38</td><td>nem</td></tr>
+                <tr><td>Sipos Lőrinc</td><td>10</td><td>hegedű</td><td>Sárközi Ádám</td><td>5</td><td>5</td><td>16</td><td>igen</td></tr>
+                <tr><td>Takács Hunor</td><td>11</td><td>zongora</td><td>Bartók Éva</td><td>4</td><td>1</td><td>21</td><td>igen</td></tr>
+                <tr><td>Fodor Nóra</td><td>9</td><td>klarinét</td><td>Lengyel Kinga</td><td>4</td><td>3</td><td>30</td><td>nem</td></tr>
+                <tr><td>Varga Flóra</td><td>11</td><td>hegedű</td><td>Sárközi Ádám</td><td>5</td><td>4</td><td>7</td><td>nem</td></tr>
+                <tr><td>Farkas Soma</td><td>12</td><td>zongora</td><td>Bartók Éva</td><td>4</td><td>5</td><td>2</td><td>nem</td></tr>
+                <tr><td>Juhász Fanni</td><td>10</td><td>cselló</td><td>Sárközi Ádám</td><td>3</td><td>3</td><td>19</td><td>nem</td></tr>
+                <tr><td>Hegedűs Írisz</td><td>11</td><td>klarinét</td><td>Lengyel Kinga</td><td>4</td><td>2</td><td>12</td><td>nem</td></tr>
+                <tr><td>Bakos Kristóf</td><td>11</td><td>ütő</td><td>Dénes Márton</td><td>4</td><td>3</td><td>27</td><td>nem</td></tr>
+                <tr><td>Mészáros Hanna</td><td>12</td><td>fuvola</td><td>Lengyel Kinga</td><td>3</td><td>2</td><td>5</td><td>nem</td></tr>
+                <tr><td>Kántor Anna</td><td>11</td><td>klarinét</td><td>Lengyel Kinga</td><td>5</td><td>3</td><td>10</td><td>igen</td></tr>
+                <tr><td>Somogyi Péter</td><td>10</td><td>zongora</td><td>Bartók Éva</td><td>3</td><td>4</td><td>44</td><td>nem</td></tr>
+                <tr><td>Tóth Levente</td><td>10</td><td>hegedű</td><td>Sárközi Ádám</td><td>5</td><td>4</td><td>1</td><td>nem</td></tr>
+                <tr><td>Molnár Ildikó</td><td>10</td><td>zongora</td><td>Bartók Éva</td><td>5</td><td>1</td><td>36</td><td>igen</td></tr>
+                <tr><td>Szűcs Gergő</td><td>11</td><td>hegedű</td><td>Sárközi Ádám</td><td>5</td><td>4</td><td>27</td><td>igen</td></tr>
+                <tr><td>Horváth Réka</td><td>12</td><td>zongora</td><td>Bartók Éva</td><td>4</td><td>4</td><td>39</td><td>nem</td></tr>
+                <tr><td>Gál Noémi</td><td>9</td><td>hegedű</td><td>Sárközi Ádám</td><td>5</td><td>4</td><td>0</td><td>igen</td></tr>
+                <tr><td>Vadász Csenge</td><td>10</td><td>zongora</td><td>Bartók Éva</td><td>4</td><td>1</td><td>7</td><td>nem</td></tr>
+                <tr><td>Balogh Zsófi</td><td>12</td><td>klarinét</td><td>Lengyel Kinga</td><td>5</td><td>4</td><td>34</td><td>igen</td></tr>
+                <tr><td>Nagy Márk</td><td>12</td><td>ütő</td><td>Dénes Márton</td><td>3</td><td>4</td><td>5</td><td>nem</td></tr>
+                <tr><td>Rácz Eszter</td><td>12</td><td>hegedű</td><td>Sárközi Ádám</td><td>3</td><td>4</td><td>6</td><td>nem</td></tr>
+                <tr><td>Kelemen Olivér</td><td>9</td><td>ének</td><td>Bartók Éva</td><td>5</td><td>4</td><td>5</td><td>igen</td></tr>
+                <tr><td>Dobos Janka</td><td>11</td><td>ütő</td><td>Dénes Márton</td><td>5</td><td>4</td><td>19</td><td>igen</td></tr>
+                <tr><td>Bíró Dániel</td><td>12</td><td>cselló</td><td>Sárközi Ádám</td><td>4</td><td>1</td><td>29</td><td>nem</td></tr>
+                <tr><td>Németh Benedek</td><td>10</td><td>ütő</td><td>Dénes Márton</td><td>2</td><td>4</td><td>5</td><td>nem</td></tr>
+                <tr><td>Halász Zoé</td><td>12</td><td>zongora</td><td>Bartók Éva</td><td>3</td><td>1</td><td>41</td><td>igen</td></tr>
+                <tr><td>Pap Panna</td><td>10</td><td>fuvola</td><td>Lengyel Kinga</td><td>3</td><td>4</td><td>28</td><td>nem</td></tr>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>1. Az adatok betöltése</h3>
+    <p class="feladat">Hozz létre egy új munkafüzetet, és másold be a lenti táblázatot az <code class="inline">A1</code> cellától kezdve! A munkalap neve legyen <b>növendékek</b>. Rögzítsd a fejlécsort, hogy görgetéskor is látszódjon!</p>
+    <details>
+        <summary>📘 Részletes útmutató</summary>
+        <ul>
+    <li>Munkalap átnevezése: dupla kattintás a lenti <i>Munka1</i> fülön, beírod, Enter.</li>
+    <li>Fejléc rögzítése: <b>Nézet → Ablaktábla rögzítése → Felső sor rögzítése</b>. Görgess le: a fejléc fent marad.</li>
+    <li>Ha a beillesztéskor a weboldal színei is átjönnek: jobb gomb → <b>Beillesztés beállításai → Csak a szöveg megtartása</b>. (A fejléc a weboldalon nagybetűs lehet, ez nem baj.)</li>
+</ul>
+    </details>
+    <details class="megoldasok">
+        <summary>🔍 Ellenőrző értékek</summary>
+        <p>36 növendék van, az utolsó (<code class="inline">A37</code>): Pap Panna. A számok jobbra igazodnak.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="1">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+<div class="task-card">
+    <h3>2. Szűrés egy feltétellel</h3>
+    <p class="feladat">Kapcsold be a szűrőt a táblázaton! Írd a <code class="inline">K1</code> cellába: <i>Látható sorok:</i>, az <code class="inline">L1</code> cellába pedig egy olyan függvényt, amely megszámolja, hány növendék látszik éppen! Utána szűréssel válaszolj, és a válaszokat írd be a <code class="inline">K3:L4</code> cellákba:</p>
+<ul class="feladat">
+    <li><code class="inline">K3</code>: <i>Zongoristák száma</i>, <code class="inline">L3</code>: a válasz</li>
+    <li><code class="inline">K4</code>: <i>Bartók Éva növendékei</i>, <code class="inline">L4</code>: a válasz</li>
+</ul>
+    <details>
+        <summary>📘 Részletes útmutató</summary>
+        <ul>
+    <li>Kattints a táblázat egyik cellájába, majd: <b>Adatok → Szűrő</b> (vagy <span class="billentyu-kombo"><b>Ctrl + Shift + L</b></span>). A fejléc celláiban megjelennek a kis nyilak.</li>
+    <li>A <i>Hangszer</i> nyilánál: vedd ki a pipát a <b>(Az összes kijelölése)</b> elől, és csak a <b>zongora</b> maradjon kipipálva. OK.</li>
+    <li>A szűrt oszlop nyila tölcsér alakú lesz, a sorszámok pedig kékek: így látszik, hogy a táblázat szűrve van, és sorok vannak elrejtve.</li>
+    <li>Számolás: <code class="inline">L1: =RÉSZÖSSZEG(3;A2:A37)</code>. A <b>RÉSZÖSSZEG</b> csak a <b>látható</b> sorokat számolja, a 3-as kód a DARAB2 (nem üres cellák száma). A sima <code class="inline">=DARAB2(A2:A37)</code> mindig 36-ot adna, a rejtett sorokat is beleszámolja!</li>
+    <li>Szűrés törlése: a nyílnál <b>Szűrő törlése…</b>, vagy <b>Adatok → Törlés</b> (minden szűrést töröl).</li>
+</ul>
+    </details>
+    <details class="megoldasok">
+        <summary>🔍 Ellenőrző értékek</summary>
+        <p>L3: 10 · L4: 11 (10 zongorista és 1 énekes). Szűrés nélkül L1: 36.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+<div class="task-card">
+    <h3>3. Több feltétel, számszűrő</h3>
+    <p class="feladat">Szűréssel válaszolj, a válaszokat írd a <code class="inline">K5:L7</code> cellákba (a K oszlopba a kérdés rövid szövege kerüljön)!</p>
+<ol class="feladat" type="a">
+    <li>Hány 11. évfolyamos hegedűs van?</li>
+    <li>Hány növendéknek van legalább 20 óra hiányzása?</li>
+    <li>Kik azok, akiknek legalább 20 óra hiányzásuk van, és a szolfézsjegyük 2 vagy annál rosszabb? (Elég a darabszám, de nézd meg a neveket is!)</li>
+</ol>
+    <details>
+        <summary>📘 Részletes útmutató</summary>
+        <ul>
+    <li>Ha <b>két oszlopban</b> is szűrsz, a feltételek között <b>ÉS</b> kapcsolat van: csak azok a sorok látszanak, amelyek mindkettőnek megfelelnek. (a): Évfolyam = 11 <b>és</b> Hangszer = hegedű.</li>
+    <li>Új kérdés előtt töröld az előző szűrést (<b>Adatok → Törlés</b>)!</li>
+    <li>(b) Számszűrő: a Hiányzás nyilánál <b>Számszűrők → Nagyobb vagy egyenlő…</b>, ide 20.</li>
+    <li>(c) Hiányzás ≥ 20, és a Szolfézs jegy oszlopában <b>Számszűrők → Kisebb vagy egyenlő…</b> 2. (Vagy pipáld ki csak az 1-et és a 2-t.)</li>
+    <li>Figyeld az <code class="inline">L1</code> cellát: mindig kiírja a látható sorok számát.</li>
+</ul>
+    </details>
+    <details class="megoldasok">
+        <summary>🔍 Ellenőrző értékek</summary>
+        <p>a) 2 (Varga Flóra, Szűcs Gergő) · b) 15 · c) 5 (Kovács Kata, Takács Hunor, Molnár Ildikó, Bíró Dániel, Halász Zoé)</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="3">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+<div class="task-card">
+    <h3>4. Rendezés több szempont szerint</h3>
+    <p class="feladat">Töröld a szűréseket, majd rendezd a táblázatot évfolyam szerint növekvő sorrendbe, azon belül hangszerjegy szerint csökkenő, azon belül pedig név szerint ábécésorrendbe!</p>
+    <details>
+        <summary>📘 Részletes útmutató</summary>
+        <ul>
+    <li><b>Adatok → Rendezés</b>. Az első szint: <i>Évfolyam</i>, legkisebbtől a legnagyobbig.</li>
+    <li><b>Szint hozzáadása</b>: <i>Hangszer jegy</i>, legnagyobbtól a legkisebbig. Még egy szint: <i>Név</i>, A–Z.</li>
+    <li>Fontos: <b>ne csak egy oszlopot</b> jelölj ki rendezés előtt! Ha csak egy oszlopot rendezel, a sorok „szétesnek”: a nevek más jegyek mellé kerülnek. A szűrő bekapcsolt állapotában az Excel a teljes táblázatot rendezi.</li>
+</ul>
+    </details>
+    <details class="megoldasok">
+        <summary>🔍 Ellenőrző értékek</summary>
+        <p>Az első sor (A2): Gál Noémi, az utolsó (A37): Rácz Eszter.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="1">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+<div class="task-card">
+    <h3>5. Feltételes formázás: kiemelés</h3>
+    <p class="feladat">A <i>Hiányzás</i> oszlopban a 30 óránál több hiányzás cellái világospiros kitöltéssel, sötétpiros betűvel jelenjenek meg! A <i>Szolfézs jegy</i> oszlopban használj háromszínű skálát: az 5-ös legyen zöld, az 1-es piros!</p>
+    <details>
+        <summary>📘 Részletes útmutató</summary>
+        <ul>
+    <li>Jelöld ki a <code class="inline">G2:G37</code> tartományt. <b>Kezdőlap → Feltételes formázás → Cellakiemelési szabályok → Nagyobb, mint…</b>, ide 30, mellette a <i>Világospiros kitöltés sötétpiros szöveggel</i>.</li>
+    <li>A feltételes formázás <b>élő</b>: ha átírsz egy értéket 31-re, azonnal piros lesz. Ezért jobb, mint kézzel színezni.</li>
+    <li>Jelöld ki az <code class="inline">F2:F37</code> tartományt: <b>Feltételes formázás → Színskálák → Zöld - sárga - piros</b> (ahol a zöld van fent, az a legnagyobb értéké).</li>
+    <li>Szabályok javítása, törlése: <b>Feltételes formázás → Szabályok kezelése</b>.</li>
+</ul>
+    </details>
+    <details class="megoldasok">
+        <summary>🔍 Ellenőrző értékek</summary>
+        <p>7 hiányzás-cella lesz piros (pl. Kovács Kata 41, Somogyi Péter 44). A szolfézsban 8 db 5-ös (zöld) és 6 db 1-es (piros) van.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+<div class="task-card">
+    <h3>6. Teljes sor kiemelése képlettel</h3>
+    <p class="feladat">Feltételes formázással emeld ki halványsárga kitöltéssel a teljes sort (A–H oszlop) azoknál a növendékeknél, akik szerepeltek a vizsgakoncerten!</p>
+    <details>
+        <summary>📘 Részletes útmutató</summary>
+        <ul>
+    <li>Jelöld ki az <code class="inline">A2:H37</code> tartományt (a fejléc nélkül!).</li>
+    <li><b>Feltételes formázás → Új szabály → A formázandó cellák kijelölése képlettel</b>.</li>
+    <li>Képlet: <code class="inline">=$H2="igen"</code>, majd <b>Formátum… → Kitöltés</b>: halványsárga.</li>
+    <li>Miért <b>$H2</b>? A szabály minden cellára lefut. A <b>$</b> rögzíti a H oszlopot, így a sor minden cellája ugyanazt a H-cellát nézi. A sorszám előtt viszont nincs $, mert soronként más-más H-cellát kell nézni (H2, H3, H4…). Ez ugyanaz a vegyes hivatkozás, mint a képleteknél!</li>
+    <li>Ha csak a bal oldali oszlop lett sárga, vagy elcsúszva színeződik, rossz a képlet vagy a kijelölés: töröld a szabályt, és kezdd újra.</li>
+</ul>
+    </details>
+    <details class="megoldasok">
+        <summary>🔍 Ellenőrző értékek</summary>
+        <p>12 sor lesz sárga, pl. Illés Júlia, Kovács Kata, Gál Noémi, Halász Zoé.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="3">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+<div class="task-card">
+    <h3>7. Haladóknak: a SZŰRŐ függvény</h3>
+    <p class="feladat">Hozz létre egy új munkalapot <b>zongoristák</b> néven! Az <code class="inline">A1</code> cellába egyetlen függvénnyel gyűjtsd ki a növendékek munkalapról a zongoristák összes adatát!</p>
+    <details>
+        <summary>📘 Részletes útmutató</summary>
+        <p><code class="inline">A1: =SZŰRŐ(növendékek!A2:H37;növendékek!C2:C37="zongora")</code></p>
+<ul>
+    <li>Az eredmény magától „kifolyik” a szomszédos cellákba. Ha valamelyik cella nem üres, <code class="inline">#KIÖMLÉS!</code> hibát kapsz.</li>
+    <li>Ez a függvény <b>csak az újabb Excelben</b> (2021, Microsoft 365) van meg. Ha <code class="inline">#NÉV?</code> hibát kapsz, a gépeden régebbi Excel van: ezt jelezd!</li>
+    <li>Az autoszűrő elrejti a sorokat, a SZŰRŐ függvény viszont új helyre másolja őket, és az eredeti táblázat változásával együtt frissül.</li>
+</ul>
+    </details>
+    <details class="megoldasok">
+        <summary>🔍 Ellenőrző értékek</summary>
+        <p>10 sor jelenik meg, az első zongorista (rendezés után): Kovács Kata, 9. évfolyam.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>🤔 Gondolkodj el!</h3>
+    <p>Ma 36 sorral dolgoztál, és minden adat egy táblázatban volt. De mi lenne, ha 3000 növendék lenne, és külön táblázatban lennének a tanárok, a hangszerek és a vizsgák? Minden kérdésnél újra kattintgatnál a szűrőkben, és figyelned kellene, hogy töröld az előzőt.</p>
+    <p>Erre valók az <b>adatbázis-kezelők</b> (például az Access): ott a kérdést (a <b>lekérdezést</b>) egyszer kell megfogalmazni, elmenteni, és bármikor újra lefuttatni. Erről szólnak a következő órák.</p>
+</div>
+
+<div class="task-card">
+    <h3>💾 Mentés és leadás</h3>
+    <p>Leadás előtt ellenőrizd: a munkalap neve <b>növendékek</b>, a válaszok a K–L oszlopban vannak, és a feltételes formázások működnek.</p>
+    <ol>
+        <li>Mentsd el <b>Nevem_11_szures.xlsx</b> néven a szerveren, a saját meghajtód <b>11</b> mappájába! Ha nincs ilyen mappa, hozd létre!</li>
+        <li>Zárd be az Excelt!</li>
+        <li>Nyisd meg a <b>Fájlkezelőt</b>, válaszd ki (egy kattintással) a mentett fájlodat, és másold le (<span class="billentyu-kombo"><b>Ctrl + C</b></span>)!</li>
+        <li>A bal oldalon keresd meg az <b>Ez a gép</b> elemet, kattints rá, majd a jobb oldalon kattints duplán a <b>Beadott</b> mappára!</li>
+        <li>Illeszd be (<span class="billentyu-kombo"><b>Ctrl + V</b></span>)!</li>
+    </ol>
+    <p class="kiemeles">Ha nem látod sem a Beadott mappát, sem a saját mappádat, kérj segítséget!</p>
+</div>
+
+<div class="progress-sticky">
+    <div class="progress-info">
+        <span id="haladas-szoveg">Haladás: 0%</span>
+        <div class="progress-bar-container"><div class="progress-bar-fill" id="progress-fill"></div></div>
+    </div>
+    <div class="pont-info">
+        Pont: <span id="szerzett-pont">0</span> / <span id="max-pont">0</span>
+        <span class="jegy-jelzo" id="varhato-jegy">Várható jegy: -</span>
+    </div>
+</div>
+
+<button id="theme-toggle" title="Sötét/Világos mód">🌙</button>
+</body>
+</html>

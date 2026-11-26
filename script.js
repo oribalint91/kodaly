@@ -336,7 +336,8 @@ const TARTALOM = [
                     { title: "Logikai értékek és formázás", file: "Excel_03_logika.html", active: false },
                     {title: "9ny – Excel alapok: osztálykirándulás", file: "excel_9ny_01_alapok_kirandulas.html", evfolyam: "9ny", active: true},
                     {title: "10. – Excel gyakorlás: hangszerbolt", file: "excel_10_01_hangszerbolt.html", evfolyam: "10", active: true},
-                    {title: "11. – Excel gyakorlás: koncertterem", file: "Excel_11_koncertterem.html", evfolyam: "11", active: true}
+                    {title: "11. – Excel gyakorlás: koncertterem", file: "Excel_11_koncertterem.html", evfolyam: "11", active: true},
+                    {title: "11. – Excel: adatok szűrése, feltételes formázás", file: "Excel_11_02_szures_feltformazas.html", evfolyam: "11", active: true}
                 ]
             },
             {
