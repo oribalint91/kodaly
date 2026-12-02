@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10. évfolyam – Excel csapatdolgozat</title>
+    <link rel="stylesheet" href="../style.css?v=4">
+    <script type="text/javascript" src="../script.js?v=4"></script>
+    <style>
+        .szerep-valaszto { background: var(--card-bg); border: 3px solid var(--secondary); border-radius: 8px; padding: 20px; text-align: center; margin-bottom: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .szerep-gombok { display: flex; justify-content: center; gap: 15px; margin-top: 15px; flex-wrap: wrap; }
+        .szerep-btn { font-size: 1.1rem; font-weight: bold; padding: 10px 20px; cursor: pointer; background-color: var(--secondary); color: white; border: none; border-radius: 6px; transition: transform 0.2s, background-color 0.2s; }
+        .szerep-btn:hover { transform: scale(1.05); background-color: var(--primary); }
+        .szerep-btn small { display: block; font-weight: normal; font-size: 0.8rem; }
+        #feladat-tartalom { display: none; }
+        .szerep-badge { display: inline-block; background: var(--secondary); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.9em; margin-left: 10px; }
+        .resz-cim { margin-top: 35px; border-bottom: 3px solid var(--secondary); padding-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+<h2>🎻 Téli koncertsorozat – Excel csapatdolgozat (10. évfolyam) <span id="szerep-jelzo" class="szerep-badge" style="display:none;"></span></h2>
+
+<div class="intro">
+    <p>A városi <b>téli koncertsorozat</b> három helyszínen zajlott: a <b>Nagyteremben</b>, a <b>Kamarateremben</b> és a <b>Templomban</b>. A szervezők egy munkafüzetet kérnek, amelyben mindhárom helyszín jegyeladásai benne vannak, és van benne közös összesítés és kimutatás is.</p>
+    <p><b>Háromfős csapatokban</b> dolgoztok. Mindenki elkészíti a saját helyszínének munkalapját (1. rész), és megosztja a csapatmeghajtón. A 2. részben a <b>csapatkapitány</b> (a Nagyterem gazdája) összefésüli a munkalapokat, a csapattagok pedig a saját munkalapjukat fejlesztik tovább.</p>
+    <p class="kiemeles">Pontozás: mindenki a <b>saját munkájáért</b> kap pontot. A maximális pontszám mindhárom szerepben ugyanannyi (31 pont). Ha egy csapattárs fájlja nem érkezik meg időben, szólj a tanárnak: a kapitány tartalék munkalapot kap, és senki nem veszít pontot a másik miatt.</p>
+    <p>Dolgozz pontosan a megadott cellákba, és <b>gyakran ments</b> <span class="billentyu-kombo"><b>Ctrl + S</b></span>! A részfeladatok alatti jelölőnégyzetekkel követheted a haladásodat.</p>
+</div>
+
+<div class="szerep-valaszto" id="valaszto-doboz">
+    <h3>Melyik munkalap a tiéd?</h3>
+    <p>Kattints arra a helyszínre, amit a tanártól kaptál! <b>Figyelem:</b> a választás után csak a saját feladataid maradnak a képernyőn.</p>
+    <div class="szerep-gombok">
+        <button class="szerep-btn" onclick="valasztSzerep('A')">🅰️ Nagyterem<small>csapatkapitány</small></button>
+        <button class="szerep-btn" onclick="valasztSzerep('B')">🅱️ Kamaraterem<small>csapattag</small></button>
+        <button class="szerep-btn" onclick="valasztSzerep('C')">©️ Templom<small>csapattag</small></button>
+    </div>
+</div>
+
+<div id="feladat-tartalom">
+
+<h2 class="resz-cim">1. rész – A saját helyszíned munkalapja</h2>
+
+<div class="task-card">
+    <h3>1. feladat – A munkalap előkészítése</h3>
+    <ul>
+        <li>Nyiss egy új munkafüzetet! A munkalap neve legyen: <b data-szerep="A">Nagyterem</b><b data-szerep="B">Kamaraterem</b><b data-szerep="C">Templom</b> (pontosan így)!</li>
+        <li data-szerep="A"><code class="inline">A1</code>: <b>Téli koncertsorozat – Nagyterem</b></li><li data-szerep="B"><code class="inline">A1</code>: <b>Téli koncertsorozat – Kamaraterem</b></li><li data-szerep="C"><code class="inline">A1</code>: <b>Téli koncertsorozat – Templom</b></li>
+        <li><code class="inline">A2</code>: <b>Előadók részesedése:</b> &nbsp; <code class="inline">B2</code>: <b>60%</b></li>
+        <li><code class="inline">A3</code>: <b>Siker határa:</b> &nbsp; <code class="inline">B3</code>: <b>85%</b></li>
+    </ul>
+    <p>Másold ki a helyszíned táblázatát, és illeszd be az <code class="inline">A5</code> cellától kezdve! Az <code class="inline">F5:I5</code> cellákba írd a további fejléceket: <b>Jegybevétel</b>, <b>Előadók része</b>, <b>Telítettség</b>, <b>Megjegyzés</b>.</p>
+    <div class="code-container" data-szerep="A">
+        <button class="copy-btn" onclick="copyCode(this)">Másolás</button>
+        <div class="table-wrap">
+            <table class="tema-tabla">
+                <tr><th>Koncert</th><th>Műfaj</th><th>Jegyár (Ft)</th><th>Férőhely</th><th>Eladott jegy</th></tr>
+                <tr><td>Beethoven: IX. szimfónia</td><td>Klasszikus</td><td>7900</td><td>900</td><td>884</td></tr>
+                <tr><td>Vivaldi: A négy évszak</td><td>Klasszikus</td><td>6500</td><td>900</td><td>812</td></tr>
+                <tr><td>Big Band karácsony</td><td>Jazz</td><td>5900</td><td>900</td><td>655</td></tr>
+                <tr><td>Swing-est</td><td>Jazz</td><td>5200</td><td>900</td><td>497</td></tr>
+                <tr><td>Musical-gála</td><td>Pop</td><td>6900</td><td>900</td><td>900</td></tr>
+                <tr><td>Filmzene-koncert</td><td>Pop</td><td>7400</td><td>900</td><td>869</td></tr>
+                <tr><td>Táncház-gála</td><td>Népzene</td><td>4800</td><td>900</td><td>540</td></tr>
+                <tr><td>Betlehemes est</td><td>Népzene</td><td>3900</td><td>900</td><td>612</td></tr>
+                <tr><td>Ifjúsági kórusfesztivál</td><td>Kórus</td><td>3500</td><td>900</td><td>735</td></tr>
+                <tr><td>Messiás – oratórium</td><td>Kórus</td><td>6200</td><td>900</td><td>798</td></tr>
+            </table>
+        </div>
+    </div>
+    <div class="code-container" data-szerep="B">
+        <button class="copy-btn" onclick="copyCode(this)">Másolás</button>
+        <div class="table-wrap">
+            <table class="tema-tabla">
+                <tr><th>Koncert</th><th>Műfaj</th><th>Jegyár (Ft)</th><th>Férőhely</th><th>Eladott jegy</th></tr>
+                <tr><td>Vonósnégyes-est</td><td>Klasszikus</td><td>4500</td><td>220</td><td>214</td></tr>
+                <tr><td>Zongoraest</td><td>Klasszikus</td><td>4900</td><td>220</td><td>193</td></tr>
+                <tr><td>Jazz trió</td><td>Jazz</td><td>4200</td><td>220</td><td>220</td></tr>
+                <tr><td>Vokál jazz</td><td>Jazz</td><td>3900</td><td>220</td><td>151</td></tr>
+                <tr><td>Akusztik pop</td><td>Pop</td><td>4400</td><td>220</td><td>207</td></tr>
+                <tr><td>Dalszerzők estje</td><td>Pop</td><td>3600</td><td>220</td><td>128</td></tr>
+                <tr><td>Moldvai muzsika</td><td>Népzene</td><td>3200</td><td>220</td><td>176</td></tr>
+                <tr><td>Citeraest</td><td>Népzene</td><td>2800</td><td>220</td><td>99</td></tr>
+                <tr><td>Kamarakórus-est</td><td>Kórus</td><td>3000</td><td>220</td><td>183</td></tr>
+                <tr><td>Gregorián dallamok</td><td>Kórus</td><td>2900</td><td>220</td><td>142</td></tr>
+            </table>
+        </div>
+    </div>
+    <div class="code-container" data-szerep="C">
+        <button class="copy-btn" onclick="copyCode(this)">Másolás</button>
+        <div class="table-wrap">
+            <table class="tema-tabla">
+                <tr><th>Koncert</th><th>Műfaj</th><th>Jegyár (Ft)</th><th>Férőhely</th><th>Eladott jegy</th></tr>
+                <tr><td>Bach: Karácsonyi oratórium</td><td>Klasszikus</td><td>5500</td><td>450</td><td>437</td></tr>
+                <tr><td>Orgonahangverseny</td><td>Klasszikus</td><td>3800</td><td>450</td><td>301</td></tr>
+                <tr><td>Gospel jazz</td><td>Jazz</td><td>4300</td><td>450</td><td>389</td></tr>
+                <tr><td>Szaxofon és orgona</td><td>Jazz</td><td>3900</td><td>450</td><td>246</td></tr>
+                <tr><td>Gyertyafényes pop</td><td>Pop</td><td>4900</td><td>450</td><td>450</td></tr>
+                <tr><td>Karácsonyi slágerek</td><td>Pop</td><td>4600</td><td>450</td><td>402</td></tr>
+                <tr><td>Adventi népénekek</td><td>Népzene</td><td>2500</td><td>450</td><td>318</td></tr>
+                <tr><td>Regölés és kántálás</td><td>Népzene</td><td>2200</td><td>450</td><td>205</td></tr>
+                <tr><td>Gyermekkórus adventi koncertje</td><td>Kórus</td><td>2000</td><td>450</td><td>433</td></tr>
+                <tr><td>Éjféli mise kórussal</td><td>Kórus</td><td>3000</td><td>450</td><td>389</td></tr>
+            </table>
+        </div>
+    </div>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+2 pont)</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>2. feladat – Jegybevétel és az előadók része</h3>
+    <ul>
+        <li><b>F – Jegybevétel:</b> mennyi pénz folyt be az adott koncertre eladott jegyekből?</li>
+        <li><b>G – Előadók része:</b> a jegybevételnek a <code class="inline">B2</code> cellában megadott százaléka, egész forintra kerekítve. A százalékot a <code class="inline">B2</code> cellából vedd!</li>
+    </ul>
+    <div class="feladat-ellenorzo" data-pont="3">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+3 pont)</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>3. feladat – Telítettség és megjegyzés</h3>
+    <ul>
+        <li><b>H – Telítettség:</b> a férőhelyek hány százalékát adták el? Százalék formátum, 1 tizedesjegy.</li>
+        <li><b>I – Megjegyzés:</b> jelenjen meg a <b>Siker</b> felirat, ha a telítettség eléri a <code class="inline">B3</code> cellában megadott határt! Különben a cella maradjon üres. A határt a <code class="inline">B3</code> cellából vedd!</li>
+    </ul>
+    <div class="feladat-ellenorzo" data-pont="3">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+3 pont)</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>4. feladat – A helyszín összesítése</h3>
+    <p>Az A oszlopba a felirat, a B oszlopba a képlet kerüljön, <b>pontosan ezekbe a sorokba</b> (a kapitány a B17, B18 és B20 cellára hivatkozik majd):</p>
+    <div class="table-wrap">
+        <table class="tema-tabla">
+            <tr><th>Sor</th><th>Felirat (A oszlop)</th><th>Mit számolj a B oszlopban?</th></tr>
+            <tr><td>17</td><td>Eladott jegyek összesen:</td><td>az E oszlop összege</td></tr>
+            <tr><td>18</td><td>Teljes jegybevétel:</td><td>az F oszlop összege</td></tr>
+            <tr><td>19</td><td>Legnagyobb jegybevétel:</td><td>az F oszlop legnagyobb értéke</td></tr>
+            <tr><td>20</td><td>Legnagyobb bevételű koncert:</td><td>a hozzá tartozó koncert <b>neve</b></td></tr>
+            <tr><td>21</td><td>Sikeres koncertek száma:</td><td>hány „Siker” van az I oszlopban</td></tr>
+            <tr><td>22</td><td>Átlagos telítettség:</td><td>a H oszlop átlaga (százalék)</td></tr>
+        </table>
+    </div>
+    <div class="feladat-ellenorzo" data-pont="5">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+5 pont)</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>5. feladat – Műfajonként</h3>
+    <p>A <code class="inline">K5</code> cellától kezdve készítsd el ezt a táblázatot! A K oszlopba te írod be a műfajokat, a többi oszlopba képlet kerüljön. Az <code class="inline">L6:N6</code> képleteit egyszer írd meg, és másold le a 10. sorig!</p>
+    <div class="table-wrap">
+        <table class="tema-tabla">
+            <tr><th>Műfaj</th><th>Koncertek</th><th>Eladott jegy</th><th>Jegybevétel</th></tr>
+            <tr><td>Klasszikus</td><td>?</td><td>?</td><td>?</td></tr>
+            <tr><td>Jazz</td><td>?</td><td>?</td><td>?</td></tr>
+            <tr><td>Pop</td><td>?</td><td>?</td><td>?</td></tr>
+            <tr><td>Népzene</td><td>?</td><td>?</td><td>?</td></tr>
+            <tr><td>Kórus</td><td>?</td><td>?</td><td>?</td></tr>
+        </table>
+    </div>
+    <div class="feladat-ellenorzo" data-pont="4">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+4 pont)</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>6. feladat – Formázás</h3>
+    <ul>
+        <li><code class="inline">B2:B3</code>: százalék formátum; minden pénzösszeg: <b>Pénznem, Ft, 0 tizedesjegy</b>.</li>
+        <li>A fejlécek félkövérek, háttérszínnel; a táblázatoknak legyen szegélye; az oszlopok legyenek elég szélesek.</li>
+    </ul>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+2 pont)</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>7. feladat – Megosztás a csapattal</h3>
+    <p>Mentsd el a munkádat <b data-szerep="A">Nevem_Nagyterem.xlsx</b><b data-szerep="B">Nevem_Kamaraterem.xlsx</b><b data-szerep="C">Nevem_Templom.xlsx</b> néven a saját meghajtódra, zárd be az Excelt, majd a Fájlkezelőben másold be a fájlt a <b>csapatotok közös meghajtójára</b>! Szólj a kapitánynak, hogy fent van. A közös meghajtón lévő fájlt ezután ne nyisd meg; a 2. részt a saját példányodban folytasd!</p>
+    <div class="feladat-ellenorzo" data-pont="1">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+1 pont)</label>
+    </div>
+</div>
+
+<h2 class="resz-cim" data-szerep="A">2. rész – Csapatkapitány: összefésülés</h2>
+
+<div class="task-card" data-szerep="A">
+    <h3>8. feladat – A három munkalap egy munkafüzetbe</h3>
+    <p>Másold át a <b>Kamaraterem</b> és a <b>Templom</b> munkalapot a csapattársak fájljaiból a saját munkafüzetedbe (<b>Áthelyezés vagy másolás… → Másolat készítése</b>), a sorrend legyen: Nagyterem, Kamaraterem, Templom. Mentsd el a munkafüzetet <b>Csapatnev_10_koncert.xlsx</b> néven!</p>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+2 pont)</label>
+    </div>
+</div>
+
+<div class="task-card" data-szerep="A">
+    <h3>9. feladat – Összesítő munkalap</h3>
+    <p>Szúrj be egy <b>Összesítő</b> nevű munkalapot az első helyre, és készítsd el ezt a táblázatot az <code class="inline">A1</code> cellától:</p>
+    <div class="table-wrap">
+        <table class="tema-tabla">
+            <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+            <tr><td>1</td><td>Helyszín</td><td>Eladott jegy</td><td>Jegybevétel</td><td>Részesedés</td><td>Legnagyobb bevételű koncert</td></tr>
+            <tr><td>2</td><td>Nagyterem</td><td>?</td><td>?</td><td>?</td><td>?</td></tr>
+            <tr><td>3</td><td>Kamaraterem</td><td>?</td><td>?</td><td>?</td><td>?</td></tr>
+            <tr><td>4</td><td>Templom</td><td>?</td><td>?</td><td>?</td><td>?</td></tr>
+            <tr><td>5</td><td>Összesen</td><td>?</td><td>?</td><td>?</td><td></td></tr>
+        </table>
+    </div>
+    <ul>
+        <li>A B, C és E oszlopban <b>hivatkozz</b> a helyszínek munkalapjainak megfelelő celláira (ne gépelj be számot)!</li>
+        <li>A <b>Részesedés</b>: a teljes jegybevétel hányad része jött az adott helyszínről (százalék, 1 tizedesjegy). Egy képletet írj, és másold le!</li>
+    </ul>
+    <div class="feladat-ellenorzo" data-pont="4">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+4 pont)</label>
+    </div>
+</div>
+
+<div class="task-card" data-szerep="A">
+    <h3>10. feladat – Minden koncert egy listában</h3>
+    <p>Szúrj be egy <b>Összes</b> nevű munkalapot! Az <code class="inline">A1:I1</code> cellákba írd a fejlécet: <b>Helyszín, Koncert, Műfaj, Jegyár, Férőhely, Eladott jegy, Jegybevétel, Előadók része, Telítettség</b>. Alá másold mindhárom helyszín <code class="inline">A6:H15</code> tartományát <b>értékként beillesztve</b> a <code class="inline">B2</code>, <code class="inline">B12</code> és <code class="inline">B22</code> cellától, az A oszlopba pedig írd be a helyszín nevét!</p>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+2 pont)</label>
+    </div>
+</div>
+
+<div class="task-card" data-szerep="A">
+    <h3>11. feladat – Kimutatás</h3>
+    <ul>
+        <li>Az <b>Összes</b> lap listájából készíts kimutatást új munkalapra, amelynek neve <b>Kimutatás</b>: <b>Sorok:</b> Műfaj, <b>Oszlopok:</b> Helyszín, <b>Értékek:</b> Jegybevétel összege. A számok Ft formátumúak legyenek!</li>
+        <li>A kimutatásból olvasd le, és írd be az <b>Összesítő</b> lapra:
+            <ul>
+                <li><code class="inline">A8</code>: <i>Legtöbb jegybevételt hozó műfaj:</i> &nbsp; <code class="inline">B8</code>: a műfaj neve</li>
+                <li><code class="inline">A9</code>: <i>Templom, jazz koncertek jegybevétele:</i> &nbsp; <code class="inline">B9</code>: az összeg</li>
+            </ul>
+        </li>
+    </ul>
+    <div class="feladat-ellenorzo" data-pont="3">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+3 pont)</label>
+    </div>
+</div>
+
+<h2 class="resz-cim" data-szerep="B C">2. rész – Csapattag: a saját munkalapod továbbfejlesztése</h2>
+
+<div class="task-card" data-szerep="B C">
+    <h3>8. feladat – Diagram</h3>
+    <p>Készíts <b>oszlopdiagramot</b> a műfajonkénti jegybevételből (<code class="inline">K5:K10</code> és <code class="inline">N5:N10</code>)! Legyen címe és függőleges tengelycíme (Ft), és helyezd a műfajtáblázat alá!</p>
+    <div class="feladat-ellenorzo" data-pont="3">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+3 pont)</label>
+    </div>
+</div>
+
+<div class="task-card" data-szerep="B C">
+    <h3>9. feladat – Feltételes formázás</h3>
+    <ul>
+        <li>A H oszlopban (telítettség) legyen <b>színskála</b>!</li>
+        <li>Az I oszlopban a <b>Siker</b> feliratú cellák legyenek zöld kitöltésűek!</li>
+    </ul>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+2 pont)</label>
+    </div>
+</div>
+
+<div class="task-card" data-szerep="B C">
+    <h3>10. feladat – Rendezett másolat</h3>
+    <p>Készíts másolatot a saját munkalapodról ugyanebbe a munkafüzetbe <b>Rendezett</b> néven, és azon rendezd a koncerteket (<code class="inline">A5:I15</code>) <b>telítettség szerint csökkenő</b> sorrendbe!</p>
+    <div class="feladat-ellenorzo" data-pont="3">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+3 pont)</label>
+    </div>
+</div>
+
+<div class="task-card" data-szerep="B C">
+    <h3>11. feladat – Mi lenne, ha…?</h3>
+    <p>A <b>Rendezett</b> lapon írd át az előadók részesedését 70%-ra! Írd be a <code class="inline">A24</code> cellába: <i>Előadók része összesen:</i>, a <code class="inline">B24</code> cellába pedig egy képletet, amely összeadja az előadóknak járó összegeket! (Az eredeti munkalapodon a 60% maradjon!)</p>
+    <div class="feladat-ellenorzo" data-pont="3">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+3 pont)</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>12. feladat – Beadás</h3>
+    <p data-szerep="B C">Mentsd el a saját fájlodat (<span class="billentyu-kombo"><b>Ctrl + S</b></span>), zárd be az Excelt, majd a Fájlkezelőből másold be a fájlt a <b>Dolgozatok</b> megosztott meghajtóra! Kérdezd meg, hogy megérkezett-e!</p>
+    <p data-szerep="A">Mentsd el a csapat munkafüzetét (<span class="billentyu-kombo"><b>Ctrl + S</b></span>), zárd be az Excelt, majd a Fájlkezelőből másold be a <b>csapat munkafüzetét és a saját fájlodat is</b> a <b>Dolgozatok</b> megosztott meghajtóra! Kérdezd meg, hogy megérkezett-e!</p>
+</div>
+
+</div>
+
+<div class="progress-sticky" id="sticky-bar" style="display: none;">
+    <div class="progress-info">
+        <span id="haladas-szoveg">Haladás: 0%</span>
+        <div class="progress-bar-container"><div class="progress-bar-fill" id="progress-fill"></div></div>
+    </div>
+    <div class="pont-info">
+        Önértékelés: <span id="szerzett-pont">0</span> / <span id="max-pont">0</span>
+        <span class="jegy-jelzo" id="varhato-jegy">Várható jegy: -</span>
+    </div>
+</div>
+
+<script>
+    const SZEREP_NEV = {A: 'Nagyterem – kapitány', B: 'Kamaraterem', C: 'Templom'};
+    function valasztSzerep(sz) {
+        // A más szerephez tartozó részeket kivesszük az oldalból, így a pontszámítás is csak a saját feladatokat nézi
+        document.querySelectorAll('[data-szerep]').forEach(el => {
+            if (!el.dataset.szerep.split(' ').includes(sz)) el.remove();
+        });
+        document.getElementById('valaszto-doboz').style.display = 'none';
+        document.getElementById('feladat-tartalom').style.display = 'block';
+        document.getElementById('sticky-bar').style.display = 'flex';
+        const jelzo = document.getElementById('szerep-jelzo');
+        jelzo.innerText = SZEREP_NEV[sz];
+        jelzo.style.display = 'inline-block';
+        let max = 0;
+        document.querySelectorAll('.feladat-ellenorzo').forEach(e => max += parseInt(e.dataset.pont) || 0);
+        document.getElementById('max-pont').innerText = max;
+        const elso = document.querySelector('.kesz-box');
+        if (elso) elso.dispatchEvent(new Event('change'));
+    }
+    window.addEventListener('beforeunload', function(e) { e.preventDefault(); e.returnValue = ''; });
+</script>
+
+<button id="theme-toggle" title="Sötét/Világos mód">🌙</button>
+</body>
+</html>
