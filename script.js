@@ -338,6 +338,8 @@ const TARTALOM = [
                     {title: "10. – Excel gyakorlás: hangszerbolt", file: "excel_10_01_hangszerbolt.html", evfolyam: "10", active: true},
                     {title: "10. – Excel csapatmunka: hangszerbolt-hálózat", file: "excel_10_02_csapatmunka_halozat.html", evfolyam: "10", active: true},
                     {title: "10. – Excel csapatdolgozat: téli koncertsorozat", file: "excel_10_dolgozat_koncert.html", evfolyam: "10", active: false},
+                    {title: "10. – Excel csapatmunka haladóknak: hangszerbolt-hálózat (kimutatással)", file: "excel_10_03_csapatmunka_halozat_halado.html", evfolyam: "10", active: false},
+                    {title: "10. – Excel csapatdolgozat haladóknak: téli koncertsorozat (kimutatással)", file: "excel_10_dolgozat_koncert_halado.html", evfolyam: "10", active: false},
                     {title: "11. – Excel gyakorlás: koncertterem", file: "Excel_11_koncertterem.html", evfolyam: "11", active: true},
                     {title: "11. – Excel: adatok szűrése, feltételes formázás", file: "Excel_11_02_szures_feltformazas.html", evfolyam: "11", active: true}
                 ]

@@ -22,17 +22,16 @@
 <h2>🎄 Excel csapatmunka: a Hangjegy hangszerbolt-hálózat <span id="szerep-jelzo" class="szerep-badge" style="display:none;"></span></h2>
 
 <div class="intro">
-    <p>A <b>Hangjegy</b> hangszerbolt-hálózatnak három fióküzlete van: <b>Budapesten, Debrecenben és Szegeden</b>. Mindegyik bolt elküldte a decemberi eladásait. A cégvezetés egyetlen munkafüzetet kér, amelyben mindhárom fiók adatai benne vannak, és van benne egy közös összesítés is.</p>
-    <p>Most <b>háromfős csapatokban</b> dolgoztok, ahogy egy valódi irodában is. Mindenki elkészíti a saját fiókjának munkalapját, aztán megosztjátok egymással a csapatmeghajtón. Végül a <b>csapatkapitány</b> (a budapesti fiók gazdája) egy munkafüzetbe gyűjti a három munkalapot, összesítést és <b>kimutatást</b> készít belőlük.</p>
-    <p>Ami ismétlés: <b>rögzített ($) hivatkozás, KEREKÍTÉS, HA, SZUM, MAX, MIN, DARABTELI, SZUMHA, INDEX + HOL.VAN</b>.<br>
-    Ami új: <b>munkalap másolása másik munkafüzetbe, hivatkozás másik munkalapra, értékek beillesztése, kimutatás</b>.</p>
-    <p><b>Időbeosztás:</b> kb. 20 perc a saját munkalap (1–7.), 5 perc a megosztás, a maradékban a kapitány összefésül, a többiek a saját 2. részüket csinálják. A 🌟 jelű feladatok szorgalmiak.</p>
-    <p class="kiemeles">Fontos: a csapat munkalapjai csak akkor illeszthetők össze, ha <b>mindenki pontosan ugyanazokba a cellákba</b> dolgozik, amiket a feladat megad!</p>
+    <p>A <b>Hangjegy</b> hangszerbolt-hálózatnak három fióküzlete van: <b>Budapesten, Debrecenben és Szegeden</b>. Mindegyik bolt elküldte a decemberi eladásait. A cégvezetés egyetlen munkafüzetet kér, amelyben mindhárom fiók munkalapja benne van, és egy összesítés is.</p>
+    <p>Most <b>háromfős csapatokban</b> dolgoztok. Mindenki elkészíti a saját fiókjának munkalapját, és megosztja a csapatmeghajtón. A <b>csapatkapitány</b> (a budapesti fiók gazdája) egy munkafüzetbe gyűjti a három munkalapot, és összesítést készít.</p>
+    <p>Amit használni fogtok: <b>rögzített ($) hivatkozás, KEREKÍTÉS, HA, SZUM, MAX, DARABTELI</b>, diagram. Újdonság csak a kapitánynak lesz: <b>munkalap átmásolása</b> és <b>hivatkozás másik munkalapra</b>, de ehhez lépésenként leírást kap.</p>
+    <p>A 🌟 jelű feladatok szorgalmiak.</p>
+    <p class="kiemeles">Fontos: a munkalapok csak akkor illeszthetők össze, ha <b>mindenki pontosan ugyanazokba a cellákba</b> dolgozik, amiket a feladat megad!</p>
 </div>
 
 <div class="szerep-valaszto" id="valaszto-doboz">
     <h3>Melyik munkalap a tiéd?</h3>
-    <p>A tanár megmondja, ki melyik fiókot kapja. A csapatkapitány legyen az, aki magabiztosabban mozog az Excelben. <b>A választás után csak a saját feladataid maradnak a képernyőn.</b> Ha rosszat választottál, frissítsd az oldalt (<span class="billentyu-kombo"><b>F5</b></span>)!</p>
+    <p>A tanár megmondja, ki melyik fiókot kapja. <b>A választás után csak a saját feladataid maradnak a képernyőn.</b> Ha rosszat választottál, frissítsd az oldalt (<span class="billentyu-kombo"><b>F5</b></span>)!</p>
     <div class="szerep-gombok">
         <button class="szerep-btn" onclick="valasztSzerep('A')">🅰️ Budapest<small>csapatkapitány</small></button>
         <button class="szerep-btn" onclick="valasztSzerep('B')">🅱️ Debrecen<small>csapattag</small></button>
@@ -47,7 +46,7 @@
 <div class="task-card">
     <h3>1. feladat – A munkalap előkészítése</h3>
     <ul>
-        <li>Nyiss egy új munkafüzetet! A munkalap neve (lent a fülön, dupla kattintással átnevezhető) legyen: <b data-szerep="A">Budapest</b><b data-szerep="B">Debrecen</b><b data-szerep="C">Szeged</b>. Pontosan így, ékezettel, szóköz nélkül!</li>
+        <li>Nyiss egy új munkafüzetet! A munkalap neve (lent a fülön, dupla kattintással átnevezhető) legyen: <b data-szerep="A">Budapest</b><b data-szerep="B">Debrecen</b><b data-szerep="C">Szeged</b>. Pontosan így!</li>
         <li data-szerep="A"><code class="inline">A1</code>: <b>Hangjegy hangszerbolt – Budapest</b></li><li data-szerep="B"><code class="inline">A1</code>: <b>Hangjegy hangszerbolt – Debrecen</b></li><li data-szerep="C"><code class="inline">A1</code>: <b>Hangjegy hangszerbolt – Szeged</b></li>
         <li><code class="inline">A2</code>: <b>ÁFA:</b> &nbsp; <code class="inline">B2</code>: <b>27%</b></li>
         <li data-szerep="A"><code class="inline">A3</code>: <b>Decemberi kedvezmény:</b> &nbsp; <code class="inline">B3</code>: <b>10%</b></li><li data-szerep="B"><code class="inline">A3</code>: <b>Decemberi kedvezmény:</b> &nbsp; <code class="inline">B3</code>: <b>15%</b></li><li data-szerep="C"><code class="inline">A3</code>: <b>Decemberi kedvezmény:</b> &nbsp; <code class="inline">B3</code>: <b>20%</b></li>
@@ -110,7 +109,7 @@
     <p>Ellenőrzés: az első termék a 6., az utolsó a 15. sorban van.</p>
     <details>
         <summary>Miért kell a munkalapot átnevezni?</summary>
-        <p>A csapatkapitány a te munkalapodra fog hivatkozni, például így: <code class="inline">=Debrecen!B18</code>. Ha a lapod neve <i>Munka1</i> marad, a kapitány munkafüzetében három <i>Munka1</i> lenne, és senki nem tudná, melyik melyik fiók.</p>
+        <p>A kapitány munkafüzetébe mindhárom fiók munkalapja bekerül. Ha mindegyiknek <i>Munka1</i> lenne a neve, senki nem tudná, melyik melyik fiók.</p>
     </details>
     <div class="feladat-ellenorzo" data-pont="1">
         <label><input type="checkbox" class="kesz-box"> Kész</label>
@@ -126,7 +125,7 @@
     </ul>
     <details>
         <summary>Segítség: a képletek</summary>
-        <p><code class="inline">E6: =KEREKÍTÉS(C6*(1+$B$2);0)</code><br><code class="inline">F6: =KEREKÍTÉS(E6*(1-$B$3);0)</code></p><p>A $ jel nélkül a lemásolt képlet a B3, B4, B5… cellákat nézné, amelyek üresek!</p>
+        <p><code class="inline">E6: =KEREKÍTÉS(C6*(1+$B$2);0)</code><br><code class="inline">F6: =KEREKÍTÉS(E6*(1-$B$3);0)</code></p><p>Ugyanígy csináltátok a hangszerboltban is. A $ jel nélkül a lemásolt képlet a B3, B4, B5… cellákat nézné, amelyek üresek!</p>
     </details>
     <details>
         <summary>🔍 Ellenőrizd magad!</summary>
@@ -141,7 +140,7 @@
 <div class="task-card">
     <h3>3. feladat – Bevétel és megjegyzés</h3>
     <ul>
-        <li><b>G – Bevétel:</b> mennyi pénz folyt be az adott termékből (akciós ár × eladott darab)?</li>
+        <li><b>G – Bevétel:</b> akciós ár × eladott darab.</li>
         <li><b>H – Megjegyzés:</b> jelenjen meg a <b>Sláger</b> felirat, ha a termékből legalább 10 darabot adtak el! Különben a cella maradjon üres.</li>
     </ul>
     <details>
@@ -167,91 +166,29 @@
             <tr><td>17</td><td>Eladott darab összesen:</td><td>a D oszlop összege</td></tr>
             <tr><td>18</td><td>Teljes bevétel:</td><td>a G oszlop összege</td></tr>
             <tr><td>19</td><td>Legnagyobb bevétel:</td><td>a G oszlop legnagyobb értéke</td></tr>
-            <tr><td>20</td><td>Legnagyobb bevételű termék:</td><td>a hozzá tartozó termék <b>neve</b></td></tr>
-            <tr><td>21</td><td>Slágerek száma:</td><td>hány „Sláger” van a H oszlopban</td></tr>
-            <tr><td>22</td><td>Legolcsóbb akciós ár:</td><td>az F oszlop legkisebb értéke</td></tr>
+            <tr><td>20</td><td>Slágerek száma:</td><td>hány „Sláger” van a H oszlopban</td></tr>
         </table>
     </div>
-    <p class="kiemeles">A csapatkapitány a B17, B18 és B20 cellára fog hivatkozni. Ha máshová kerül, rossz számokat kap!</p>
-    <details>
-        <summary>Segítség: a legnagyobb bevételű termék neve</summary>
-        <p><code class="inline">B20: =INDEX(A6:A15;HOL.VAN(B19;G6:G15;0))</code></p><p>A HOL.VAN megmondja, hányadik sorban van a legnagyobb bevétel, az INDEX pedig kiveszi az A oszlop ugyanannyiadik elemét.</p>
-    </details>
-    <details>
-        <summary>Segítség: a többi képlet</summary>
-        <p><code class="inline">B17: =SZUM(D6:D15)</code> · <code class="inline">B18: =SZUM(G6:G15)</code> · <code class="inline">B19: =MAX(G6:G15)</code><br><code class="inline">B21: =DARABTELI(H6:H15;"Sláger")</code> · <code class="inline">B22: =MIN(F6:F15)</code></p>
-    </details>
-    <details>
-        <summary>🔍 Ellenőrizd magad!</summary>
-        <p data-szerep="A">B17: <b>134</b> · B18: <b>5 898 567</b> · B19: <b>1 268 730</b> · B20: <b>Digitális zongora</b> · B21: <b>4</b> · B22: <b>4 115</b></p><p data-szerep="B">B17: <b>116</b> · B18: <b>3 359 960</b> · B19: <b>798 832</b> · B20: <b>Digitális zongora</b> · B21: <b>5</b> · B22: <b>3 346</b></p><p data-szerep="C">B17: <b>124</b> · B18: <b>2 343 505</b> · B19: <b>420 624</b> · B20: <b>Szintetizátor</b> · B21: <b>5</b> · B22: <b>4 166</b></p>
-    </details>
-    <div class="feladat-ellenorzo" data-pont="4">
-        <label><input type="checkbox" class="kesz-box"> Kész</label>
-        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+4 pont)</label>
-    </div>
-</div>
-
-<div class="task-card">
-    <h3>5. feladat – Kategóriánként</h3>
-    <p>A <code class="inline">J5</code> cellától kezdve készítsd el ezt a táblázatot! A J oszlopba te írod be a kategóriákat, a K és L oszlopba képlet kerüljön.</p>
-    <div class="table-wrap">
-        <table class="tema-tabla">
-            <tr><th>Kategória</th><th>Eladott (db)</th><th>Bevétel</th></tr>
-            <tr><td>Húros</td><td>?</td><td>?</td></tr>
-            <tr><td>Fúvós</td><td>?</td><td>?</td></tr>
-            <tr><td>Ütős</td><td>?</td><td>?</td></tr>
-            <tr><td>Billentyűs</td><td>?</td><td>?</td></tr>
-            <tr><td>Kiegészítő</td><td>?</td><td>?</td></tr>
-        </table>
-    </div>
-    <p class="kiemeles">A <code class="inline">K6</code> és <code class="inline">L6</code> képletét egyszer írd meg, és másold le a 10. sorig!</p>
+    <p class="kiemeles">A csapatkapitány a B17 és a B18 cellát fogja használni. Ha máshová kerül, rossz számokat kap!</p>
     <details>
         <summary>Segítség</summary>
-        <p><code class="inline">K6: =SZUMHA($B$6:$B$15;J6;$D$6:$D$15)</code><br><code class="inline">L6: =SZUMHA($B$6:$B$15;J6;$G$6:$G$15)</code></p><p>A tartományok rögzítettek, a feltétel (J6) soronként változik.</p>
+        <p><code class="inline">B17: =SZUM(D6:D15)</code> · <code class="inline">B18: =SZUM(G6:G15)</code><br><code class="inline">B19: =MAX(G6:G15)</code> · <code class="inline">B20: =DARABTELI(H6:H15;"Sláger")</code></p>
     </details>
     <details>
         <summary>🔍 Ellenőrizd magad!</summary>
-        <div data-szerep="A">    <div class="table-wrap">
-        <table class="tema-tabla">
-            <tr><th>Kategória</th><th>Eladott (db)</th><th>Bevétel</th></tr>
-            <tr><td>Húros</td><td>13</td><td>1 189 863</td></tr>
-            <tr><td>Fúvós</td><td>36</td><td>821 138</td></tr>
-            <tr><td>Ütős</td><td>14</td><td>1 272 159</td></tr>
-            <tr><td>Billentyűs</td><td>15</td><td>1 978 533</td></tr>
-            <tr><td>Kiegészítő</td><td>56</td><td>636 874</td></tr>
-        </table>
-    </div></div><div data-szerep="B">    <div class="table-wrap">
-        <table class="tema-tabla">
-            <tr><th>Kategória</th><th>Eladott (db)</th><th>Bevétel</th></tr>
-            <tr><td>Húros</td><td>16</td><td>859 288</td></tr>
-            <tr><td>Fúvós</td><td>5</td><td>711 393</td></tr>
-            <tr><td>Ütős</td><td>42</td><td>389 907</td></tr>
-            <tr><td>Billentyűs</td><td>11</td><td>1 146 431</td></tr>
-            <tr><td>Kiegészítő</td><td>42</td><td>252 941</td></tr>
-        </table>
-    </div></div><div data-szerep="C">    <div class="table-wrap">
-        <table class="tema-tabla">
-            <tr><th>Kategória</th><th>Eladott (db)</th><th>Bevétel</th></tr>
-            <tr><td>Húros</td><td>24</td><td>595 266</td></tr>
-            <tr><td>Fúvós</td><td>17</td><td>495 192</td></tr>
-            <tr><td>Ütős</td><td>22</td><td>424 279</td></tr>
-            <tr><td>Billentyűs</td><td>16</td><td>581 154</td></tr>
-            <tr><td>Kiegészítő</td><td>45</td><td>247 614</td></tr>
-        </table>
-    </div></div>
+        <p data-szerep="A">B17: <b>134</b> · B18: <b>5 898 567</b> · B19: <b>1 268 730</b> · B20: <b>4</b></p><p data-szerep="B">B17: <b>116</b> · B18: <b>3 359 960</b> · B19: <b>798 832</b> · B20: <b>5</b></p><p data-szerep="C">B17: <b>124</b> · B18: <b>2 343 505</b> · B19: <b>420 624</b> · B20: <b>5</b></p>
     </details>
-    <div class="feladat-ellenorzo" data-pont="2">
+    <div class="feladat-ellenorzo" data-pont="3">
         <label><input type="checkbox" class="kesz-box"> Kész</label>
-        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+2 pont)</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+3 pont)</label>
     </div>
 </div>
 
 <div class="task-card">
-    <h3>6. feladat – Formázás</h3>
+    <h3>5. feladat – Formázás</h3>
     <ul>
-        <li><code class="inline">B2:B3</code>: százalék formátum.</li>
-        <li>Minden pénzösszeg: <b>Pénznem, Ft, 0 tizedesjegy</b>.</li>
-        <li>A fejlécek félkövérek, háttérszínnel; a táblázatoknak legyen szegélye; az oszlopok legyenek elég szélesek.</li>
+        <li><code class="inline">B2:B3</code>: százalék formátum; minden pénzösszeg: <b>Pénznem, Ft, 0 tizedesjegy</b>.</li>
+        <li>A fejléc félkövér, háttérszínnel; a táblázatnak legyen szegélye; az oszlopok legyenek elég szélesek.</li>
     </ul>
     <div class="feladat-ellenorzo" data-pont="1">
         <label><input type="checkbox" class="kesz-box"> Kész</label>
@@ -260,7 +197,7 @@
 </div>
 
 <div class="task-card">
-    <h3>7. feladat – Megosztás a csapattal</h3>
+    <h3>6. feladat – Megosztás a csapattal</h3>
     <ol>
         <li>Mentsd el a munkádat <b data-szerep="A">Nevem_Budapest.xlsx</b><b data-szerep="B">Nevem_Debrecen.xlsx</b><b data-szerep="C">Nevem_Szeged.xlsx</b> néven a szerveren, a saját meghajtód <b>10</b> mappájába (pl. <i>KovacsAnna_Debrecen.xlsx</i>)!</li>
         <li>Zárd be az Excelt!</li>
@@ -268,17 +205,17 @@
         <li>Nyisd meg az <b>Ez a gép</b> alatt a <b>csapatotok közös meghajtóját</b>, és illeszd be (<span class="billentyu-kombo"><b>Ctrl + V</b></span>)!</li>
         <li>Szólj a csapatkapitánynak, hogy fent van!</li>
     </ol>
-    <p class="kiemeles">A közös meghajtón lévő fájlt ezután már ne nyisd meg és ne írd felül: azt a kapitány használja. A 2. részt a saját példányodban folytasd!</p>
+    <p class="kiemeles">A közös meghajtón lévő fájlt ezután ne nyisd meg: azt a kapitány használja. A 2. részt a saját példányodban folytasd!</p>
     <div class="feladat-ellenorzo" data-pont="1">
         <label><input type="checkbox" class="kesz-box"> Kész</label>
         <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+1 pont)</label>
     </div>
 </div>
 
-<h2 class="resz-cim" data-szerep="A">2. rész – A csapatkapitány feladatai: összefésülés</h2>
+<h2 class="resz-cim" data-szerep="A">2. rész – Csapatkapitány: a munkalapok összegyűjtése</h2>
 
 <div class="task-card" data-szerep="A">
-    <h3>8. feladat – A három munkalap egy munkafüzetbe</h3>
+    <h3>7. feladat – A három munkalap egy munkafüzetbe</h3>
     <ol>
         <li>Nyisd meg újra a saját fájlodat (benne van a <b>Budapest</b> munkalap)!</li>
         <li>Nyisd meg a csapatmeghajtóról a debreceni fájlt is. (Ha azt írja ki, hogy csak olvasásra nyitható meg, az nem baj.)</li>
@@ -287,9 +224,9 @@
         <li>Ugyanezt csináld meg a szegedi fájllal is! Utána a csapattársak fájljait mentés nélkül zárd be.</li>
         <li>Mentsd el a munkafüzetet <b>Csapatnev_10_halozat.xlsx</b> néven (pl. <i>Kovacs_Nagy_Szabo_10_halozat.xlsx</i>)!</li>
     </ol>
-    <p>Most három munkalapod van: <b>Budapest, Debrecen, Szeged</b>.</p>
+    <p>Most három munkalapod van: <b>Budapest, Debrecen, Szeged</b>. Kattints végig rajtuk: minden képlet működik?</p>
     <details>
-        <summary>Ha 10 percen belül nem érkezik meg egy fájl…</summary>
+        <summary>Ha nem érkezik meg egy fájl…</summary>
         <p>…szólj a tanárnak! Tőle kapsz egy tartalék munkalapot, hogy tudj haladni. A csapattársad a saját munkájáért így is megkapja a pontjait.</p>
     </details>
     <div class="feladat-ellenorzo" data-pont="2">
@@ -299,61 +236,66 @@
 </div>
 
 <div class="task-card" data-szerep="A">
-    <h3>9. feladat – Összesítő munkalap</h3>
-    <p>Szúrj be egy új munkalapot <b>Összesítő</b> néven, és helyezd az első helyre (húzd a fület balra)! Készítsd el ezt a táblázatot az <code class="inline">A1</code> cellától:</p>
+    <h3>8. feladat – Összesítő munkalap</h3>
+    <p>Szúrj be egy új munkalapot <b>Összesítő</b> néven (a lapfülek melletti <b>+</b> gombbal), és készítsd el ezt a táblázatot az <code class="inline">A1</code> cellától:</p>
     <div class="table-wrap">
         <table class="tema-tabla">
-            <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
-            <tr><td>1</td><td>Fiók</td><td>Eladott (db)</td><td>Bevétel</td><td>Részesedés</td><td>Legnagyobb bevételű termék</td></tr>
-            <tr><td>2</td><td>Budapest</td><td>?</td><td>?</td><td>?</td><td>?</td></tr>
-            <tr><td>3</td><td>Debrecen</td><td>?</td><td>?</td><td>?</td><td>?</td></tr>
-            <tr><td>4</td><td>Szeged</td><td>?</td><td>?</td><td>?</td><td>?</td></tr>
-            <tr><td>5</td><td>Összesen</td><td>?</td><td>?</td><td>?</td><td></td></tr>
+            <tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+            <tr><td>1</td><td>Fiók</td><td>Eladott (db)</td><td>Bevétel</td></tr>
+            <tr><td>2</td><td>Budapest</td><td>?</td><td>?</td></tr>
+            <tr><td>3</td><td>Debrecen</td><td>?</td><td>?</td></tr>
+            <tr><td>4</td><td>Szeged</td><td>?</td><td>?</td></tr>
+            <tr><td>5</td><td>Összesen</td><td>?</td><td>?</td></tr>
         </table>
     </div>
     <ul>
-        <li>A B, C és E oszlopba <b>ne gépelj be számot</b>: hivatkozz a fiókok munkalapjának B17, B18 és B20 cellájára!</li>
-        <li>A <b>Részesedés</b> azt mutatja, hogy az összes bevétel hányad része jött az adott fiókból (százalék formátum, 1 tizedesjegy). Egy képletet írj, és másold le!</li>
+        <li>A B és C oszlopba <b>ne gépelj be számot</b>: hivatkozz a fiókok munkalapjának B17 és B18 cellájára!</li>
+        <li>Az 5. sorban SZUM függvénnyel add össze a fölötte lévő számokat!</li>
     </ul>
     <details>
         <summary>Segítség: hivatkozás másik munkalapra</summary>
-        <p>Írj egy <code class="inline">=</code> jelet a <code class="inline">B2</code> cellába, kattints lent a <b>Budapest</b> fülre, kattints a <code class="inline">B17</code> cellára, és nyomj <span class="billentyu-kombo"><b>Enter</b></span>-t! Ezt kapod: <code class="inline">=Budapest!B17</code>. A felkiáltójel előtt a munkalap neve áll, utána a cella.</p><p>A Debrecen és Szeged sorát lefelé másolással <b>nem</b> kapod meg (a munkalap neve nem „lép” tovább), azokat külön kell beírni.</p>
+        <ol><li>Kattints a <code class="inline">B2</code> cellára, és írj be egy <code class="inline">=</code> jelet.</li><li>Kattints lent a <b>Budapest</b> fülre, majd a <code class="inline">B17</code> cellára.</li><li>Nyomj <span class="billentyu-kombo"><b>Enter</b></span>-t!</li></ol><p>Ezt kapod: <code class="inline">=Budapest!B17</code>. A felkiáltójel előtt a munkalap neve áll, utána a cella. Ezt a képletet <b>nem</b> lehet lefelé másolni (a munkalap neve nem „lép” tovább), ezért mind a hat cellát így, kattintgatva csináld meg.</p>
     </details>
     <details>
-        <summary>Segítség: részesedés</summary>
+        <summary>🔍 Ellenőrizd magad!</summary>
+            <div class="table-wrap">
+        <table class="tema-tabla">
+            <tr><th>Fiók</th><th>Eladott (db)</th><th>Bevétel</th></tr>
+            <tr><td>Budapest</td><td>134</td><td>5 898 567</td></tr>
+            <tr><td>Debrecen</td><td>116</td><td>3 359 960</td></tr>
+            <tr><td>Szeged</td><td>124</td><td>2 343 505</td></tr>
+            <tr><td>Összesen</td><td>374</td><td>11 602 032</td></tr>
+        </table>
+    </div>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="3">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+3 pont)</label>
+    </div>
+</div>
+
+<div class="task-card" data-szerep="A">
+    <h3>9. feladat – Diagram és formázás</h3>
+    <ul>
+        <li>Az Összesítőben a pénzösszegek legyenek <b>Ft</b> formátumúak, a táblázatnak legyen szegélye, a fejléc legyen félkövér!</li>
+        <li>Készíts <b>oszlopdiagramot</b> a fiókok bevételéből (<code class="inline">A1:A4</code> és <code class="inline">C1:C4</code>, a második tartományt <span class="billentyu-kombo"><b>Ctrl</b></span> lenyomva jelöld ki)! A címe legyen: <i>Decemberi bevétel fiókonként</i>.</li>
+    </ul>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+2 pont)</label>
+    </div>
+</div>
+
+<div class="task-card" data-szerep="A">
+    <h3>🌟 10. feladat – Részesedés</h3>
+    <p>A <code class="inline">D1</code> cellába írd: <b>Részesedés</b>. A D oszlopban számold ki, hogy az összes bevétel hányad része jött az adott fiókból! Egy képletet írj, másold le, és állíts be százalék formátumot!</p>
+    <details>
+        <summary>Segítség</summary>
         <p><code class="inline">D2: =C2/$C$5</code> – a $ azért kell, mert mindig ugyanarra az összesenre osztunk.</p>
     </details>
     <details>
         <summary>🔍 Ellenőrizd magad!</summary>
-            <div class="table-wrap">
-        <table class="tema-tabla">
-            <tr><th>Fiók</th><th>Eladott (db)</th><th>Bevétel</th><th>Részesedés</th><th>Legnagyobb bevételű termék</th></tr>
-            <tr><td>Budapest</td><td>134</td><td>5 898 567</td><td>50,8%</td><td>Digitális zongora</td></tr>
-            <tr><td>Debrecen</td><td>116</td><td>3 359 960</td><td>29,0%</td><td>Digitális zongora</td></tr>
-            <tr><td>Szeged</td><td>124</td><td>2 343 505</td><td>20,2%</td><td>Szintetizátor</td></tr>
-            <tr><td>Összesen</td><td>374</td><td>11 602 032</td><td>100,0%</td><td></td></tr>
-        </table>
-    </div>
-    </details>
-    <div class="feladat-ellenorzo" data-pont="3">
-        <label><input type="checkbox" class="kesz-box"> Kész</label>
-        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+3 pont)</label>
-    </div>
-</div>
-
-<div class="task-card" data-szerep="A">
-    <h3>10. feladat – Minden termék egy listában</h3>
-    <p>A kimutatáshoz egyetlen, összefüggő listára van szükség, amelyben mindhárom fiók termékei benne vannak. Szúrj be egy új munkalapot <b>Összes</b> néven!</p>
-    <ol>
-        <li>Az <code class="inline">A1:H1</code> cellákba írd a fejlécet: <b>Fiók, Termék, Kategória, Nettó ár, Eladott (db), Bruttó ár, Akciós ár, Bevétel</b>.</li>
-        <li>A <b>Budapest</b> lapon jelöld ki az <code class="inline">A6:G15</code> tartományt, másold le (<span class="billentyu-kombo"><b>Ctrl + C</b></span>), majd az <b>Összes</b> lapon kattints a <code class="inline">B2</code> cellára, és illeszd be <b>értékként</b>: <b>Kezdőlap → Beillesztés (a nyíl alatta) → Értékek beillesztése</b> (a <i>123</i>-as ikon)!</li>
-        <li>Ugyanígy a Debrecen lap adatait a <code class="inline">B12</code>, a Szeged lapéit a <code class="inline">B22</code> cellától!</li>
-        <li>Az A oszlopba írd be minden sor elé a fiók nevét (írd be egyszer, és húzd le a kitöltőfogóval)!</li>
-    </ol>
-    <p>Ha jól csináltad, az utolsó termék a 31. sorban van.</p>
-    <details>
-        <summary>Miért kell értékként beilleszteni?</summary>
-        <p>A sima beillesztés a <b>képleteket</b> másolná át. Például a bruttó ár képlete <code class="inline">=KEREKÍTÉS(C6*(1+$B$2);0)</code>, de az Összes lapon a <code class="inline">$B$2</code> cella üres, ezért rossz számok jönnének ki. Az <b>értékek beillesztése</b> csak a kiszámolt számokat hozza át.</p>
+        <p>Budapest: <b>50,8%</b> · Debrecen: <b>29,0%</b> · Szeged: <b>20,2%</b></p>
     </details>
     <div class="feladat-ellenorzo" data-pont="2">
         <label><input type="checkbox" class="kesz-box"> Kész</label>
@@ -361,101 +303,42 @@
     </div>
 </div>
 
-<div class="task-card" data-szerep="A">
-    <h3>11. feladat – Kimutatás</h3>
-    <ol>
-        <li>Kattints az <b>Összes</b> lap listájának bármelyik cellájába, majd: <b>Beszúrás → Kimutatás</b>. A tartomány legyen <code class="inline">Összes!$A$1:$H$31</code>, a hely: <b>Új munkalap</b>. OK.</li>
-        <li>A jobb oldali <b>Kimutatásmezők</b> panelen húzd a mezőket:
-            <ul>
-                <li><b>Kategória</b> → <b>Sorok</b></li>
-                <li><b>Fiók</b> → <b>Oszlopok</b></li>
-                <li><b>Bevétel</b> → <b>Értékek</b> (ott „Összeg / Bevétel” lesz)</li>
-            </ul>
-        </li>
-        <li>Nevezd át a munkalapot <b>Kimutatás</b>-ra, és a számokat formázd Ft-ra (jobb klikk egy számra → <b>Számformátum…</b>)!</li>
-        <li>A kimutatásból olvasd le, és írd be az <b>Összesítő</b> lapra:
-            <ul>
-                <li><code class="inline">A8</code>: <i>Legtöbb bevételt hozó kategória:</i> &nbsp; <code class="inline">B8</code>: a kategória neve</li>
-                <li><code class="inline">A9</code>: <i>Szeged, húros hangszerek bevétele:</i> &nbsp; <code class="inline">B9</code>: az összeg</li>
-            </ul>
-        </li>
-    </ol>
+<h2 class="resz-cim" data-szerep="B C">2. rész – Csapattag: a saját munkalapod befejezése</h2>
+<p data-szerep="B C">Amíg a kapitány összegyűjti a munkalapokat, te a saját példányodban dolgozz tovább! Ha végeztél, nézz rá a kapitány képernyőjére: a te fiókod számai stimmelnek az Összesítőben?</p>
+
+<div class="task-card" data-szerep="B C">
+    <h3>7. feladat – Rendezés</h3>
+    <p>Rendezd a termékeket (<code class="inline">A5:H15</code>) <b>bevétel szerint csökkenő</b> sorrendbe! A legnagyobb bevételű termék kerüljön a 6. sorba.</p>
     <details>
-        <summary>Mi a kimutatás, és miért jó?</summary>
-        <p>A kimutatás egy hosszú listát néhány kattintással csoportosít és összegez. Ugyanezt SZUMHA-függvényekkel is ki lehetne számolni, de itt nem kell képletet írni, és a mezőket átrendezve azonnal más szempont szerint látod az adatokat. Próbáld ki: húzd át a Fiók mezőt a Sorokhoz!</p>
+        <summary>Segítség</summary>
+        <p>Jelöld ki az <code class="inline">A5:H15</code> tartományt: <b>Adatok → Rendezés</b>. Pipáld be: <i>Az adatok fejlécet tartalmaznak</i>. Rendezés: <b>Bevétel</b>, sorrend: <b>A legnagyobbtól a legkisebbig</b>.</p><p>A képletek a sorokkal együtt mozognak, az összesítés (B17:B20) nem változik.</p>
     </details>
     <details>
         <summary>🔍 Ellenőrizd magad!</summary>
-            <div class="table-wrap">
-        <table class="tema-tabla">
-            <tr><th>Kategória</th><th>Budapest</th><th>Debrecen</th><th>Szeged</th><th>Végösszeg</th></tr>
-            <tr><td>Húros</td><td>1 189 863</td><td>859 288</td><td>595 266</td><td>2 644 417</td></tr>
-            <tr><td>Fúvós</td><td>821 138</td><td>711 393</td><td>495 192</td><td>2 027 723</td></tr>
-            <tr><td>Ütős</td><td>1 272 159</td><td>389 907</td><td>424 279</td><td>2 086 345</td></tr>
-            <tr><td>Billentyűs</td><td>1 978 533</td><td>1 146 431</td><td>581 154</td><td>3 706 118</td></tr>
-            <tr><td>Kiegészítő</td><td>636 874</td><td>252 941</td><td>247 614</td><td>1 137 429</td></tr>
-            <tr><td>Végösszeg</td><td>5 898 567</td><td>3 359 960</td><td>2 343 505</td><td>11 602 032</td></tr>
-        </table>
-    </div><p>B8: <b>Billentyűs</b> · B9: <b>595 266 Ft</b></p>
-    </details>
-    <div class="feladat-ellenorzo" data-pont="3">
-        <label><input type="checkbox" class="kesz-box"> Kész</label>
-        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+3 pont)</label>
-    </div>
-</div>
-
-<div class="task-card" data-szerep="A">
-    <h3>🌟 12. feladat – Ellenőrzés 3D-hivatkozással</h3>
-    <p>Az Összesítő lap <code class="inline">A7</code> cellájába írd: <i>Ellenőrzés:</i>, a <code class="inline">C7</code> cellába pedig egyetlen képlettel add össze mindhárom fiók munkalapjának <code class="inline">B18</code> celláját! Ha az eredmény megegyezik a <code class="inline">C5</code> cellával, minden rendben.</p>
-    <details>
-        <summary>Segítség</summary>
-        <p><code class="inline">C7: =SZUM(Budapest:Szeged!B18)</code></p><p>Ez a <b>3D-hivatkozás</b>: a Budapest és a Szeged fül <i>között lévő összes munkalap</i> B18-as celláját összeadja. Ezért fontos, hogy a fiókok lapjai egymás mellett, ebben a sorrendben legyenek!</p>
+        <p data-szerep="B">A 6. sorban: <b>Digitális zongora</b></p><p data-szerep="C">A 6. sorban: <b>Szintetizátor</b></p>
     </details>
     <div class="feladat-ellenorzo" data-pont="2">
         <label><input type="checkbox" class="kesz-box"> Kész</label>
         <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+2 pont)</label>
     </div>
 </div>
-
-<h2 class="resz-cim" data-szerep="B C">2. rész – Csapattag: a saját munkalapod továbbfejlesztése</h2>
-<p data-szerep="B C">Amíg a kapitány összefésül, te a saját példányodban dolgozz tovább (ne a közös meghajtón lévőben)! Ha végeztél, nézz rá a kapitány képernyőjére, és ellenőrizd, hogy az Összesítőben a te fiókod számai stimmelnek-e!</p>
 
 <div class="task-card" data-szerep="B C">
     <h3>8. feladat – Diagram</h3>
-    <p>Készíts <b>oszlopdiagramot</b> a kategóriánkénti bevételből (<code class="inline">J5:J10</code> és <code class="inline">L5:L10</code>)! Legyen címe (pl. <i>Bevétel kategóriánként – <b data-szerep="A">Budapest</b><b data-szerep="B">Debrecen</b><b data-szerep="C">Szeged</b></i>), a függőleges tengelyen pedig Ft. Helyezd a kategóriatáblázat alá!</p>
-    <details>
-        <summary>Segítség</summary>
-        <p>Jelöld ki a <code class="inline">J5:J10</code> tartományt, majd <span class="billentyu-kombo"><b>Ctrl</b></span> lenyomva tartása mellett az <code class="inline">L5:L10</code> tartományt. <b>Beszúrás → Oszlopdiagram</b>. A címet a diagramcímre kattintva írhatod át, a tengelycímet a diagram melletti <b>+</b> gombbal kapcsolhatod be.</p>
-    </details>
-    <div class="feladat-ellenorzo" data-pont="2">
+    <p>Készíts <b>oszlopdiagramot</b> a termékek bevételéből (<code class="inline">A5:A15</code> és <code class="inline">G5:G15</code>, a második tartományt <span class="billentyu-kombo"><b>Ctrl</b></span> lenyomva jelöld ki)! Legyen címe, és helyezd a táblázat mellé!</p>
+    <div class="feladat-ellenorzo" data-pont="3">
         <label><input type="checkbox" class="kesz-box"> Kész</label>
-        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+2 pont)</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+3 pont)</label>
     </div>
 </div>
 
 <div class="task-card" data-szerep="B C">
     <h3>9. feladat – Feltételes formázás</h3>
-    <ul>
-        <li>A H oszlopban a <b>Sláger</b> feliratú cellák legyenek zöld kitöltésűek!</li>
-        <li>A G oszlopban (bevétel) jelenjen meg egy <b>adatsáv</b> (Feltételes formázás → Adatsávok)!</li>
-    </ul>
+    <p>A H oszlopban a <b>Sláger</b> feliratú cellák legyenek zöld kitöltésűek!</p>
     <details>
         <summary>Segítség</summary>
         <p>Jelöld ki a <code class="inline">H6:H15</code> tartományt: <b>Kezdőlap → Feltételes formázás → Cellakijelölési szabályok → Egyenlő…</b>, ide: Sláger, a formátum pedig zöld kitöltés.</p>
     </details>
-    <div class="feladat-ellenorzo" data-pont="1">
-        <label><input type="checkbox" class="kesz-box"> Kész</label>
-        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+1 pont)</label>
-    </div>
-</div>
-
-<div class="task-card" data-szerep="B C">
-    <h3>10. feladat – Rendezett másolat</h3>
-    <ol>
-        <li>Készíts másolatot a saját munkalapodról <b>ugyanebbe a munkafüzetbe</b>: jobb klikk a fülre → <b>Áthelyezés vagy másolás…</b> → pipáld be a <b>Másolat készítése</b> négyzetet! Az új lap neve legyen <b>Rendezett</b>.</li>
-        <li>A Rendezett lapon rendezd a termékeket (<code class="inline">A5:H15</code>) <b>bevétel szerint csökkenő</b> sorrendbe (<b>Adatok → Rendezés</b>, a <i>Az adatok fejlécet tartalmaznak</i> legyen bepipálva)!</li>
-    </ol>
-    <p>Figyeld meg: a képletek a sorokkal együtt „vándorolnak”, és az összesítés (B17:B22) nem változik. Ugyanezt a lépést (Áthelyezés vagy másolás) csinálja a kapitány is, csak ő másik munkafüzetbe másol.</p>
     <div class="feladat-ellenorzo" data-pont="2">
         <label><input type="checkbox" class="kesz-box"> Kész</label>
         <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+2 pont)</label>
@@ -463,8 +346,8 @@
 </div>
 
 <div class="task-card" data-szerep="B C">
-    <h3>🌟 11. feladat – Mi lenne, ha…?</h3>
-    <p>A <b>Rendezett</b> lapon írd át a kedvezményt 25%-ra! Mennyi lett a teljes bevétel? Írd be a <code class="inline">D17</code> cellába: <i>25%-kal:</i>, az <code class="inline">E17</code> cellába pedig a <code class="inline">B18</code> cellára mutató hivatkozást! Miért nem változott meg az eredeti munkalapod?</p>
+    <h3>🌟 10. feladat – Mi lenne, ha…?</h3>
+    <p>Írd át a kedvezményt (<code class="inline">B3</code>) 25%-ra! Mennyi lett a teljes bevétel? Írd be a <code class="inline">D17</code> cellába: <i>25%-kal:</i>, az <code class="inline">E17</code> cellába pedig a kapott összeget (ide most gépelve)! Utána állítsd vissza az eredeti kedvezményt.</p>
     <div class="feladat-ellenorzo" data-pont="2">
         <label><input type="checkbox" class="kesz-box"> Kész</label>
         <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan (+2 pont)</label>
@@ -474,10 +357,10 @@
 <div class="task-card">
     <h3>💾 Mentés és leadás</h3>
     <p data-szerep="B C">Mentsd el a saját fájlodat (<span class="billentyu-kombo"><b>Ctrl + S</b></span>)! Leadás előtt kattints néhány számolt cellára: mindenhol képletet kell látnod a szerkesztőlécen!</p>
-    <p data-szerep="A">Mentsd el a csapat munkafüzetét (<span class="billentyu-kombo"><b>Ctrl + S</b></span>)! Ellenőrizd, hogy benne van-e mind a hat munkalap: Összesítő, Összes, Kimutatás, Budapest, Debrecen, Szeged.</p>
+    <p data-szerep="A">Mentsd el a csapat munkafüzetét (<span class="billentyu-kombo"><b>Ctrl + S</b></span>)! Ellenőrizd, hogy benne van-e mind a négy munkalap: Összesítő, Budapest, Debrecen, Szeged.</p>
     <ol>
         <li>Zárd be az Excelt!</li>
-        <li>Nyisd meg a <b>Fájlkezelőt</b>, válaszd ki (egy kattintással) a <span data-szerep="B C">saját fájlodat</span><span data-szerep="A">saját fájlodat és a csapat munkafüzetét is</span>, és másold le (<span class="billentyu-kombo"><b>Ctrl + C</b></span>)!</li>
+        <li>Nyisd meg a <b>Fájlkezelőt</b>, válaszd ki (egy kattintással) a <span data-szerep="B C">saját fájlodat</span><span data-szerep="A">csapat munkafüzetét</span>, és másold le (<span class="billentyu-kombo"><b>Ctrl + C</b></span>)!</li>
         <li>A bal oldalon keresd meg az <b>Ez a gép</b> elemet, kattints rá, majd a jobb oldalon kattints duplán a <b>Beadott</b> mappára!</li>
         <li>Illeszd be (<span class="billentyu-kombo"><b>Ctrl + V</b></span>)!</li>
     </ol>
