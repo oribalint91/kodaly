@@ -267,6 +267,7 @@
         <summary>Segítség</summary>
         <p>A <b>DARABTELI</b> függvény megszámolja, hány olyan cella van egy tartományban, amire igaz a feltétel. Két része van: <b>hol számoljon</b>; <b>mit számoljon</b>.</p>
         <p><code class="inline">=DARABTELI(K2:K31;"prémium")</code></p>
+        <p class="kiemeles">Ha az Excel a #NÉV? hibát adja erre, akkor a te gépeden még másik Excel-verzió van. Ekkor a függvény neve DARABTELI helyett DARABHA legyen!</p>
     </details>
     <details>
         <summary>Ellenőrizd magad</summary>
@@ -283,10 +284,11 @@
     <p><b>Az N12 cellába írj képletet, amely kiírja annak a terméknek a nevét, amelyiknek a legdrágább a literára!</b></p>
     <details>
         <summary>Segítség</summary>
-        <p>Az <b>FKERES</b> itt nem működik, mert az csak a kijelölt táblázat <b>első</b> oszlopában tud keresni, és csak tőle jobbra lévő adatot tud kiírni. Nálunk viszont a literár (F oszlop) a terméknév (B oszlop) <b>jobb</b> oldalán van.</p>
+        <p>Egy gyakran használt függvény az FKERES, amellyel az első oszlopban levő értékek alapján írathatunk ki dolgokat, amik egy másik oszlopban vannak. Az <b>FKERES</b> itt nem működik, mert az csak a kijelölt táblázat <b>első</b> oszlopában tud keresni, és csak tőle jobbra lévő adatot tud kiírni. Nálunk viszont a literár (F oszlop) a terméknév (B oszlop) <b>jobb</b> oldalán van.</p>
         <p>Erre jó az <b>XKERES</b>: <b>mit keresünk</b>; <b>hol keressük</b>; <b>honnan írja ki a választ</b>.</p>
         <p><code class="inline">=XKERES(N8;F2:F31;B2:B31)</code></p>
         <p>Vagyis: keresd meg az N8-ban lévő értéket (a legdrágább literárat) az F oszlopban, és ugyanabból a sorból írd ki a B oszlop tartalmát.</p>
+        <p class="kiemeles">Az XKERES függvény is lehet, hogy #NÉV? hibát ad, a régebbi Excel-verziókban ez sem szerepelt még. Ha így jártál, akkor azon a gépen most sajnos nem tudod megcsinálni ezt a feladatot, de ha beírtad jól a függvényt, akkor nálam jól fog megjelenni! A dolgozatra pedig ezt a hibát meg fogom oldani.</p>
     </details>
     <details>
         <summary>Ellenőrizd magad</summary>
