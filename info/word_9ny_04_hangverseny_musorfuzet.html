@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word – Műsorfüzet szakaszokkal és tabulátorokkal</title>
+    <link rel="stylesheet" href="../style.css?v=4">
+    <script type="text/javascript" src="../script.js?v=4"></script>
+    <style>
+        .feladat { border-left: 4px solid var(--secondary); padding-left: 12px; }
+        ul.feladat, ol.feladat { padding-left: 32px; }
+        .szint { display: inline-block; font-size: 0.8rem; font-weight: bold; padding: 2px 8px; border-radius: 10px; margin-left: 6px; vertical-align: middle; }
+        .szint-alap { background: #d5f5e3; color: #1e6b3a; }
+        .szint-plusz { background: #fdebd0; color: #8a4b08; }
+        .rajz { font-family: 'Courier New', Courier, monospace; white-space: pre; overflow-x: auto; background: var(--raw-box-bg); border: 1px solid var(--border-dark); border-radius: 5px; padding: 10px; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+
+<h2>🎻 Word: téli hangverseny műsorfüzete</h2>
+
+<div class="intro">
+    <p>Az iskola téli hangversenyére te készíted el a <b>műsorfüzetet</b>. Három oldala lesz: egy <b>címlap</b>, egy oldal a <b>műsorral</b> és egy a <b>közreműködőkkel</b>. A három oldal nem egyformán néz ki (más a margó, a címlapon nincs élőfej és oldalszám), ezért <b>szakaszokra</b> bontjuk a dokumentumot. A műsor sorait <b>tabulátorokkal</b> rendezed szépen.</p>
+    <p>Minden feladatnál először próbáld meg a keretes szöveg alapján, és csak akkor nyisd le a <i>Részletes útmutatót</i>, ha elakadtál! A végén nézd meg az <i>Ellenőrző értékeket</i>, és pipáld ki, ha kész vagy.</p>
+    <p>Az <span class="szint szint-alap">⭐ alap</span> feladatokat mindenki megcsinálja. Ha ezekkel végeztél és leadtad a fájlt, jöhetnek a <span class="szint szint-plusz">🌟 plusz</span> feladatok, vagy segíthetsz a többieknek (lásd a lap alján).</p>
+    <p>Egy kis segítség: ha <span class="ia" data-target="pelda" data-tipus="toggle">így formázott részt látsz</span>, arra rákattintva extra magyarázat vagy kép jelenik meg.</p>
+    <div class="lenyilo-tartalom" id="pelda">Ez most csak egy példa, de lent ilyen helyeken képeket és pontos beállításokat találsz.</div>
+</div>
+
+<div class="task-card">
+    <h3>📋 A műsorfüzet szövege</h3>
+    <p>A <span class="gomb">→</span> nyilak helyén a szövegben már benne van egy-egy <b>tabulátor</b> karakter, ezeket nem kell beírnod.</p>
+    <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Szöveg másolása</button>
+        <div class="raw-text-box bekezdessel">Téli hangverseny
+iskolánk növendékeinek előadásában
+2026. december 18. (péntek), 17 óra
+Díszterem
+Műsorfüzet
+Kedves Közönség!
+Szeretettel köszöntjük Önöket az iskola hagyományos téli hangversenyén! Az esten a legkisebbektől a végzősökig minden évfolyam bemutatkozik: hallhatnak szólistákat, kamaraegyütteseket, a vegyeskart és az iskolai kamarazenekart is. A műsor nagyjából másfél órás, a két rész között húszperces szünetet tartunk. Kérjük, a hangverseny alatt némítsák el a telefonjukat, és a tételek között ne tapsoljanak, csak egy-egy mű végén!
+Műsor
+1.&#9;Kodály Zoltán: Esti dal&#9;Vegyeskar
+2.&#9;J. S. Bach: G-dúr menüett&#9;Fekete Lili (zongora)
+3.&#9;Bartók Béla: Román népi táncok, I–III.&#9;Varga Áron (hegedű)
+4.&#9;W. A. Mozart: Kis éji zene, I. tétel&#9;Vonósnégyes
+5.&#9;Liszt Ferenc: Vigasztalás, 3. szám&#9;Halász Zoé (zongora)
+Szünet
+6.&#9;P. I. Csajkovszkij: A diótörő – Pas de deux&#9;Kamarazenekar
+7.&#9;A. Vivaldi: A négy évszak – Tél, II. tétel&#9;Gál Noémi (hegedű)
+8.&#9;Erkel Ferenc: Hunyadi László – nyitány&#9;Kamarazenekar
+9.&#9;G. F. Händel: Halleluja (Messiás)&#9;Vegyeskar és zenekar
+10.&#9;Karácsonyi népénekek&#9;Mindenki együtt
+A hangverseny után szeretettel várunk mindenkit az aulában, ahol a 9. évfolyam saját sütésű süteményeket árul. A bevételt az iskolai hangszeralap javára fordítjuk.
+Jó szórakozást kívánunk!
+a szervezők
+Közreműködők
+Felkészítő tanárok
+Zongora: Bartók Éva
+Hegedű: Sárközi Ádám
+Fafúvós hangszerek: Lengyel Kinga
+Ének, vegyeskar: Kertész Júlia
+Kamarazene: Dénes Márton
+Vonósnégyes
+Varga Áron (1. hegedű)
+Sipos Lőrinc (2. hegedű)
+Juhász Fanni (brácsa)
+Bíró Dániel (cselló)
+Kamarazenekar
+a 9–12. évfolyam vonós és fúvós növendékei
+vezényel: Dénes Márton
+Szervezés
+Műsorvezető: Kelemen Olivér
+Hang- és fénytechnika: Németh Benedek, Pap Panna
+Plakát és műsorfüzet: a 9ny osztály</div>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>1. A szöveg bemásolása, mentés <span class="szint szint-alap">⭐ alap</span></h3>
+    <p class="feladat">Nyiss egy új, üres Word-dokumentumot, és illeszd be a fenti szöveget úgy, hogy <b>a weboldal formázása ne jöjjön át</b>! Mentsd el a saját meghajtód <b>9ny</b> mappájába <b>Nevem_9ny_musorfuzet.docx</b> néven (a <i>Nevem</i> helyére a saját neved kerüljön)! Munka közben is mentegess (<span class="billentyu-kombo"><b>Ctrl + S</b></span>)!</p>
+    <details>
+        <summary>📘 Részletes útmutató</summary>
+        <ul>
+            <li>Kattints a szövegdoboz jobb felső sarkában a <i>Szöveg másolása</i> gombra!</li>
+            <li>A Wordben az üres dokumentumon <b>jobb gombbal</b> kattints, és a <i>Beillesztési beállítások</i> közül válaszd a <b>Csak a szöveg megtartása</b> ikont (egy nagy <b>A</b> betű)!</li>
+            <li>Mentés: <span class="billentyu-kombo"><b>Ctrl + S</b></span> → <span class="ia" data-tipus="modal" data-target="tallozas">Tallózás</span> → a <span class="ia" data-tipus="modal" data-target="mentes_maskent">párbeszédablakban</span> keresd meg a saját meghajtódat, azon belül a 9ny mappát (ha nincs, hozd létre)!</li>
+        </ul>
+        <img src="kepek/office_mentes.png" id="tallozas" style="display: none;" alt="">
+        <img src="kepek/office_mentes_maskent.png" id="mentes_maskent" style="display: none;" alt="">
+    </details>
+    <details class="megoldasok">
+        <summary>🔍 Ellenőrző értékek</summary>
+        <p>A szöveg fekete, sima (nincs szürke háttér, nincs Courier betűtípus). Az első sor: <i>Téli hangverseny</i>, az utolsó: <i>Plakát és műsorfüzet: a 9ny osztály</i>. Egyelőre minden egy oldalon (vagy kettőn) van, ez így jó.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="1">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>2. Alapformázás a teljes dokumentumban <span class="szint szint-alap">⭐ alap</span></h3>
+    <p class="feladat">A teljes szöveg legyen <b>Cambria</b> betűtípusú, <b>12 pontos</b>, <b>sorkizárt</b>, a sorköz <b>1,15</b>, és minden bekezdés után legyen <b>6 pt térköz</b>! Kapcsold be az <b>automatikus elválasztást</b>!</p>
+    <details>
+        <summary>📘 Részletes útmutató</summary>
+        <ul>
+            <li>Jelöld ki az egész szöveget: <span class="billentyu-kombo"><b>Ctrl + A</b></span>. A betűtípust, a méretet és a sorkizárást a <i>Kezdőlap</i> fülön állíthatod be.</li>
+            <li>Sorköz és térköz: <i>Kezdőlap</i> → a <i>Bekezdés</i> csoport jobb alsó sarkában a kis nyíl (<img src="kepek/office_beallitasok.png" style="max-width: 1.2rem;" alt="">) → a <span class="ia" data-tipus="modal" data-target="bekezdes_terkoz">párbeszédablakban</span> a <i>Térköz</i> résznél: <i>Előtte</i> 0 pt, <i>Utána</i> 6 pt; <i>Sorköz</i>: <i>Többszörös</i>, 1,15.</li>
+            <li>Elválasztás: <i>Elrendezés</i> fül → <span class="ia" data-tipus="modal" data-target="elvalasztas">Elválasztás</span> → <i>Automatikus</i>.</li>
+        </ul>
+        <img src="kepek/word_bekezdes_terkoz_sorkoz.png" id="bekezdes_terkoz" style="display: none;" alt="">
+        <img src="kepek/word_elvalasztas.png" id="elvalasztas" style="display: none;" alt="">
+    </details>
+    <details class="megoldasok">
+        <summary>🔍 Ellenőrző értékek</summary>
+        <p>Ha bárhová kattintasz a szövegben, a betűtípus-mezőben <i>Cambria</i>, mellette <i>12</i> látszik. A hosszú bekezdések jobb széle egyenes, és a sorok végén itt-ott elválasztott szavakat látsz.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>3. A dokumentum szakaszokra bontása <span class="szint szint-alap">⭐ alap</span></h3>
+    <p class="feladat">Kapcsold be a <b>rejtett karakterek</b> megjelenítését (¶)! Szúrj be egy <b>Következő oldal</b> típusú <b>szakasztörést</b> a <i>Kedves Közönség!</i> sor elé, és egy másikat a <i>Közreműködők</i> sor elé! Így három szakaszod és három oldalad lesz.</p>
+    <details>
+        <summary>📘 Részletes útmutató</summary>
+        <ul>
+            <li><b>Rejtett karakterek:</b> <i>Kezdőlap</i> fül → <i>Bekezdés</i> csoport → a <b>¶</b> gomb (<i>Mindent mutat</i>). Ilyenkor látod a bekezdések végét (¶), a szóközöket (·) és a tabulátorokat (→) is. Nyomtatáskor ezek nem jelennek meg!</li>
+            <li><b>Hova kerüljön a kurzor?</b> Kattints a <i>Kedves Közönség!</i> sor <b>legelejére</b> (a K betű elé)!</li>
+            <li><b>Szakasztörés:</b> <i>Elrendezés</i> fül → <i>Törésjelek</i> → a menü alsó felében, a <i>Szakasztörések</i> alatt: <b>Következő oldal</b>. <span class="extra">Vigyázz, a menü tetején levő <i>Oldaltörés</i> nem ugyanaz! Az csak új oldalt kezd, de nem kezd új szakaszt, így nem tudnál a két oldalon eltérő beállításokat használni.</span></li>
+            <li>Ugyanezt csináld meg a <i>Közreműködők</i> sor elején is!</li>
+            <li>Ha elrontottad: a szakasztörés a rejtett karakterek között egy dupla pontozott vonalként látszik. Kattints közvetlenül elé, és nyomj <span class="gomb">Delete</span>-et, vagy egyszerűen <span class="billentyu-kombo"><b>Ctrl + Z</b></span>.</li>
+        </ul>
+    </details>
+    <details class="megoldasok">
+        <summary>🔍 Ellenőrző értékek</summary>
+        <p>A <i>Műsorfüzet</i> szó után és az <i>a szervezők</i> sor után egy-egy <b>····· Szakasztörés (következő oldal) ·····</b> felirat látszik. A dokumentum 3 oldalas, és a 2. oldal a <i>Kedves Közönség!</i>, a 3. a <i>Közreműködők</i> sorral kezdődik.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>4. A címlap <span class="szint szint-alap">⭐ alap</span></h3>
+    <p class="feladat">Csak a címlapon (az 1. szakaszban) legyen <b>mind a négy margó 4 cm</b>, és a szöveg legyen <b>függőlegesen középre igazítva</b> az oldalon! A címlap minden sora legyen <b>vízszintesen is középre</b> igazítva. A <i>Téli hangverseny</i> legyen <b>36 pontos, félkövér</b>, és kapjon egy tetszőleges <b>színt</b>; a <i>Műsorfüzet</i> szó legyen <b>24 pontos</b>, a többi sor <b>16 pontos</b>.</p>
+    <details>
+        <summary>📘 Részletes útmutató</summary>
+        <ul>
+            <li><b>Kattints a címlap valamelyik sorába!</b> A szakaszra vonatkozó beállítások mindig abban a szakaszban érvényesek, ahol a kurzor villog.</li>
+            <li><b>Margók:</b> <i>Elrendezés</i> fül → <span class="ia" data-tipus="modal" data-target="margok">Margók</span> → <i>Egyéni margók…</i> → írd be <span class="ia" data-tipus="modal" data-target="margok2">mind a négy mezőbe</span>, hogy 4. <b>Még ne nyomj OK-t!</b></li>
+            <li>A párbeszédablak <b>alján</b> az <b>Alkalmazás:</b> mezőben ellenőrizd, hogy <b>Ez a szakasz</b> legyen kiválasztva! <span class="extra">Ha itt <i>Az egész dokumentum</i> lenne, akkor a másik két oldalon is 4 cm-es margók lennének.</span></li>
+            <li><b>Függőleges igazítás:</b> ugyanebben a párbeszédablakban kattints felül az <b>Elrendezés</b> fülre! Az <i>Oldal</i> résznél a <b>Függőleges igazítás</b> legyen <b>Középre</b>, az <i>Alkalmazás</i> itt is <b>Ez a szakasz</b>. Most már jöhet az OK.</li>
+            <li><b>Szövegformázás:</b> jelöld ki a címlap öt sorát, és igazítsd őket középre (<span class="billentyu-kombo"><b>Ctrl + E</b></span>), állítsd be a 16 pontot! Utána külön jelöld ki a címet és a <i>Műsorfüzet</i> szót, és ezeket állítsd be a feladat szerint.</li>
+        </ul>
+        <img src="kepek/margok.png" id="margok" style="display: none;" alt="">
+        <img src="kepek/margok2.png" id="margok2" style="display: none;" alt="">
+    </details>
+    <details class="megoldasok">
+        <summary>🔍 Ellenőrző értékek</summary>
+        <p>A címlap szövege nagyjából az oldal közepén van (nem fent). A 2. oldalra kattintva a vonalzón látszik, hogy ott a margók maradtak a régiek (2,5 cm), csak az 1. oldalon keskenyebb a szövegterület. Ha a 2. és 3. oldal szövege is középre csúszott le, akkor az <i>Alkalmazás</i> mezőnél <i>Az egész dokumentum</i> volt kiválasztva: kattints a 2. oldalra, és ott állítsd vissza a függőleges igazítást <i>Fent</i>-re (és a margókat 2,5 cm-re)!</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="3">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>5. A műsor tabulátorokkal <span class="szint szint-alap">⭐ alap</span></h3>
+    <p class="feladat">A <i>Kedves Közönség!</i> sor legyen <b>félkövér</b>. A <i>Műsor</i> szó legyen <b>18 pontos, félkövér, középre igazított</b>, előtte <b>18 pt</b> térközzel. Jelöld ki a <b>tíz műsorszámot</b> (a <i>Szünet</i> sorral együtt), és állíts be nekik két tabulátort:</p>
+    <ul class="feladat">
+        <li><b>1 cm</b>-nél egy <b>balra</b> igazított tabulátort (ide kerül a mű címe),</li>
+        <li><b>16 cm</b>-nél egy <b>jobbra</b> igazított, <b>pontokkal kitöltött</b> tabulátort (ide kerül az előadó, és a pontsor vezeti oda a szemet).</li>
+    </ul>
+    <p class="feladat">Ezeknél a soroknál <b>balra igazítás</b> legyen sorkizárt helyett. A <i>Szünet</i> sor legyen <b>dőlt</b> és <b>középre igazított</b>, előtte és utána <b>12 pt</b> térközzel.</p>
+    <div class="rajz">1.   Kodály Zoltán: Esti dal ............................... Vegyeskar
+2.   J. S. Bach: G-dúr menüett ................. Fekete Lili (zongora)
+                                <i>Szünet</i></div>
+    <details>
+        <summary>📘 Részletes útmutató</summary>
+        <ul>
+            <li><b>Kijelölés:</b> a tabulátorbeállítás csak azokra a bekezdésekre vonatkozik, amelyeket kijelöltél (vagy ahol a kurzor van). Jelöld ki az <i>1. Kodály Zoltán</i> sortól a <i>10. Karácsonyi népénekek</i> sorig mindent!</li>
+            <li><b>Igazítás:</b> a kijelölt soroknál kapcsold be a balra igazítást (<span class="billentyu-kombo"><b>Ctrl + L</b></span>), különben a sorkizárás széthúzhatja a sorokat.</li>
+            <li><b>A párbeszédablak:</b> <i>Kezdőlap</i> → <i>Bekezdés</i> csoport kis nyila → <span class="ia" data-tipus="modal" data-target="bekezdes_tabulatorok">a párbeszédablak alján</span> a <b>Tabulátorok…</b> gomb.</li>
+            <li><b>Az első tabulátor:</b> <span class="ia" data-tipus="modal" data-target="tabulatorok">a Tabulátorok ablakban</span> a <i>Pozíció</i> mezőbe írd be: 1, <i>Igazítás</i>: Balra, <i>Kitöltés</i>: 1 Nincs → <b>Felvétel</b>!</li>
+            <li><b>A második tabulátor:</b> <i>Pozíció</i>: 16, <i>Igazítás</i>: <b>Jobbra</b>, <i>Kitöltés</i>: <b>2 .......</b> → <b>Felvétel</b>! Csak ezután nyomd meg az OK-t. <span class="extra">Ne feledd: amit nem vettél fel a <i>Felvétel</i> gombbal, az nem lesz beállítva!</span></li>
+            <li><b>A Szünet sor:</b> kattints bele, és a többi beállítást (dőlt, középre, térköz) ugyanúgy add meg, mint a korábbi feladatokban!</li>
+        </ul>
+        <img src="kepek/word_bekezdes_tabulatorok.png" id="bekezdes_tabulatorok" style="display: none;" alt="">
+        <div id="tabulatorok" class="kep-svg-wrapper rejtett-kep">
+            <img src="kepek/word_tabulatorok.png" alt="">
+        </div>
+    </details>
+    <details class="megoldasok">
+        <summary>🔍 Ellenőrző értékek</summary>
+        <p>Minden műsorszámnál a sorszám a bal szélen, a mű címe 1 cm-nél kezdődik, az előadó neve <b>pontosan a jobb margónál végződik</b>, előtte pontsor van. Ha a sorokba kattintasz, a vonalzón 1 cm-nél egy └ alakú, 16 cm-nél egy ┘ alakú jel látszik.</p>
+        <p>Ha az előadó a következő sorba ugrott, vagy nem a szélén van: valószínűleg nem <i>Jobbra</i> igazított a 16 cm-es tabulátor. Nyisd meg újra a Tabulátorok ablakot, kattints a listában a 16 cm-re, javítsd ki, és nyomj <b>Felvétel</b>t!</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="3">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>6. A közreműködők oldala: formátummásoló <span class="szint szint-alap">⭐ alap</span></h3>
+    <p class="feladat">A <i>Közreműködők</i> cím pontosan úgy nézzen ki, mint a <i>Műsor</i> cím! A négy alcím (<i>Felkészítő tanárok, Vonósnégyes, Kamarazenekar, Szervezés</i>) legyen <b>félkövér</b>, előtte <b>12 pt</b> térközzel. Használd a <b>formátummásolót</b>!</p>
+    <details>
+        <summary>📘 Részletes útmutató</summary>
+        <ul>
+            <li>Kattints a <i>Műsor</i> szóba, majd a <i>Kezdőlap</i> fül bal szélén kattints a <b>Formátummásoló</b> (ecset) gombra! Az egérmutató ecsetté változik: húzd végig a <i>Közreműködők</i> szón, és már át is vette a formázást.</li>
+            <li>Az első alcímet formázd meg kézzel (félkövér, 12 pt térköz előtte). Ezután kattints bele, és <b>kattints duplán</b> a Formátummásolóra! Így <b>bekapcsolva marad</b>, és egymás után végighúzhatod a másik három alcímen. Kikapcsolni az <span class="gomb">Esc</span> gombbal lehet.</li>
+        </ul>
+    </details>
+    <details class="megoldasok">
+        <summary>🔍 Ellenőrző értékek</summary>
+        <p>A 3. oldal címe ugyanolyan méretű és helyzetű, mint a 2. oldalé. A négy alcím félkövér, és fölöttük kicsit nagyobb a hely.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="1">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>7. Élőfej és élőláb, de a címlapon ne! <span class="szint szint-alap">⭐ alap</span></h3>
+    <p class="feladat">A 2. és 3. oldal <b>élőfejében</b> jobbra igazítva ez álljon: <i>Téli hangverseny – 2026. december 18.</i>, az <b>élőlábban</b> középen legyen az <b>oldalszám</b>. A <b>címlapon ne legyen</b> se élőfej, se élőláb!</p>
+    <p class="kiemeles">Ennél a feladatnál a sorrend nagyon fontos: előbb szüntesd meg a kapcsolatot az előző szakasszal, és csak utána írj bármit az élőfejbe!</p>
+    <details>
+        <summary>📘 Részletes útmutató</summary>
+        <ul>
+            <li><b>Élőfej megnyitása:</b> kattints duplán a <b>2. oldal</b> tetejére (a margó területére)! Megnyílik az élőfej, bal oldalán a felirat: <i>Élőfej – 2. szakasz –</i>, a jobb oldalán pedig ez: <i>Azonos az előzővel</i>. Ez azt jelenti, hogy amit ide írsz, az a címlapon is meg fog jelenni.</li>
+            <li><b>A kapcsolat megszüntetése:</b> a menüszalagon most az <i>Élőfej és élőláb</i> fül látszik. A <i>Navigáció</i> csoportban kattints a <span class="ia" data-tipus="modal" data-target="csatolas">Csatolás az előzőhöz</span> gombra, hogy <b>ne legyen kiemelve</b>! Az <i>Azonos az előzővel</i> felirat ekkor eltűnik.</li>
+            <li><b>Szöveg beírása:</b> most írd be az élőfejbe a szöveget, és igazítsd jobbra (<span class="billentyu-kombo"><b>Ctrl + R</b></span>)!</li>
+            <li><b>Élőláb:</b> kattints a <i>Váltás az élőlábra</i> gombra! <b>Az élőlábnál is külön</b> kapcsold ki a <i>Csatolás az előzőhöz</i> gombot! Utána <b>Oldalszám</b> → az oldal alja → a középre igazított, egyszerű számot válaszd.</li>
+            <li>Bezárás: <i>Élőfej és élőláb bezárása</i> gomb, vagy kattints duplán a szövegbe.</li>
+            <li>Mivel a 3. szakasz kapcsolódik a 2.-hoz, ott ugyanez fog megjelenni, és az oldalszám is folytatódik. Ezzel nincs teendőd.</li>
+        </ul>
+        <div class="rejtett-kep kep-svg-wrapper" id="csatolas">
+            <img src="kepek/word_elofej_elolab.png" alt="A Navigáció csoportban található a Csatolás az előzőhöz gomb. Ha ki van emelve (sötétebb a háttere), akkor az élőfej azonos az előző szakaszéval.">
+            <svg viewBox="0 0 1529 158" class="svg-reteg">
+                <rect x="746" y="124" width="178" height="32" class="svg-kiemeles" />
+            </svg>
+        </div>
+    </details>
+    <details class="megoldasok">
+        <summary>🔍 Ellenőrző értékek</summary>
+        <p>Az 1. oldal teteje és alja üres. A 2. oldalon jobb fent a dátumos szöveg, lent középen a <b>2</b>-es, a 3. oldalon lent a <b>3</b>-as szám látszik (a címlap is számít oldalnak, csak nem írjuk ki rá a számot).</p>
+        <p><b>Ha a címlapon is megjelent a szöveg:</b> nem kapcsoltad ki időben a csatolást. Kapcsold ki most a 2. szakasz élőfejében (és élőlábában), aztán menj fel az 1. oldal élőfejébe, és ott töröld ki a szöveget!</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="3">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>💾 Mentés és leadás</h3>
+    <p>Leadás előtt nézd át: 3 oldal van, a címlap középen áll és nincs rajta élőfej, a műsor sorai egyenesek, a 2–3. oldalon van élőfej és oldalszám.</p>
+    <ol>
+        <li>Mentsd el <b>Nevem_9ny_musorfuzet.docx</b> néven a szerveren, a saját meghajtód <b>9ny</b> mappájába! Ha nincs ilyen mappa, hozd létre!</li>
+        <li>Zárd be a Wordöt!</li>
+        <li>Nyisd meg a <b>Fájlkezelőt</b>, válaszd ki (egy kattintással) a mentett fájlodat, és másold le (<span class="billentyu-kombo"><b>Ctrl + C</b></span>)!</li>
+        <li>A bal oldalon keresd meg az <b>Ez a gép</b> elemet, kattints rá, majd a jobb oldalon kattints duplán a <b>Beadott</b> mappára!</li>
+        <li>Illeszd be (<span class="billentyu-kombo"><b>Ctrl + V</b></span>)!</li>
+    </ol>
+    <p class="kiemeles">Ha nem látod sem a Beadott mappát, sem a saját mappádat, kérj segítséget!</p>
+</div>
+
+<div class="task-card">
+    <h3>🤝 Végeztél? Két lehetőséged van</h3>
+    <p><b>A) Segítő leszel.</b> Jelezd a tanárnak, hogy kész vagy, és segíts annak, aki jelentkezik! A segítés szabályai:</p>
+    <ul>
+        <li><b>Az egér és a billentyűzet az övé marad.</b> Te csak mutatod és mondod, hol keresse a beállítást.</li>
+        <li>Előbb kérdezd meg, mit csinált eddig, és nézd meg a rejtett karakterekkel (¶) a dokumentumát! A legtöbb hiba ott látszik.</li>
+        <li>Ne te javítsd ki helyette: mondd el, mi a baj, és hagyd, hogy ő csinálja meg.</li>
+    </ul>
+    <p><b>B) Megcsinálod a 🌟 plusz feladatokat.</b> Ugyanabban a fájlban dolgozz tovább, a végén pedig add le újra! Amikor a Beadott mappába illeszted, a Windows megkérdezi, hogy lecserélje-e a fájlt: válaszd a <b>Fájl cseréje a célmappában</b> lehetőséget.</p>
+</div>
+
+<div class="task-card">
+    <h3>🌟 P1. Aláírás helye a 2. oldal alján <span class="szint szint-plusz">🌟 plusz</span></h3>
+    <p class="feladat">A <i>Jó szórakozást kívánunk!</i> és az <i>a szervezők</i> sor közé nyiss egy üres sort. Ebben a sorban <b>10 és 16 cm között</b> legyen egy <b>pontozott vonal</b> (ide írnak alá), alatta pedig az <i>a szervezők</i> szöveg <b>pontosan a vonal közepe alatt</b> legyen. Csak tabulátorokat használj, szóközöket ne!</p>
+    <details>
+        <summary>📘 Kis segítség</summary>
+        <ul>
+            <li>Ugyanez volt a filmklubos feladat végén is, csak más számokkal. Hány centinél van a 10 és a 16 cm közepe?</li>
+            <li>Az üres sorba <b>két</b> tabulátor-pozíció és <b>két</b> tabulátor karakter kell. Az <i>a szervezők</i> sornál egy <b>középre</b> igazított tabulátor, és a szöveg elé egy tabulátor karakter.</li>
+            <li>Ne felejtsd el, hogy ezekben a sorokban sorkizárt helyett balra igazítás legyen!</li>
+        </ul>
+    </details>
+    <details class="megoldasok">
+        <summary>🔍 Ellenőrző értékek</summary>
+        <p>Üres sor: 10 cm (nincs kitöltés) és 16 cm (2 ....... kitöltés), a sorban két tabulátor karakter. <i>a szervezők</i> sor: 13 cm, középre igazítva, a szöveg előtt egy tabulátor karakter.</p>
+    </details>
+</div>
+
+<div class="task-card">
+    <h3>🌟 P2. Közreműködők két hasábban, saját élőfejjel <span class="szint szint-plusz">🌟 plusz</span></h3>
+    <p class="feladat">A 3. oldal (3. szakasz) szövege legyen <b>két hasábos</b>. Ennek az oldalnak az élőfejében a dátumos szöveg helyett ez álljon: <i>Közreműködők</i>, de az oldalszám folytatódjon, és a 2. oldal élőfeje ne változzon meg!</p>
+    <details>
+        <summary>📘 Kis segítség</summary>
+        <ul>
+            <li>Hasábok: <i>Elrendezés</i> → <i>Hasábok</i>. Kattints előtte a 3. oldal szövegébe! Mivel ez külön szakasz, csak itt lesz két hasáb.</li>
+            <li>Az élőfejnél ugyanazt kell csinálnod, mint a 7. feladatban, csak most a <b>3. szakasz</b> élőfejében. Az élőlábhoz most ne nyúlj, hiszen ott jó, ha minden ugyanaz marad!</li>
+        </ul>
+    </details>
+    <details class="megoldasok">
+        <summary>🔍 Ellenőrző értékek</summary>
+        <p>A 3. oldalon a lista két oszlopban fut, a 2. oldalon továbbra is egy hasáb van. A 2. oldal élőfeje: <i>Téli hangverseny – 2026. december 18.</i>, a 3. oldalé: <i>Közreműködők</i>. Az oldalszámok: (nincs), 2, 3.</p>
+    </details>
+</div>
+
+<div class="task-card">
+    <h3>🌟 P3. Oldalszegély csak a címlapon <span class="szint szint-plusz">🌟 plusz</span></h3>
+    <p class="feladat">A címlap kapjon egy <b>tetszőleges oldalszegélyt</b> (keret az egész oldal körül), de a másik két oldal maradjon keret nélkül!</p>
+    <details>
+        <summary>📘 Kis segítség</summary>
+        <ul>
+            <li><i>Tervezés</i> fül → jobb oldalt <b>Oldalszegélyek</b>. A párbeszédablak jobb alsó részén ismét ott az <b>Alkalmazás:</b> mező. Mit kell itt kiválasztanod?</li>
+            <li>Ha akarsz, választhatsz <i>Grafika</i> szegélyt is (pl. hópelyhek, karácsonyfák)!</li>
+        </ul>
+    </details>
+</div>
+
+<div class="task-card">
+    <h3>🌟🌟 P4. Mesterfokozat: a cím ne legyen hasábban <span class="szint szint-plusz">🌟 plusz</span></h3>
+    <p class="feladat">Ha megcsináltad a P2-t, akkor a <i>Közreműködők</i> cím is a bal hasábba került. Érd el, hogy a cím középen, a teljes oldalszélességben álljon, és csak alatta kezdődjön a két hasáb, mindez <b>egy oldalon</b> maradjon!</p>
+    <details>
+        <summary>📘 Kis segítség</summary>
+        <p>A <i>Törésjelek</i> menüben a szakasztörésnek nem csak <i>Következő oldal</i> típusa van. Melyik az, amelyik új szakaszt kezd, de <b>nem</b> kezd új oldalt? Ha beszúrtad, a cím és a lista már két külön szakaszban van, így a hasábokat külön is beállíthatod. (Figyelj az élőfejre is!)</p>
+    </details>
+</div>
+
+<div id="kep-modal" class="modal-hatter">
+    <span class="modal-bezaras">&times;</span>
+    <div class="modal-tartalom">
+        <img id="modal-benne-levo-kep" src="" alt="">
+    </div>
+</div>
+
+<div class="progress-sticky">
+    <div class="progress-info">
+        <span id="haladas-szoveg">Haladás: 0%</span>
+        <div class="progress-bar-container"><div class="progress-bar-fill" id="progress-fill"></div></div>
+    </div>
+    <div class="pont-info">
+        Pont: <span id="szerzett-pont">0</span> / <span id="max-pont">0</span>
+        <span class="jegy-jelzo" id="varhato-jegy">Várható jegy: -</span>
+    </div>
+</div>
+
+<button id="theme-toggle" title="Sötét/Világos mód">🌙</button>
+</body>
+</html>

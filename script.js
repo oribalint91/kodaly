@@ -324,7 +324,9 @@ const TARTALOM = [
                     { title: "Hosszú szöveg: AI", file: "word_08_03_A_mesterseges_intelligencia_vilaga.html", evfolyam: "8", active: true,
                       leiras: "Hosszú szöveg szerkesztése (AI)" },
                     { title: "Hosszú szöveg: hulladékgazdálkodás", file: "word_08_03_hulladekgazdalkodas.html", evfolyam: "8", active: true,
-                      leiras: "Hosszú szöveg szerkesztése (hulladékgazdálkodás)" }
+                      leiras: "Hosszú szöveg szerkesztése (hulladékgazdálkodás)" },
+                    { title: "9ny – Műsorfüzet: szakaszok és tabulátorok", file: "word_9ny_04_hangverseny_musorfuzet.html", evfolyam: "9ny", active: true,
+                      leiras: "Szakasztörések (eltérő margó, élőfej, élőláb), tabulátorok, formátummásoló: téli hangverseny műsorfüzete" }
                 ]
             },
             {
@@ -334,6 +336,8 @@ const TARTALOM = [
                     { title: "Excel alapok", file: "Excel_01_alapok.html", active: false },
                     { title: "Excel alapok gyakorlása", file: "Excel_02_gyakorlas_01.html", active: false },
                     { title: "Logikai értékek és formázás", file: "Excel_03_logika.html", active: false },
+                    {title: "Gyakorló: üdítőrendelés", file: "excel_08_03_uditok.html", evfolyam: "8", active: true},
+                    {title: "Otthoni gyakorló: koncertek", file: "excel_08_03_koncertek.html", evfolyam: "8", active: true},
                     {title: "9ny – Excel alapok: osztálykirándulás", file: "excel_9ny_01_alapok_kirandulas.html", evfolyam: "9ny", active: true},
                     {title: "10. – Excel gyakorlás: hangszerbolt", file: "excel_10_01_hangszerbolt.html", evfolyam: "10", active: true},
                     {title: "10. – Excel csapatmunka: hangszerbolt-hálózat", file: "excel_10_02_csapatmunka_halozat.html", evfolyam: "10", active: true},

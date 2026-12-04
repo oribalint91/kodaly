@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel gyakorló: üdítőrendelés</title>
+    <link rel="stylesheet" href="../style.css?v=4">
+    <script type="text/javascript" src="../script.js?v=4"></script>
+</head>
+<body>
+
+<h2>Excel gyakorló feladat: üdítőrendelés 🥤</h2>
+
+<div class="intro">
+    <p>Egy büfé 2025 novemberében ennyi üdítőt rendelt a nagykereskedőtől. A táblázatban csak a nyers adatok vannak, neked kell kiszámolnod belőlük mindent, ami egy rendes árlistához kell. Ha ismerős, az nem véletlen: ugyanazokat a dolgokat kell csinálnod, mint a rágcsás táblázatban, csak most nem kilogrammal, hanem literrel számolunk.</p>
+    <p>👉 A kiinduló táblázatot innen töltheted le: <a href="forrasok/Excel/Excel_08_03/uditok_8.xlsx" download><b>uditok_8.xlsx</b></a></p>
+    <p>Minden feladatnál először egy rövid mondatot találsz arról, hogy <b>mi legyen a végeredmény</b>. Ha ebből érted, mit kell csinálni, hajrá! Ha nem, nyisd le a <b>Segítség</b> részt, ott minden le van írva lépésről lépésre. A <b>Ellenőrizd magad</b> részben megnézheted, hogy jó számot kaptál-e. Kérlek, amíg nem nyitottad le a segítséget, ne kérdezd meg, hogy mi a feladat, mert 99,9% valószínűséggel ott lesz a válasz. 😉</p>
+    <p>A feladatok végén pipáld ki a <b>Kész</b> és a <b>Szerintem hibátlan</b> négyzetet, az oldal alján látod, hogy hol tartasz. Jövő héten dolgozat lesz ebből, úgyhogy most érdemes kipróbálni mindent!</p>
+</div>
+
+<div class="task-card">
+    <h3>1. Mentés</h3>
+    <p><b>Mentsd el a táblázatot a saját meghajtódra úgy, hogy a fájlnévben benne legyen a neved!</b></p>
+    <details>
+        <summary>Segítség</summary>
+        <p>Nyomd meg az <b>F12</b>-t, majd a párbeszédablakban keresd meg az <b>Ez a gép</b> alatt a saját meghajtódat. A fájl neve legyen például <code class="inline">KovacsAnna_uditok.xlsx</code>. Munka közben is mentsd folyamatosan: <b>Ctrl+S</b>!</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="1">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>2. A fejléc és az oszlopok</h3>
+    <p><b>Az 1. sor legyen félkövér, kapjon háttérszínt, legyen benne sortörés, és egy vastag szegély válassza el a 2. sortól! Minden oszlop legyen olyan széles, hogy kiférjen benne minden.</b></p>
+    <details>
+        <summary>Segítség</summary>
+        <ul>
+            <li>Kattints a sor számára (<b>1</b>), így az egész sort kijelölöd.</li>
+            <li><b>Kezdőlap</b> fül: félkövér (<b>Ctrl+B</b>), kitöltőszín (a festékesvödör), és az <b>Igazítás</b> részben a <b>Sortöréssel több sorba</b> gomb.</li>
+            <li>A szegély gomb (a félkövér mellett lévő kis négyzet) lenyíló menüjében válaszd a <b>Vastag alsó szegély</b>t.</li>
+            <li>Oszlopszélesség: két oszlop betűjele között a határvonalra <b>duplán kattintva</b> az oszlop pont olyan széles lesz, amilyen kell. Gyorsabb, ha minden oszlopot kijelölsz (bal felső sarok háromszöge), és utána kattintasz duplán bármelyik határvonalra.</li>
+        </ul>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>3. Kiszerelés literben</h3>
+    <p><b>A C oszlopban a számok mögött jelenjen meg, hogy liter, így: <code class="inline">0,25 l</code></b></p>
+    <details>
+        <summary>Segítség</summary>
+        <p>Jelöld ki a C2:C31 cellákat, majd nyomd meg a <b>Ctrl+1</b>-et (ez a <b>Cellák formázása</b> ablak). A <b>Szám</b> fülön válaszd az <b>Egyéni</b> kategóriát, és a <b>Formátumkód</b> mezőbe írd be ezt:</p>
+        <p><code class="inline">0,00" l"</code></p>
+        <p>A <code class="inline">0,00</code> azt jelenti, hogy két tizedesjegy legyen, az idézőjelek közötti szöveget pedig az Excel egyszerűen kiírja a szám után. Fontos: a cellában továbbra is <b>szám</b> van, csak másképp látszik, ezért lehet vele számolni!</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>4. Bruttó egységár</h3>
+    <p><b>Az E oszlopba számold ki a bruttó egységárat a nettó egységárból! Az ÁFA kulcsát az N14-es cellában találod. A pénzösszegek forintban, tizedesjegyek nélkül jelenjenek meg.</b></p>
+    <details>
+        <summary>Segítség</summary>
+        <p>A bruttó ár a nettó ár meg az ÁFA. Ha az ÁFA 27%, akkor a bruttó ár a nettó ár 127%-a, vagyis 1,27-szerese. Az E2 cellába ezt írd:</p>
+        <p><code class="inline">=D2*(1+$N$14)</code></p>
+        <p>A <b>$</b> jelek miatt az N14 hivatkozás nem csúszik el, amikor lehúzod a képletet (ez az <b>abszolút hivatkozás</b>). A $ jeleket nem kell kézzel beírni: ha a képlet írása közben az N14-re kattintasz, nyomd meg az <b>F4</b>-et.</p>
+        <p>Ezután húzd le a képletet az utolsó sorig (vagy kattints duplán a cella jobb alsó sarkában lévő kis négyzetre).</p>
+        <p>Formázás: jelöld ki a D és az E oszlop számait, <b>Ctrl+1</b> → <b>Pénznem</b>, <b>Tizedesjegyek: 0</b>, <b>Szimbólum: Ft</b>.</p>
+    </details>
+    <details>
+        <summary>Ellenőrizd magad</summary>
+        <p>Az Almdudler (2. sor) bruttó egységára: <b>505 Ft</b>.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="3">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>5. Mennyibe kerül egy liter?</h3>
+    <p><b>Az F oszlopba számold ki, mennyibe kerül 1 liter az adott üdítőből (bruttó áron)! A számok mögött jelenjen meg, hogy <code class="inline">Ft/l</code>.</b></p>
+    <details>
+        <summary>Segítség</summary>
+        <p>Ha egy 0,25 literes üveg 500 Ft, akkor egy liter 4-szer annyi, vagyis 500 / 0,25 = 2000 Ft. Tehát a bruttó egységárat el kell osztani a kiszereléssel. Az F2 cellába:</p>
+        <p><code class="inline">=E2/C2</code></p>
+        <p>Formázás: <b>Ctrl+1</b> → <b>Egyéni</b>, formátumkód: <code class="inline"># ##0" Ft/l"</code> (a <code class="inline"># ##0</code> egész számot jelent ezres tagolással).</p>
+    </details>
+    <details>
+        <summary>Ellenőrizd magad</summary>
+        <p>Az Almdudler literára: <b>1 444 Ft/l</b>.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>6. Hány karton?</h3>
+    <p><b>Az I oszlopba számold ki, hány kartont (gyűjtőcsomagolást) rendeltek az egyes termékekből!</b></p>
+    <details>
+        <summary>Segítség</summary>
+        <p>A G oszlopban látod, hány üveg van egy kartonban, a H oszlopban pedig, hány üveget rendeltek összesen. Az I2 cellába: <code class="inline">=H2/G2</code>, aztán húzd le.</p>
+    </details>
+    <details>
+        <summary>Ellenőrizd magad</summary>
+        <p>Almdudlerből <b>153</b> kartont rendeltek. Minden eredménynek egész számnak kell lennie (hiszen fél kartont nem lehet rendelni).</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="1">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>7. Összesen fizetendő</h3>
+    <p><b>A J oszlopba számold ki, mennyit kell fizetni az egyes termékekért összesen (bruttó áron)! Forintban, tizedesjegyek nélkül jelenjen meg.</b></p>
+    <details>
+        <summary>Segítség</summary>
+        <p>Egy üveg bruttó ára szorozva a rendelt darabszámmal: <code class="inline">=E2*H2</code>. A formázás ugyanaz, mint a 4. feladatban (Pénznem, 0 tizedesjegy, Ft).</p>
+    </details>
+    <details>
+        <summary>Ellenőrizd magad</summary>
+        <p>Az Almdudlerért összesen <b>1 856 049 Ft</b>-ot kell fizetni.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>8. Prémium termékek</h3>
+    <p><b>A K oszlopba írj képletet, amely kiírja, hogy „prémium”, ha az üdítő literára legalább 1500 Ft, egyébként pedig nem ír ki semmit!</b></p>
+    <details>
+        <summary>Segítség</summary>
+        <p>Ehhez a <b>HA</b> függvény kell. Három része van, pontosvesszővel elválasztva: <b>mit vizsgálunk</b>; <b>mit írjon ki, ha igaz</b>; <b>mit írjon ki, ha hamis</b>. A K2 cellába:</p>
+        <p><code class="inline">=HA(F2&gt;=1500;"prémium";"")</code></p>
+        <p>A <code class="inline">&gt;=</code> jelentése: nagyobb vagy egyenlő. A két egymás melletti idézőjel (<code class="inline">""</code>) üres szöveget jelent, vagyis ilyenkor nem jelenik meg semmi.</p>
+    </details>
+    <details>
+        <summary>Ellenőrizd magad</summary>
+        <p>Az Almdudler (1 444 Ft/l) nem prémium, a Fever Tree Ginger Ale (3 397 Ft/l) igen.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="3">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>9. Rendezés</h3>
+    <p><b>Rendezd a táblázatot kategória szerint ábécérendbe, azon belül pedig úgy, hogy elöl legyenek a literenként legdrágább termékek!</b></p>
+    <details>
+        <summary>Segítség</summary>
+        <ul>
+            <li>Jelöld ki az A1:K31 tartományt (kattints az A1-be, majd <b>Shift+Ctrl+→</b> és <b>Shift+Ctrl+↓</b>). Az M–O oszlopokban lévő összesítő rész <b>ne</b> legyen benne!</li>
+            <li><b>Kezdőlap</b> → <b>Rendezés és szűrés</b> → <b>Egyéni rendezés...</b></li>
+            <li>Legyen bepipálva, hogy <b>Az adatok fejlécet tartalmaznak</b>.</li>
+            <li>Első szint: <b>Rendezés: kategória</b>, <b>Sorrend: A–Z</b>.</li>
+            <li>Kattints a <b>Szint hozzáadása</b> gombra. Második szint: <b>Azután: bruttó Ft/l</b>, <b>Sorrend: A legnagyobbtól a legkisebbig</b>.</li>
+        </ul>
+        <p>Fontos, hogy az egész táblázatot jelöld ki, ne csak egy oszlopot, különben az összetartozó adatok szétcsúsznak!</p>
+    </details>
+    <details>
+        <summary>Ellenőrizd magad</summary>
+        <p>A rendezés után az első termék (a 2. sorban) az <b>Evian</b>, az utolsó (a 31. sorban) pedig a <b>Canada Dry</b>.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>10. Feltételes formázás</h3>
+    <p><b>Az F oszlopban emeld ki valamilyen színnel azokat a literárakat, amelyek az átlag felett vannak!</b></p>
+    <details>
+        <summary>Segítség</summary>
+        <p>Jelöld ki az F2:F31 cellákat, majd <b>Kezdőlap</b> → <b>Feltételes formázás</b> → <b>Felső/alsó értékek szabályai</b> → <b>Átlag felett...</b> A felugró ablakban kiválaszthatod, milyen színnel jelölje a cellákat.</p>
+        <p>A feltételes formázás azért jó, mert ha megváltozik egy ár, a kiemelés magától frissül.</p>
+    </details>
+    <details>
+        <summary>Ellenőrizd magad</summary>
+        <p><b>15</b> cellának kell kiemelve lennie (az átlag kb. 1 200 Ft/l).</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>11. Rendelt darabszám kategóriánként</h3>
+    <p><b>Az N2:N6 cellákba számold ki, hány üveget rendeltek összesen az egyes kategóriákból!</b></p>
+    <details>
+        <summary>Segítség</summary>
+        <p>A <b>SZUMHA</b> függvény csak azokat a számokat adja össze, amelyeknél teljesül egy feltétel. Három része van: <b>hol keresse a feltételt</b>; <b>mi a feltétel</b>; <b>mit adjon össze</b>. Az N2 cellába:</p>
+        <p><code class="inline">=SZUMHA($A$2:$A$31;M2;$H$2:$H$31)</code></p>
+        <p>Vagyis: nézd meg az A oszlopban, hol szerepel az, ami az M2-ben van (kóla), és ezekben a sorokban add össze a H oszlop számait. A tartományokat azért rögzítjük $ jellel, hogy lehúzáskor ne csússzanak el, az M2 viszont csússzon, hogy a következő sorban már az M3-at nézze.</p>
+    </details>
+    <details>
+        <summary>Ellenőrizd magad</summary>
+        <p>Gyümölcsléből <b>29 022</b> üveget rendeltek, kólából <b>17 088</b>-at.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="3">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>12. Átlagos literár kategóriánként</h3>
+    <p><b>Az O2:O6 cellákba számold ki az egyes kategóriák átlagos literárát! A formátum ugyanaz legyen, mint az F oszlopban.</b></p>
+    <details>
+        <summary>Segítség</summary>
+        <p>Az <b>ÁTLAGHA</b> pont úgy működik, mint a SZUMHA, csak összeadás helyett átlagot számol. Az O2 cellába:</p>
+        <p><code class="inline">=ÁTLAGHA($A$2:$A$31;M2;$F$2:$F$31)</code></p>
+        <p>A formátumot a legegyszerűbb átmásolni: kattints egy F oszlopbeli cellára, aztán a <b>Kezdőlap</b> bal szélén a <b>formátummásoló</b> ecsetre, végül húzd végig az O2:O6 cellákon.</p>
+    </details>
+    <details>
+        <summary>Ellenőrizd magad</summary>
+        <p>A tonik, gyömbér kategória átlagos literára <b>2 051 Ft/l</b>, az ásványvízé <b>311 Ft/l</b>.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="3">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>13. A legek</h3>
+    <p><b>Az N8 cellába írasd ki a legdrágább, az N9 cellába a legolcsóbb literárat, az N10 cellába pedig a legnagyobb összeget, amit egy termékért fizetni kell!</b></p>
+    <details>
+        <summary>Segítség</summary>
+        <p>A legnagyobb értéket a <b>MAX</b>, a legkisebbet a <b>MIN</b> függvény adja meg:</p>
+        <ul>
+            <li>N8: <code class="inline">=MAX(F2:F31)</code></li>
+            <li>N9: <code class="inline">=MIN(F2:F31)</code></li>
+            <li>N10: ezt már ki tudod találni! (Melyik oszlopban vannak a fizetendő összegek?)</li>
+        </ul>
+        <p>Ne felejtsd el a formázást se: Ft/l, illetve Ft.</p>
+    </details>
+    <details>
+        <summary>Ellenőrizd magad</summary>
+        <p>Legdrágább literár: <b>3 397 Ft/l</b>, legolcsóbb: <b>117 Ft/l</b>, legnagyobb fizetendő összeg: <b>2 478 634 Ft</b>.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="3">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>14. Hány prémium termék van?</h3>
+    <p><b>Az N11 cellába írj képletet, amely megszámolja, hány prémium termék van!</b></p>
+    <details>
+        <summary>Segítség</summary>
+        <p>A <b>DARABTELI</b> függvény megszámolja, hány olyan cella van egy tartományban, amire igaz a feltétel. Két része van: <b>hol számoljon</b>; <b>mit számoljon</b>.</p>
+        <p><code class="inline">=DARABTELI(K2:K31;"prémium")</code></p>
+    </details>
+    <details>
+        <summary>Ellenőrizd magad</summary>
+        <p><b>8</b> prémium termék van.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card szorgalmi">
+    <h3>🌟 Pluszpontért: melyik a legdrágább?</h3>
+    <p><b>Az N12 cellába írj képletet, amely kiírja annak a terméknek a nevét, amelyiknek a legdrágább a literára!</b></p>
+    <details>
+        <summary>Segítség</summary>
+        <p>Az <b>FKERES</b> itt nem működik, mert az csak a kijelölt táblázat <b>első</b> oszlopában tud keresni, és csak tőle jobbra lévő adatot tud kiírni. Nálunk viszont a literár (F oszlop) a terméknév (B oszlop) <b>jobb</b> oldalán van.</p>
+        <p>Erre jó az <b>XKERES</b>: <b>mit keresünk</b>; <b>hol keressük</b>; <b>honnan írja ki a választ</b>.</p>
+        <p><code class="inline">=XKERES(N8;F2:F31;B2:B31)</code></p>
+        <p>Vagyis: keresd meg az N8-ban lévő értéket (a legdrágább literárat) az F oszlopban, és ugyanabból a sorból írd ki a B oszlop tartalmát.</p>
+    </details>
+    <details>
+        <summary>Ellenőrizd magad</summary>
+        <p>Az egyik <b>Fever Tree</b> üdítő. Érdekesség: a két Fever Tree termék literára pontosan ugyanannyi, az XKERES ilyenkor az elsőt írja ki, amit talál.</p>
+    </details>
+</div>
+
+<div class="task-card">
+    <h3>Beadás</h3>
+    <ol>
+        <li>Mentsd el a fájlt (<b>Ctrl+S</b>) a saját meghajtódra, az osztályod mappájába (ha még nincs ilyen mappa, hozd létre)!</li>
+        <li>Zárd be az Excelt!</li>
+        <li>A Fájlkezelőben kattints a fájlodra, és másold ki (<b>Ctrl+C</b>)!</li>
+        <li>Nyisd meg az <b>Ez a gép</b> alatt a <b>Beadott</b> meghajtót, és illeszd be ide a fájlt (<b>Ctrl+V</b>)!</li>
+    </ol>
+    <p>Ha nem látod a saját meghajtódat vagy a Beadott meghajtót, szólj, és segítek!</p>
+</div>
+
+<div class="progress-sticky">
+    <div class="progress-info">
+        <span id="haladas-szoveg">Haladás: 0%</span>
+        <div class="progress-bar-container"><div class="progress-bar-fill" id="progress-fill"></div></div>
+    </div>
+    <div class="pont-info">
+        Pont: <span id="szerzett-pont">0</span> / <span id="max-pont">0</span>
+        <span class="jegy-jelzo" id="varhato-jegy">Várható jegy: -</span>
+    </div>
+</div>
+
+<button id="theme-toggle" title="Sötét/Világos mód">🌙</button>
+</body>
+</html>

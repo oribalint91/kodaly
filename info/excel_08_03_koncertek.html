@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel otthoni gyakorló: koncertek</title>
+    <link rel="stylesheet" href="../style.css?v=4">
+    <script type="text/javascript" src="../script.js?v=4"></script>
+</head>
+<body>
+
+<h2>Otthoni gyakorló feladat: koncertszezon 🎻🎸</h2>
+
+<div class="intro">
+    <p>Ez a feladat azoknak szól, akik a dolgozat előtt otthon is szeretnének még gyakorolni. Nem kötelező, és nem kell beadni, viszont nagyon hasonló lépésekből áll, mint a dolgozat lesz. Most egy (kitalált) koncertszezon jegyeladásait kell feldolgoznod: mennyibe kerül a jegy, mennyibe kerül egy perc zene, hány jegy kelt el, és melyik koncert volt telt házas.</p>
+    <p>👉 A kiinduló táblázatot innen töltheted le: <a href="forrasok/Excel/Excel_08_03/koncertek_8.xlsx" download><b>koncertek_8.xlsx</b></a></p>
+    <p>Ha otthon nincs Excel a gépeden, ingyen használhatod a böngészőben az <b>Excel Online</b>-t (office.com, Microsoft-fiókkal), vagy a <b>LibreOffice Calc</b>-ot. Ezekben a menük kicsit máshol lehetnek, de a függvények ugyanazok. (Az XKERES a LibreOffice régebbi verzióiban hiányzik.)</p>
+    <p>Minden feladatnál először a végeredményt látod. Próbáld meg először <b>segítség nélkül</b>, a dolgozatban sem lesz ott! Ha elakadsz, nyisd le a <b>Segítség</b> részt, és a végén az <b>Ellenőrizd magad</b> részben nézd meg, jó-e az eredményed.</p>
+</div>
+
+<div class="task-card">
+    <h3>1. Mentés</h3>
+    <p><b>Mentsd el a táblázatot olyan helyre, ahol megtalálod, és a fájlnévben legyen benne a neved!</b></p>
+    <details>
+        <summary>Segítség</summary>
+        <p><b>F12</b> (Mentés másként), például <code class="inline">KovacsAnna_koncertek.xlsx</code> néven. Munka közben: <b>Ctrl+S</b>!</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="1">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>2. A fejléc és az oszlopok</h3>
+    <p><b>Az 1. sor legyen félkövér, középre igazított, kapjon háttérszínt és sortörést! Minden oszlop legyen olyan széles, hogy kiférjen benne minden.</b></p>
+    <details>
+        <summary>Segítség</summary>
+        <p>Jelöld ki az 1. sort (kattints a sor számára). <b>Kezdőlap</b>: félkövér (<b>Ctrl+B</b>), kitöltőszín, az <b>Igazítás</b> részben középre igazítás és <b>Sortöréssel több sorba</b>. Oszlopszélesség: dupla kattintás az oszlopok betűjelei közötti határvonalon.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>3. Időtartam percben</h3>
+    <p><b>A C oszlopban a számok mögött jelenjen meg, hogy perc, így: <code class="inline">90 perc</code></b></p>
+    <details>
+        <summary>Segítség</summary>
+        <p><b>Ctrl+1</b> → <b>Szám</b> fül → <b>Egyéni</b>, a formátumkód: <code class="inline">0" perc"</code>. Itt nincs tizedesjegy, ezért elég egy 0.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>4. Bruttó jegyár</h3>
+    <p><b>Az E oszlopba számold ki a bruttó jegyárat! A feladatban 27%-os ÁFA-val számolunk, ezt az N14-es cellában találod. Az árak forintban, tizedesjegyek nélkül jelenjenek meg.</b></p>
+    <details>
+        <summary>Segítség</summary>
+        <p>E2: <code class="inline">=D2*(1+$N$14)</code>, aztán húzd le. A $ jelekhez nyomd meg az <b>F4</b>-et, amikor a képletben az N14-en állsz. Formázás: <b>Ctrl+1</b> → <b>Pénznem</b>, 0 tizedesjegy, Ft.</p>
+    </details>
+    <details>
+        <summary>Ellenőrizd magad</summary>
+        <p>A 2. sorban (Garázs Zenekarok Versenye) a bruttó jegyár <b>1 905 Ft</b>.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="3">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>5. Mennyibe kerül egy perc zene?</h3>
+    <p><b>Az F oszlopba számold ki, hány forintba kerül a koncert egy perce (bruttó jegyárral számolva)! Egy tizedesjegyre jelenjen meg, a szám mögött a <code class="inline">Ft/perc</code> felirattal.</b></p>
+    <details>
+        <summary>Segítség</summary>
+        <p>A jegy árát el kell osztani a koncert hosszával: <code class="inline">=E2/C2</code>. Formátumkód (Egyéni): <code class="inline"># ##0,0" Ft/perc"</code></p>
+    </details>
+    <details>
+        <summary>Ellenőrizd magad</summary>
+        <p>A Garázs Zenekarok Versenye: <b>7,9 Ft/perc</b>. (Elég olcsó, igaz? Négy óra zene!)</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>6. Telítettség</h3>
+    <p><b>Az I oszlopba számold ki, hogy a férőhelyek hány százaléka kelt el! Százalék formátumban jelenjen meg.</b></p>
+    <details>
+        <summary>Segítség</summary>
+        <p>Eladott jegyek osztva a férőhellyel: <code class="inline">=H2/G2</code>. Ez 0 és 1 közötti számot ad, ami a <b>Kezdőlap</b> <b>%</b> gombjával lesz százalék.</p>
+    </details>
+    <details>
+        <summary>Ellenőrizd magad</summary>
+        <p>A Garázs Zenekarok Versenye: <b>68%</b>.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>7. Bevétel</h3>
+    <p><b>A J oszlopba számold ki, mennyi volt az egyes koncertek jegybevétele (bruttó áron)! Forintban, tizedesjegyek nélkül.</b></p>
+    <details>
+        <summary>Segítség</summary>
+        <p><code class="inline">=E2*H2</code>, formázás: Pénznem, 0 tizedesjegy, Ft.</p>
+    </details>
+    <details>
+        <summary>Ellenőrizd magad</summary>
+        <p>A Garázs Zenekarok Versenye bevétele: <b>455 295 Ft</b>.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>8. Telt ház</h3>
+    <p><b>A K oszlopba írj képletet, amely kiírja, hogy „telt ház”, ha az összes jegy elkelt, egyébként nem ír ki semmit!</b></p>
+    <details>
+        <summary>Segítség</summary>
+        <p>Akkor telt ház, ha az eladott jegyek száma egyenlő a férőhellyel: <code class="inline">=HA(H2=G2;"telt ház";"")</code></p>
+    </details>
+    <details>
+        <summary>Ellenőrizd magad</summary>
+        <p>Az Operaáriák a Várban telt házas volt, a Garázs Zenekarok Versenye nem.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="3">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>9. Rendezés</h3>
+    <p><b>Rendezd a táblázatot műfaj szerint ábécérendbe, azon belül pedig bevétel szerint csökkenő sorrendbe!</b></p>
+    <details>
+        <summary>Segítség</summary>
+        <p>Jelöld ki az A1:K26 tartományt (az összesítő rész ne legyen benne!), majd <b>Kezdőlap</b> → <b>Rendezés és szűrés</b> → <b>Egyéni rendezés...</b> Első szint: <b>műfaj, A–Z</b>. <b>Szint hozzáadása</b>, második szint: <b>bevétel, a legnagyobbtól a legkisebbig</b>.</p>
+    </details>
+    <details>
+        <summary>Ellenőrizd magad</summary>
+        <p>Az első koncert a <b>Swing Big Band – Táncest</b>, az utolsó a <b>Garázs Zenekarok Versenye</b>.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>10. Feltételes formázás</h3>
+    <p><b>Az I oszlopban emeld ki zöld színnel azokat a koncerteket, ahol a jegyek több mint 90%-a elkelt!</b></p>
+    <details>
+        <summary>Segítség</summary>
+        <p>Ez egy kicsit más, mint az órai feladat. Jelöld ki az I2:I26 cellákat, majd <b>Kezdőlap</b> → <b>Feltételes formázás</b> → <b>Cellakijelölési szabályok</b> → <b>Nagyobb, mint...</b> A mezőbe <code class="inline">90%</code>-ot írj (vagy <code class="inline">0,9</code>-et, a kettő ugyanaz), a színnél pedig válaszd a zöldet.</p>
+    </details>
+    <details>
+        <summary>Ellenőrizd magad</summary>
+        <p><b>9</b> cellának kell zöldnek lennie (7 telt ház és még 2 majdnem telt ház).</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>11. Eladott jegyek műfajonként</h3>
+    <p><b>Az N2:N6 cellákba számold ki, hány jegy kelt el összesen az egyes műfajokban!</b></p>
+    <details>
+        <summary>Segítség</summary>
+        <p>N2: <code class="inline">=SZUMHA($A$2:$A$26;M2;$H$2:$H$26)</code>, aztán húzd le az N6-ig.</p>
+    </details>
+    <details>
+        <summary>Ellenőrizd magad</summary>
+        <p>Popkoncertekre <b>6 519</b>, rockkoncertekre <b>6 124</b>, jazzkoncertekre <b>837</b> jegy kelt el.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="3">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>12. Átlagos percenkénti ár műfajonként</h3>
+    <p><b>Az O2:O6 cellákba számold ki, átlagosan mennyibe kerül egy perc zene az egyes műfajokban! A formátum ugyanaz legyen, mint az F oszlopban.</b></p>
+    <details>
+        <summary>Segítség</summary>
+        <p>O2: <code class="inline">=ÁTLAGHA($A$2:$A$26;M2;$F$2:$F$26)</code>. A formátumot a formátummásoló ecsettel hozhatod át az F oszlopból.</p>
+    </details>
+    <details>
+        <summary>Ellenőrizd magad</summary>
+        <p>Pop: <b>71,0 Ft/perc</b>, népzene: <b>40,4 Ft/perc</b>.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="3">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>13. A legek</h3>
+    <p><b>Az N8 cellába a legdrágább, az N9 cellába a legolcsóbb percenkénti árat, az N10 cellába pedig a legnagyobb bevételt írasd ki!</b></p>
+    <details>
+        <summary>Segítség</summary>
+        <p><b>MAX</b> és <b>MIN</b> függvény, például <code class="inline">=MAX(F2:F26)</code>. A bevételnél gondold végig, melyik oszlopot kell megadni!</p>
+    </details>
+    <details>
+        <summary>Ellenőrizd magad</summary>
+        <p>Legdrágább: <b>105,6 Ft/perc</b>, legolcsóbb: <b>7,9 Ft/perc</b>, legnagyobb bevétel: <b>37 719 000 Ft</b>.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="3">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>14. Hány telt házas koncert volt?</h3>
+    <p><b>Az N11 cellába írj képletet, amely megszámolja a telt házas koncerteket!</b></p>
+    <details>
+        <summary>Segítség</summary>
+        <p><code class="inline">=DARABTELI(K2:K26;"telt ház")</code></p>
+    </details>
+    <details>
+        <summary>Ellenőrizd magad</summary>
+        <p><b>7</b> telt házas koncert volt.</p>
+    </details>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card szorgalmi">
+    <h3>🌟 Pluszpontért: melyik a legdrágább?</h3>
+    <p><b>Az N12 cellába írj képletet, amely kiírja annak a koncertnek a nevét, amelyiknél a legdrágább egy perc zene!</b></p>
+    <details>
+        <summary>Segítség</summary>
+        <p>Az FKERES itt sem jó, mert a keresett érték (F oszlop) a koncert nevétől (B oszlop) jobbra van. Az XKERES-sel: <code class="inline">=XKERES(N8;F2:F26;B2:B26)</code></p>
+    </details>
+    <details>
+        <summary>Ellenőrizd magad</summary>
+        <p><b>Napfény Lányok – lemezbemutató</b></p>
+    </details>
+</div>
+
+<div class="task-card">
+    <h3>Kész vagy? 🎉</h3>
+    <p>Ha minden ellenőrző érték stimmelt, nyugodtan mehetsz a dolgozatra. Ha valamelyiknél elakadtál, hozd el a kérdést a következő órára, és megnézzük együtt!</p>
+</div>
+
+<div class="progress-sticky">
+    <div class="progress-info">
+        <span id="haladas-szoveg">Haladás: 0%</span>
+        <div class="progress-bar-container"><div class="progress-bar-fill" id="progress-fill"></div></div>
+    </div>
+    <div class="pont-info">
+        Pont: <span id="szerzett-pont">0</span> / <span id="max-pont">0</span>
+        <span class="jegy-jelzo" id="varhato-jegy">Várható jegy: -</span>
+    </div>
+</div>
+
+<button id="theme-toggle" title="Sötét/Világos mód">🌙</button>
+</body>
+</html>
