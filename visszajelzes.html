@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dolgozat-visszajelzés</title>
+    <link rel="stylesheet" href="style.css?v=4">
+    <script type="text/javascript" src="script.js?v=4"></script>
+    <style>
+        /* oldalspecifikus stílusok */
+        .kod-sor { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .kod-sor input { flex: 1; min-width: 200px; font-size: 1.1rem; font-family: 'Consolas', 'Courier New', monospace; }
+        .vj-gomb { padding: 8px 18px; font-size: 1rem; font-weight: bold; border: none; border-radius: 5px; cursor: pointer; color: #fff; background: var(--secondary); transition: filter 0.2s; }
+        .vj-gomb:hover { filter: brightness(1.1); }
+        .vj-gomb:disabled { opacity: 0.5; cursor: wait; }
+        .vj-gomb.keri { background: #27ae60; }
+        .vj-gomb.nemkeri { background: #7f8c8d; }
+        .vj-gomb.megse { background: transparent; color: var(--text); border: 1px solid var(--border-dark); }
+        .gomb-sor { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+        .jegy-nagy { font-size: 2.2rem; font-weight: bold; color: var(--secondary); line-height: 1; }
+        .vj-szoveg { white-space: pre-line; }
+        [hidden] { display: none !important; }
+        #uzenet:empty { display: none !important; }
+    </style>
+</head>
+<body>
+    <h2>📝 Dolgozat-visszajelzés</h2>
+
+    <div class="intro">
+        Írd be a kódot, amit a kijavított dolgozatodon kaptál (pl. <code class="inline">piros-argon-42</code>).
+        Itt látod, miben voltál jó, min érdemes még dolgoznod, és itt döntheted el, kéred-e a jegyet.
+    </div>
+
+    <div class="task-card">
+        <form id="kod-urlap" class="kod-sor" autocomplete="off">
+            <input type="text" id="kod" class="rovid-input" placeholder="a kódod..." aria-label="kód" autocapitalize="off" spellcheck="false">
+            <button type="submit" class="vj-gomb" id="megnez-gomb">Megnézem</button>
+        </form>
+        <div id="uzenet" class="visszajelzes-doboz" style="display:block"></div>
+    </div>
+
+    <div id="eredmeny" hidden>
+        <div class="task-card">
+            <h3 id="vj-cim"></h3>
+            <div class="resp">
+                <div>
+                    <h4>💪 Ebben voltál jó</h4>
+                    <p id="vj-erossegek" class="vj-szoveg"></p>
+                </div>
+                <div>
+                    <h4>🎯 Ezt érdemes még gyakorolnod</h4>
+                    <p id="vj-hianyok" class="vj-szoveg"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="task-card">
+            <h3>A javasolt jegy</h3>
+            <div class="jegy-nagy" id="vj-jegy"></div>
+
+            <div id="dontes-blokk">
+                <p>Kéred ezt a jegyet a naplóba? <b>Csak egyszer dönthetsz, utána nem lehet megváltoztatni.</b>
+                   <span id="vj-hatarido"></span></p>
+                <div class="gomb-sor" id="valaszto-gombok">
+                    <button class="vj-gomb keri" data-valasztas="keri">✅ Kérem a jegyet</button>
+                    <button class="vj-gomb nemkeri" data-valasztas="nemkeri">✋ Nem kérem</button>
+                </div>
+                <div id="megerosites" hidden>
+                    <p class="kiemeles" id="megerosites-szoveg"></p>
+                    <div class="gomb-sor">
+                        <button class="vj-gomb" id="igen-gomb">Igen, biztos</button>
+                        <button class="vj-gomb megse" id="megse-gomb">Mégse</button>
+                    </div>
+                </div>
+            </div>
+            <p id="vj-dontes" class="osszefoglalas" hidden></p>
+        </div>
+    </div>
+
+    <script>
+        // Ide kell bemásolni az Apps Script webalkalmazás címét (Telepítés → Webalkalmazás URL, .../exec a vége)
+        const WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwNg9-gM4EGdPYNxwMVBQAjcbptSNvV8j6l2L5ATxd9GsHYLceuzcrfRqf2gEEhvf8q/exec";
+
+        const $ = id => document.getElementById(id);
+        let aktualisKod = "";
+        let valasztott = "";
+
+        function uzenet(szoveg, hibas) {
+            const u = $("uzenet");
+            u.textContent = szoveg || "";
+            u.className = "visszajelzes-doboz" + (szoveg ? (hibas ? " hibas-valasz" : " helyes-valasz") : "");
+        }
+
+        async function kerdez(parameterek) {
+            const url = WEBAPP_URL + "?" + new URLSearchParams(parameterek).toString();
+            const valasz = await fetch(url);
+            if (!valasz.ok) throw new Error("A szerver nem válaszolt (" + valasz.status + ").");
+            return valasz.json();
+        }
+
+        function megjelenit(adat) {
+            $("eredmeny").hidden = false;
+            $("vj-cim").textContent = adat.nev + " – " + adat.dolgozat;
+            $("vj-erossegek").textContent = adat.erossegek || "–";
+            $("vj-hianyok").textContent = adat.hianyok || "–";
+            $("vj-jegy").textContent = adat.jegy || "–";
+            $("vj-hatarido").textContent = adat.hatarido ? "Határidő: " + adat.hatarido.replace(/-/g, ". ") + "." : "";
+
+            $("megerosites").hidden = true;
+            $("valaszto-gombok").hidden = false;
+
+            if (adat.dontes) {
+                $("dontes-blokk").hidden = true;
+                $("vj-dontes").hidden = false;
+                $("vj-dontes").textContent = (adat.dontes === "kéri"
+                    ? "✅ Kérted a jegyet."
+                    : "✋ Nem kérted a jegyet.") + (adat.idopont ? " (" + adat.idopont + ")" : "");
+            } else {
+                $("vj-dontes").hidden = true;
+                $("dontes-blokk").hidden = !adat.dontesNyitott;
+                if (!adat.dontesNyitott) {
+                    $("vj-dontes").hidden = false;
+                    $("vj-dontes").textContent = "A döntési határidő lejárt.";
+                }
+            }
+        }
+
+        $("kod-urlap").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const kod = $("kod").value.trim();
+            if (!kod) { uzenet("Írd be a kódodat!", true); return; }
+            const gomb = $("megnez-gomb");
+            gomb.disabled = true;
+            uzenet("Keresem...", false);
+            try {
+                const adat = await kerdez({ kod: kod });
+                if (!adat.ok) {
+                    $("eredmeny").hidden = true;
+                    uzenet(adat.hiba, true);
+                } else {
+                    aktualisKod = kod;
+                    uzenet("");
+                    megjelenit(adat);
+                }
+            } catch (err) {
+                uzenet("Nem sikerült elérni a szervert. Ellenőrizd az internetkapcsolatot, és próbáld újra! (" + err.message + ")", true);
+            } finally {
+                gomb.disabled = false;
+            }
+        });
+
+        document.querySelectorAll("#valaszto-gombok button").forEach(b => {
+            b.addEventListener("click", () => {
+                valasztott = b.dataset.valasztas;
+                $("megerosites-szoveg").textContent = valasztott === "keri"
+                    ? "Biztosan kéred a jegyet? Ezt később nem tudod megváltoztatni."
+                    : "Biztosan nem kéred a jegyet? Ezt később nem tudod megváltoztatni.";
+                $("valaszto-gombok").hidden = true;
+                $("megerosites").hidden = false;
+            });
+        });
+
+        $("megse-gomb").addEventListener("click", () => {
+            $("megerosites").hidden = true;
+            $("valaszto-gombok").hidden = false;
+        });
+
+        $("igen-gomb").addEventListener("click", async () => {
+            const gomb = $("igen-gomb");
+            gomb.disabled = true;
+            try {
+                const adat = await kerdez({ muvelet: "dontes", kod: aktualisKod, valasztas: valasztott });
+                if (!adat.ok) {
+                    uzenet(adat.hiba, true);
+                } else {
+                    uzenet(adat.uzenet || "Elmentettem a döntésedet. 👍", !!adat.uzenet);
+                    megjelenit(adat);
+                }
+            } catch (err) {
+                uzenet("Nem sikerült elmenteni. Próbáld újra! (" + err.message + ")", true);
+            } finally {
+                gomb.disabled = false;
+            }
+        });
+
+        // Ha a címben benne van a kód (pl. QR-kódból: visszajelzes.html?kod=piros-argon-42), automatikusan betölti
+        const urlKod = new URLSearchParams(location.search).get("kod");
+        if (urlKod) {
+            $("kod").value = urlKod;
+            document.addEventListener("DOMContentLoaded", () => $("kod-urlap").requestSubmit());
+        }
+    </script>
+</body>
+</html>
