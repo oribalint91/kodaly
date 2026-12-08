@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Közömbösítés – egyenletrendezés gyakorló</title>
+    <link rel="stylesheet" href="../style.css?v=4">
+    <script type="text/javascript" src="../script.js?v=4"></script>
+    <style>
+        body { hyphens: none; }
+        .szint-valaszto { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+        .szint-valaszto label { flex: 1 1 200px; border: 2px solid var(--border-light); border-radius: 8px; padding: 8px 12px; cursor: pointer; background: var(--card-bg); transition: border-color 0.2s, background 0.2s; }
+        .szint-valaszto label:has(input:checked) { border-color: var(--secondary); background: var(--intro-bg); }
+        .szint-valaszto small { display: block; font-weight: normal; color: var(--border-dark); }
+        .kapcsolo { display: flex; align-items: center; gap: 8px; margin: 8px 0; cursor: pointer; font-weight: bold; }
+        .kapcsolo input { width: 18px; height: 18px; }
+
+        .feladat-nevek { text-align: center; color: var(--border-dark); margin-bottom: 6px; }
+        .sor-cim { font-weight: bold; color: var(--heading-color); margin: 14px 0 4px; }
+        .egyenlet-sor { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 8px; font-size: 1.3em; padding: 12px 6px; background: var(--bg-color); border-radius: 8px; border-left: 5px solid var(--primary); }
+        .tag { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+        .egyutthato { width: 2.4em; text-align: center; font-size: 0.9em; padding: 4px 2px; border-radius: 6px; border: 2px solid var(--border-dark); background: var(--raw-box-bg); color: var(--text); }
+        .keplet-input { width: 7.5em; font-size: 0.9em; padding: 4px 6px; border-radius: 6px; border: 2px dashed var(--secondary); background: var(--raw-box-bg); color: var(--text); }
+        .egyutthato.jo, .keplet-input.jo { border-color: #27ae60; background: rgba(46, 204, 113, 0.18); }
+        .egyutthato.rossz, .keplet-input.rossz { border-color: #e74c3c; background: rgba(231, 76, 60, 0.18); }
+        .kf sub, .kf sup { line-height: 0; }
+        .jel { color: var(--border-dark); font-weight: bold; }
+        .ion-sor { font-size: 1.15em; border-left-color: var(--secondary); }
+
+        .gombsor { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+        .gombsor button { padding: 10px 18px; font-size: 1rem; font-weight: bold; border: none; border-radius: 6px; cursor: pointer; background: var(--primary); color: #fff; }
+        .gombsor button.masodlagos { background: var(--border-dark); }
+        .gombsor button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        #visszajelzes { display: none; margin-top: 12px; }
+        #segitseg-lista { margin-top: 10px; }
+        #segitseg-lista p { background: var(--intro-bg); border-left: 4px solid var(--secondary); padding: 8px 10px; margin: 6px 0; border-radius: 4px; }
+
+        .eredmeny { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 10px; }
+        .eredmeny div { background: var(--intro-bg); border-radius: 8px; padding: 8px 14px; text-align: center; min-width: 110px; }
+        .eredmeny b { display: block; font-size: 1.5em; color: var(--heading-color); }
+        .megjegyzes { font-size: 0.85em; color: var(--border-dark); }
+    </style>
+</head>
+<body class="theme-kem">
+
+<h2>⚖️ Közömbösítés: egyenletrendezés gyakorló</h2>
+
+<div class="intro">
+    <p>A közömbösítésnél a sav <b>protonokat (H⁺)</b> ad le, a bázis <b>hidroxidionokat (OH⁻)</b> ad. Minden H⁺ és OH⁻ párból <b>egy vízmolekula</b> lesz, a megmaradó ionokból pedig <b>só</b>.</p>
+    <p>A felület mindig új savat és bázist sorsol. Írd be az együtthatókat a dobozokba, és nyomd meg az <b>Ellenőrzés</b> gombot! Az <b>1</b>-et nem kell beírni: az üres doboz 1-et jelent.</p>
+</div>
+
+<div class="task-card">
+    <h3>📖 Emlékeztető: savak és bázisok értékűsége</h3>
+    <details>
+        <summary>Nyisd le, ha nem emlékszel!</summary>
+        <div class="table-wrap">
+        <table class="tema-tabla">
+            <tr><th>Sav</th><th>Értékűség</th><th>Savmaradékion</th></tr>
+            <tr><td>sósav, HCl</td><td>1</td><td>kloridion, Cl⁻</td></tr>
+            <tr><td>salétromsav, HNO₃</td><td>1</td><td>nitrátion, NO₃⁻</td></tr>
+            <tr><td>kénsav, H₂SO₄</td><td>2</td><td>szulfátion, SO₄²⁻</td></tr>
+            <tr><td>foszforsav, H₃PO₄</td><td>3</td><td>foszfátion, PO₄³⁻</td></tr>
+        </table>
+        <table class="tema-tabla">
+            <tr><th>Bázis</th><th>Értékűség</th><th>Fémion</th></tr>
+            <tr><td>nátrium-hidroxid, NaOH</td><td>1</td><td>nátriumion, Na⁺</td></tr>
+            <tr><td>kálium-hidroxid, KOH</td><td>1</td><td>káliumion, K⁺</td></tr>
+            <tr><td>kalcium-hidroxid, Ca(OH)₂</td><td>2</td><td>kalciumion, Ca²⁺</td></tr>
+            <tr><td>magnézium-hidroxid, Mg(OH)₂</td><td>2</td><td>magnéziumion, Mg²⁺</td></tr>
+            <tr><td>alumínium-hidroxid, Al(OH)₃</td><td>3</td><td>alumíniumion, Al³⁺</td></tr>
+        </table>
+        </div>
+        <p><b>A sav értékűsége</b> = hány protont tud leadni egy molekulája. Ez a savmaradékion töltése is. <b>A bázis értékűsége</b> = hány hidroxidiont tartalmaz. Ez a fémion töltése is.</p>
+        <p><b>Példa:</b> kénsav + nátrium-hidroxid. A kénsav 2 protont ad le, egy NaOH csak 1 OH⁻-t ad, ezért 2 NaOH kell. A 2 H⁺ és a 2 OH⁻ 2 vizet ad. A sóban 2 Na⁺ kell egy SO₄²⁻ mellé, hogy a töltések kiegyenlítsék egymást: Na₂SO₄.</p>
+        <p class="egyenlet-sor" style="font-size:1.1em">H₂SO₄ + 2 NaOH → Na₂SO₄ + 2 H₂O</p>
+    </details>
+</div>
+
+<div class="task-card">
+    <h3>⚙️ Beállítások</h3>
+    <div class="szint-valaszto">
+        <label><input type="radio" name="szint" value="1" checked> <b>1. Alap</b><small>Legalább az egyik anyag egyértékű. A só képletét megkapod.</small></label>
+        <label><input type="radio" name="szint" value="2"> <b>2. Közepes</b><small>Bármilyen sav és bázis. A só képletét megkapod.</small></label>
+        <label><input type="radio" name="szint" value="3"> <b>3. Haladó</b><small>A só képletét neked kell beírnod!</small></label>
+    </div>
+    <label class="kapcsolo"><input type="checkbox" id="ionos"> Ionos alakkal is (segít kitalálni a só képletét és az együtthatókat)</label>
+</div>
+
+<div class="task-card">
+    <h3>✏️ A feladat</h3>
+    <div class="feladat-nevek" id="nevek"></div>
+
+    <div id="ion-blokk" style="display:none">
+        <div class="sor-cim">1. lépés: írd fel ionokkal!</div>
+        <div class="egyenlet-sor ion-sor" id="ion-sor"></div>
+        <p class="megjegyzes">Itt a sav által leadott protont egyszerűen H⁺-nak írjuk (vízben valójában oxóniumion, H₃O⁺ lesz belőle). A só ionjait akkor is külön írjuk, ha a só vízben nem oldódik: most a töltések egyensúlya a lényeg.</p>
+        <div class="sor-cim">2. lépés: a teljes egyenlet</div>
+    </div>
+    <div class="egyenlet-sor" id="molekula-sor"></div>
+
+    <div class="gombsor">
+        <button id="ellenoriz-gomb">✔ Ellenőrzés</button>
+        <button id="segitseg-gomb" class="masodlagos">💡 Segítség</button>
+        <button id="megoldas-gomb" class="masodlagos">👀 Megoldás</button>
+        <button id="kovetkezo-gomb">➡ Új feladat</button>
+    </div>
+    <div id="visszajelzes" class="visszajelzes-doboz"></div>
+    <div id="segitseg-lista"></div>
+</div>
+
+<div class="task-card">
+    <h3>📊 Eredményeid</h3>
+    <div class="eredmeny">
+        <div>Helyes<b id="stat-helyes">0</b></div>
+        <div>Feladat<b id="stat-ossz">0</b></div>
+        <div>Sorozat<b id="stat-sorozat">0</b></div>
+        <div>Legjobb sorozat<b id="stat-legjobb">0</b></div>
+    </div>
+    <p class="megjegyzes" style="text-align:center">Az a helyes megoldás, amit segítség és megoldás megnézése nélkül, legfeljebb két ellenőrzésből találtál el. Cél: <b>10 helyes</b>, és legalább egy <b>5-ös sorozat</b>!</p>
+</div>
+
+<button id="theme-toggle" title="Sötét/Világos mód">🌙</button>
+
+<script>
+// ===== Adatok =====
+const SAVAK = [
+    { k: "HCl",   nev: "sósav",       v: 1, anion: "Cl",  anionNev: "klorid",  osszetett: false },
+    { k: "HNO3",  nev: "salétromsav", v: 1, anion: "NO3", anionNev: "nitrát",  osszetett: true },
+    { k: "H2SO4", nev: "kénsav",      v: 2, anion: "SO4", anionNev: "szulfát", osszetett: true },
+    { k: "H3PO4", nev: "foszforsav",  v: 3, anion: "PO4", anionNev: "foszfát", osszetett: true }
+];
+const BAZISOK = [
+    { k: "NaOH",    nev: "nátrium-hidroxid",   v: 1, kation: "Na", kationNev: "nátrium" },
+    { k: "KOH",     nev: "kálium-hidroxid",    v: 1, kation: "K",  kationNev: "kálium" },
+    { k: "Ca(OH)2", nev: "kalcium-hidroxid",   v: 2, kation: "Ca", kationNev: "kalcium" },
+    { k: "Mg(OH)2", nev: "magnézium-hidroxid", v: 2, kation: "Mg", kationNev: "magnézium" },
+    { k: "Al(OH)3", nev: "alumínium-hidroxid", v: 3, kation: "Al", kationNev: "alumínium" }
+];
+
+const lnko = (a, b) => b ? lnko(b, a % b) : a;
+const lkkt = (a, b) => a * b / lnko(a, b);
+
+// Képlet HTML-be: a számok alsó indexbe kerülnek
+const kepletHTML = k => k.replace(/(\d+)/g, "<sub>$1</sub>");
+// Ion HTML: töltés felső indexben (1-nél csak az előjel)
+const ionHTML = (k, t, jel) => kepletHTML(k) + "<sup>" + (t > 1 ? t : "") + jel + "</sup>";
+
+function feladatKeszit(sav, bazis) {
+    const l = lkkt(sav.v, bazis.v), g = lnko(sav.v, bazis.v);
+    const x = sav.v / g;        // fémionok száma a sóban
+    const y = bazis.v / g;      // savmaradékionok száma a sóban
+    const anionResz = y > 1 ? (sav.osszetett ? "(" + sav.anion + ")" + y : sav.anion + y) : sav.anion;
+    const so = bazis.kation + (x > 1 ? x : "") + anionResz;
+    return {
+        sav, bazis, l, x, y, so,
+        soNev: bazis.kationNev + "-" + sav.anionNev,
+        a: l / sav.v, b: l / bazis.v, s: 1, w: l
+    };
+}
+
+// ===== Képletfeldolgozás a haladó szinthez =====
+const ALSO = { "₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆":"6","₇":"7","₈":"8","₉":"9" };
+const normal = s => s.replace(/[₀-₉]/g, c => ALSO[c]).replace(/\s+/g, "");
+const feleslegesZarojel = s => s.replace(/\(([A-Za-z0-9]+)\)(?!\d)/g, "$1");
+
+function osszetetel(s) {   // pl. "Ca3(PO4)2" -> {Ca:3, P:2, O:8}; hibás bemenetnél null
+    let i = 0;
+    function csoport() {
+        const db = {};
+        while (i < s.length && s[i] !== ")") {
+            let resz;
+            if (s[i] === "(") {
+                i++; resz = csoport();
+                if (s[i] !== ")") return null;
+                i++;
+            } else {
+                const m = s.slice(i).match(/^[A-Z][a-z]?/);
+                if (!m) return null;
+                i += m[0].length; resz = { [m[0]]: 1 };
+            }
+            if (resz === null) return null;
+            const sz = s.slice(i).match(/^\d+/);
+            const n = sz ? parseInt(sz[0]) : 1;
+            if (sz) i += sz[0].length;
+            for (const e in resz) db[e] = (db[e] || 0) + resz[e] * n;
+        }
+        return db;
+    }
+    const e = csoport();
+    return (e && i === s.length) ? e : null;
+}
+const azonos = (p, q) => p && q && Object.keys(p).length === Object.keys(q).length && Object.keys(p).every(e => p[e] === q[e]);
+
+function kepletErtekel(beirt, jo) {
+    const s = normal(beirt);
+    if (s === "") return { ok: false, uz: "Írd be a só képletét is!" };
+    if (s === jo || feleslegesZarojel(s) === jo) return { ok: true };
+    const o = osszetetel(s);
+    if (azonos(o, osszetetel(jo))) {
+        if (!s.startsWith(feladat.bazis.kation)) return { ok: false, uz: "Az atomok száma jó, de a sóban a fémion kerül előre." };
+        return { ok: false, uz: "Az atomok száma jó, de az összetett iont egyben kell hagyni, és zárójelbe tenni, ha több van belőle (pl. Ca(NO₃)₂)." };
+    }
+    if (s.toLowerCase() === jo.toLowerCase()) return { ok: false, uz: "Figyelj a kis- és nagybetűkre (pl. Ca, Cl, Mg)!" };
+    return { ok: false, uz: "A só képlete nem jó. Hány fémion és hány savmaradékion kell, hogy a töltések kiegyenlítsék egymást?" };
+}
+
+// ===== Állapot =====
+let feladat = null, elozoKulcs = "", segitsegLepes = 0, ellenorzesek = 0, lezarva = false, segitettek = false, szamolva = false;
+const stat = { helyes: 0, ossz: 0, sorozat: 0, legjobb: 0 };
+
+const $ = id => document.getElementById(id);
+const szint = () => parseInt(document.querySelector("input[name=szint]:checked").value);
+
+function sorsol() {
+    let parok = [];
+    SAVAK.forEach(s => BAZISOK.forEach(b => {
+        if (szint() === 1 && s.v > 1 && b.v > 1) return;
+        // a közepes és a haladó szinten a "nehéz" párok kétszeres eséllyel jönnek
+        const suly = (szint() > 1 && s.v > 1 && b.v > 1) ? 2 : 1;
+        for (let i = 0; i < suly; i++) parok.push([s, b]);
+    }));
+    let par;
+    do { par = parok[Math.floor(Math.random() * parok.length)]; } while (par[0].k + par[1].k === elozoKulcs && parok.length > 1);
+    elozoKulcs = par[0].k + par[1].k;
+    return feladatKeszit(par[0], par[1]);
+}
+
+const doboz = id => `<input class="egyutthato" id="${id}" inputmode="numeric" maxlength="2" autocomplete="off">`;
+const tag = (id, html) => `<span class="tag">${doboz(id)}<span class="kf">${html}</span></span>`;
+const plusz = '<span class="jel">+</span>', nyil = '<span class="jel">→</span>';
+
+function megjelenit() {
+    const f = feladat;
+    $("nevek").innerHTML = `${f.sav.nev} + ${f.bazis.nev} → ${szint() === 3 ? "?" : f.soNev} + víz`;
+    const soResz = szint() === 3
+        ? `<span class="tag">${doboz("m-s")}<input class="keplet-input" id="m-keplet" placeholder="só képlete" autocomplete="off" spellcheck="false"></span>`
+        : tag("m-s", kepletHTML(f.so));
+    $("molekula-sor").innerHTML = [tag("m-a", kepletHTML(f.sav.k)), plusz, tag("m-b", kepletHTML(f.bazis.k)), nyil, soResz, plusz, tag("m-w", "H<sub>2</sub>O")].join("");
+
+    const anion = ionHTML(f.sav.anion, f.sav.v, "−"), kation = ionHTML(f.bazis.kation, f.bazis.v, "+");
+    $("ion-sor").innerHTML = [tag("i-h", "H<sup>+</sup>"), plusz, tag("i-an1", anion), plusz, tag("i-kat1", kation), plusz, tag("i-oh", "OH<sup>−</sup>"),
+        nyil, tag("i-kat2", kation), plusz, tag("i-an2", anion), plusz, tag("i-w", "H<sub>2</sub>O")].join("");
+    $("ion-blokk").style.display = $("ionos").checked ? "block" : "none";
+
+    document.querySelectorAll(".egyutthato, .keplet-input").forEach(el => el.addEventListener("keydown", e => { if (e.key === "Enter") ellenoriz(); }));
+}
+
+function ujFeladat() {
+    feladat = sorsol();
+    segitsegLepes = 0; ellenorzesek = 0; lezarva = false; segitettek = false; szamolva = false;
+    megjelenit();
+    $("visszajelzes").style.display = "none";
+    $("segitseg-lista").innerHTML = "";
+    $("ellenoriz-gomb").disabled = false;
+    $("segitseg-gomb").disabled = false;
+    frissitStat();
+    const elso = document.querySelector(".egyutthato");
+    if (elso && window.matchMedia("(pointer: fine)").matches) elso.focus();
+}
+
+const ertek = id => { const v = $(id).value.trim(); return v === "" ? 1 : (/^\d+$/.test(v) ? parseInt(v) : NaN); };
+function jelol(id, jo) { $(id).classList.remove("jo", "rossz"); $(id).classList.add(jo ? "jo" : "rossz"); }
+
+function ellenoriz() {
+    if (lezarva) return;
+    const f = feladat;
+    ellenorzesek++;
+    if (!szamolva) { szamolva = true; stat.ossz++; frissitStat(); }
+    const uzenetek = [];
+    let mindJo = true;
+
+    // Ionos alak
+    if ($("ionos").checked) {
+        const varIon = { "i-h": f.a * f.sav.v, "i-an1": f.a, "i-kat1": f.b, "i-oh": f.b * f.bazis.v, "i-kat2": f.b, "i-an2": f.a, "i-w": f.w };
+        let ionJo = true;
+        for (const id in varIon) { const j = ertek(id) === varIon[id]; jelol(id, j); if (!j) ionJo = false; }
+        if (!ionJo) {
+            mindJo = false;
+            const h = ertek("i-h"), oh = ertek("i-oh");
+            if (h !== oh) uzenetek.push("Ionos alak: a bal oldalon ugyanannyi H⁺ kell, ahány OH⁻, különben nem lesz semleges az oldat.");
+            else uzenetek.push("Ionos alak: nézd meg, hány H⁺-t ad egy savmolekula, és hány OH⁻-t egy bázisegység! A só ionjai változatlanul átkerülnek a jobb oldalra.");
+        }
+    }
+
+    // Só képlete (haladó)
+    if (szint() === 3) {
+        const r = kepletErtekel($("m-keplet").value, f.so);
+        jelol("m-keplet", r.ok);
+        if (!r.ok) { mindJo = false; uzenetek.push(r.uz); }
+    }
+
+    // Együtthatók
+    const ids = ["m-a", "m-b", "m-s", "m-w"], varM = [f.a, f.b, f.s, f.w];
+    const beirt = ids.map(ertek);
+    const egyutthatoJo = beirt.every((v, i) => v === varM[i]);
+    const k = beirt[0] / varM[0];
+    const tobbszoros = !egyutthatoJo && Number.isInteger(k) && k > 1 && beirt.every((v, i) => v === varM[i] * k);
+    ids.forEach((id, i) => jelol(id, tobbszoros || beirt[i] === varM[i]));
+    if (tobbszoros) { mindJo = false; uzenetek.push(`Az arányok jók, de mindegyik együttható osztható ${k}-vel. Egyszerűsíts: a legkisebb egész számokat kérjük!`); }
+    else if (!egyutthatoJo) {
+        mindJo = false;
+        if (beirt[0] * f.sav.v !== beirt[1] * f.bazis.v) uzenetek.push(`Egyenlet: a savmolekulák ${beirt[0] * f.sav.v} protont adnak le, a bázis ${beirt[1] * f.bazis.v} hidroxidiont ad. Ennek a kettőnek egyenlőnek kell lennie!`);
+        else uzenetek.push("Egyenlet: a sav és a bázis aránya jó. Most nézd meg a sót és a vizet: minden H⁺ + OH⁻ párból egy víz lesz.");
+    }
+
+    const v = $("visszajelzes");
+    v.style.display = "block";
+    if (mindJo) {
+        lezarva = true;
+        $("ellenoriz-gomb").disabled = true;
+        $("segitseg-gomb").disabled = true;
+        const szamit = !segitettek && ellenorzesek <= 2;
+        if (szamit) { stat.helyes++; stat.sorozat++; stat.legjobb = Math.max(stat.legjobb, stat.sorozat); }
+        else stat.sorozat = 0;
+        v.className = "visszajelzes-doboz helyes-valasz";
+        v.innerHTML = (szamit ? "🎉 Hibátlan! " : "✔ Most már jó! (Ez segítséggel vagy több próbálkozásból ment, ezért nem számít bele a helyesekbe.) ")
+            + `<br><b>${f.a > 1 ? f.a + " " : ""}${kepletHTML(f.sav.k)} + ${f.b > 1 ? f.b + " " : ""}${kepletHTML(f.bazis.k)} → ${kepletHTML(f.so)} + ${f.w > 1 ? f.w + " " : ""}H<sub>2</sub>O</b> (${f.soNev} + víz)`
+            + (stat.helyes === 10 && szamit ? "<br>🏆 Megvan a 10 helyes megoldás!" : "");
+        frissitStat();
+    } else {
+        v.className = "visszajelzes-doboz hibas-valasz";
+        v.innerHTML = "❌ Még nem jó. " + uzenetek.join("<br>");
+    }
+}
+
+function segitseg() {
+    const f = feladat; segitettek = true;
+    const lepesek = [
+        `A <b>${f.sav.nev}</b> ${f.sav.v}-értékű sav: egy molekulája <b>${f.sav.v} protont</b> ad le, és ${ionHTML(f.sav.anion, f.sav.v, "−")} ion marad belőle. A <b>${f.bazis.nev}</b> ${f.bazis.v}-értékű bázis: egy egységéből <b>${f.bazis.v} hidroxidion</b> és ${ionHTML(f.bazis.kation, f.bazis.v, "+")} ion lesz.`,
+        `Ugyanannyi H⁺ kell, ahány OH⁻. A ${f.sav.v} és a ${f.bazis.v} legkisebb közös többszöröse <b>${f.l}</b>. Ehhez <b>${f.a}</b> ${kepletHTML(f.sav.k)} és <b>${f.b}</b> ${kepletHTML(f.bazis.k)} kell.`,
+        `${f.l} H⁺ és ${f.l} OH⁻ összekapcsolódásából <b>${f.l} H₂O</b> lesz. A sóban a töltések kiegyenlítik egymást: ${f.x} db ${ionHTML(f.bazis.kation, f.bazis.v, "+")} (${f.x} × ${f.bazis.v}+ = ${f.x * f.bazis.v}+) és ${f.y} db ${ionHTML(f.sav.anion, f.sav.v, "−")} (${f.y} × ${f.sav.v}− = ${f.y * f.sav.v}−), ezért a só képlete ${kepletHTML(f.so)}.`
+    ];
+    if (segitsegLepes < lepesek.length) {
+        $("segitseg-lista").insertAdjacentHTML("beforeend", `<p>💡 ${segitsegLepes + 1}. ${lepesek[segitsegLepes]}</p>`);
+        segitsegLepes++;
+    }
+    if (segitsegLepes >= lepesek.length) $("segitseg-gomb").disabled = true;
+}
+
+function megoldas() {
+    const f = feladat; segitettek = true;
+    if (!szamolva) { szamolva = true; stat.ossz++; stat.sorozat = 0; frissitStat(); }
+    const kiir = (id, n) => { if ($(id)) { $(id).value = n === 1 ? "" : n; $(id).classList.remove("jo", "rossz"); } };
+    kiir("m-a", f.a); kiir("m-b", f.b); kiir("m-s", 1); kiir("m-w", f.w);
+    if ($("m-keplet")) $("m-keplet").value = f.so.replace(/\d/g, d => "₀₁₂₃₄₅₆₇₈₉"[d]);
+    kiir("i-h", f.a * f.sav.v); kiir("i-an1", f.a); kiir("i-kat1", f.b); kiir("i-oh", f.b * f.bazis.v); kiir("i-kat2", f.b); kiir("i-an2", f.a); kiir("i-w", f.w);
+    const v = $("visszajelzes");
+    v.style.display = "block"; v.className = "visszajelzes-doboz";
+    v.innerHTML = "👀 Itt a megoldás. Nézd át, értsd meg, aztán kérj új feladatot! (Ez nem számít bele a helyesekbe.)";
+}
+
+function frissitStat() {
+    $("stat-helyes").textContent = stat.helyes; $("stat-ossz").textContent = stat.ossz;
+    $("stat-sorozat").textContent = stat.sorozat; $("stat-legjobb").textContent = stat.legjobb;
+}
+
+$("ellenoriz-gomb").addEventListener("click", ellenoriz);
+$("segitseg-gomb").addEventListener("click", segitseg);
+$("megoldas-gomb").addEventListener("click", megoldas);
+$("kovetkezo-gomb").addEventListener("click", () => { if (szamolva && !lezarva) { stat.sorozat = 0; frissitStat(); } ujFeladat(); });
+document.querySelectorAll("input[name=szint]").forEach(r => r.addEventListener("change", ujFeladat));
+$("ionos").addEventListener("change", () => { $("ion-blokk").style.display = $("ionos").checked ? "block" : "none"; });
+
+ujFeladat();
+</script>
+</body>
+</html>
