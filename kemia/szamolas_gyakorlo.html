@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Számolási gyakorló feladatsor</title>
+    <link rel="stylesheet" href="../style.css?v=4">
+    <script type="text/javascript" src="../script.js?v=4"></script>
+    <style>
+        body { hyphens: none; }
+        .belepes { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+        .belepes input { flex: 1 1 220px; padding: 10px; font-size: 1.05rem; border-radius: 6px; border: 2px solid var(--border-dark); background: var(--raw-box-bg); color: var(--text); }
+        .gomb-fo { padding: 10px 18px; font-size: 1rem; font-weight: bold; border: none; border-radius: 6px; cursor: pointer; background: var(--primary); color: #fff; }
+        .gomb-fo.masodlagos { background: var(--border-dark); }
+        .gomb-fo:disabled { opacity: 0.45; cursor: not-allowed; }
+        #allapot p { margin: 4px 0; }
+        .feladat-szoveg { font-size: 1.1em; }
+        .mezo-sor { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 10px 0; }
+        .mezo-sor label { flex: 1 1 260px; }
+        .mezo-sor input { width: 8.5em; padding: 6px 8px; font-size: 1.05rem; text-align: right; border-radius: 6px; border: 2px solid var(--border-dark); background: var(--raw-box-bg); color: var(--text); }
+        .mezo-sor .egyseg { min-width: 2.5em; font-weight: bold; }
+        .mezo-sor input.jo { border-color: #27ae60; background: rgba(46, 204, 113, 0.18); }
+        .mezo-sor input.koveto { border-color: #e67e22; background: rgba(230, 126, 34, 0.18); }
+        .mezo-sor input.rossz { border-color: #e74c3c; background: rgba(231, 76, 60, 0.18); }
+        .mezo-uzenet { flex-basis: 100%; font-size: 0.9em; margin-left: 4px; }
+        .szamolas { width: 100%; min-height: 70px; margin-top: 6px; padding: 8px; font-family: 'Consolas', 'Courier New', monospace; font-size: 0.95rem; border-radius: 6px; border: 1px dashed var(--border-dark); background: var(--raw-box-bg); color: var(--text); resize: vertical; }
+        .feladat-pont { float: right; font-weight: bold; }
+        #eredmeny-doboz { display: none; font-size: 1.1em; }
+        .hiba-uzenet { color: #c0392b; font-weight: bold; }
+
+        /* Lebegő számológép */
+        #szg-kapcsolo { position: fixed; bottom: 20px; left: 20px; z-index: 9998; width: 50px; height: 50px; border-radius: 50%; border: none; font-size: 24px; cursor: pointer; background: var(--heading-color); color: var(--bg-color); box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+        #szamologep { position: fixed; bottom: 80px; left: 20px; z-index: 9998; width: 230px; background: var(--card-bg); border: 2px solid var(--secondary); border-radius: 10px; padding: 10px; box-shadow: 0 6px 18px rgba(0,0,0,0.3); display: none; }
+        #szamologep.nyitva { display: block; }
+        #szg-kijelzo { width: 100%; font-size: 1.2rem; text-align: right; padding: 6px; margin-bottom: 4px; border-radius: 5px; border: 1px solid var(--border-dark); background: var(--raw-box-bg); color: var(--text); font-family: 'Consolas', monospace; }
+        #szg-fogo { cursor: move; text-align: center; font-size: 0.8rem; color: var(--border-dark); user-select: none; touch-action: none; margin: -4px 0 4px; }
+        #szg-elozo { min-height: 1.2em; font-size: 0.8rem; text-align: right; color: var(--border-dark); font-family: 'Consolas', monospace; }
+        .szg-gombok { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 6px; }
+        .szg-gombok button { padding: 9px 0; font-size: 1.05rem; border-radius: 5px; border: 1px solid var(--border-light); background: var(--bg-color); color: var(--text); cursor: pointer; }
+        .szg-gombok button.op { background: var(--intro-bg); font-weight: bold; }
+        .szg-gombok button.egy { background: var(--primary); color: #fff; font-weight: bold; }
+    </style>
+</head>
+<body class="theme-kem">
+
+<h2 id="fo-cim">🧮 Számolási gyakorló feladatsor</h2>
+
+<div class="intro">
+    <p>Ezek a feladatsorok a felvételire készítenek fel. Ha jól oldod meg őket, <b>aranyat</b> kapsz, amit jegyre válthatsz.</p>
+    <ul>
+        <li>Mindenki <b>más számokat</b> kap, és minden új próbálkozásnál újakat sorsol a gép. A barátod eredményeivel nem mész semmire, de a <b>módszert</b> nyugodtan megbeszélhetitek!</li>
+        <li>Minden részeredményt írj be, és a <b>számolásodat</b> is írd le a feladatok alatti mezőbe. Ebből látjuk, hol csúszott el valami.</li>
+        <li>A <b>legjobb</b> próbálkozásod számít. 80% fölött teljes, 60% fölött fél aranyat kapsz. A határidő után kevesebb jár.</li>
+        <li>Ha tizedes tört az eredmény, tizedesvesszővel írd (pl. <code class="inline">2,5</code>). A mértékegységet nem kell beírni.</li>
+    </ul>
+</div>
+
+<div class="task-card">
+    <h3>🔑 Belépés</h3>
+    <div class="belepes">
+        <input id="kod" placeholder="a kódod, pl. sarga-xenon-92" autocomplete="off" spellcheck="false">
+        <button class="gomb-fo" id="indit-gomb">Indítás</button>
+    </div>
+    <p id="belepes-hiba" class="hiba-uzenet"></p>
+    <div id="allapot"></div>
+</div>
+
+<div id="feladatok"></div>
+
+<div class="task-card" id="bekuldes-kartya" style="display:none">
+    <h3>📨 Beküldés</h3>
+    <p>Beküldés előtt nézd át a megoldásaidat! Egy próbálkozást csak egyszer lehet beküldeni.</p>
+    <button class="gomb-fo" id="bekuld-gomb">Beküldöm</button>
+    <p id="bekuld-hiba" class="hiba-uzenet"></p>
+    <div id="eredmeny-doboz" class="visszajelzes-doboz"></div>
+    <div style="margin-top:12px"><button class="gomb-fo masodlagos" id="ujra-gomb" style="display:none">🔄 Új próbálkozás új számokkal</button></div>
+</div>
+
+<button id="szg-kapcsolo" title="Számológép">🧮</button>
+<div id="szamologep" aria-label="Számológép">
+    <div id="szg-fogo" title="Húzd ide-oda">⠿ számológép</div>
+    <div id="szg-elozo"></div>
+    <input id="szg-kijelzo" inputmode="none" autocomplete="off">
+    <div class="szg-gombok">
+        <button>7</button><button>8</button><button>9</button><button class="op" data-v="/">÷</button>
+        <button>4</button><button>5</button><button>6</button><button class="op" data-v="*">×</button>
+        <button>1</button><button>2</button><button>3</button><button class="op" data-v="-">−</button>
+        <button>0</button><button data-v=",">,</button><button class="op" data-v="(">(</button><button class="op" data-v=")">)</button>
+        <button class="op" data-v="C">C</button><button class="op" data-v="⌫">⌫</button><button class="op" data-v="+">+</button><button class="egy" data-v="=">=</button>
+    </div>
+</div>
+
+<button id="theme-toggle" title="Sötét/Világos mód">🌙</button>
+
+<script>
+// A Google Apps Script webalkalmazás címe (Telepítés → Webalkalmazás URL-je)
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz17MOm0xi8Dn7J46mNmK5H1f-D_TyyrbMycN3UjdrMWyLN4KCs4WBT1k_DCCbKfKFU/exec';
+const SOR = new URLSearchParams(location.search).get('sor') || 'szazalek-1';
+
+const $ = id => document.getElementById(id);
+const tarol = {
+    get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} },
+    del: k => { try { localStorage.removeItem(k); } catch (e) {} }
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let aktualis = null;   // a szervertől kapott feladatsor
+let piszkozatKulcs = '';
+
+$('kod').value = tarol.get('gyakorlo-kod') || '';
+
+async function indit() {
+    const kod = $('kod').value.trim().toLowerCase();
+    $('belepes-hiba').textContent = '';
+    if (!kod) { $('belepes-hiba').textContent = 'Írd be a kódodat!'; return; }
+    $('indit-gomb').disabled = true; $('indit-gomb').textContent = 'Betöltés…';
+    try {
+        const r = await fetch(`${SCRIPT_URL}?action=start&kod=${encodeURIComponent(kod)}&sor=${encodeURIComponent(SOR)}`);
+        const d = await r.json();
+        if (!d.ok) { $('belepes-hiba').textContent = d.hiba; return; }
+        tarol.set('gyakorlo-kod', kod);
+        aktualis = { ...d, kod };
+        megjelenit();
+    } catch (e) {
+        $('belepes-hiba').textContent = 'Nem sikerült elérni a szervert. Ellenőrizd az internetkapcsolatot, és próbáld újra!';
+    } finally { $('indit-gomb').disabled = false; $('indit-gomb').textContent = 'Indítás'; }
+}
+
+function datum(s) { const d = new Date(s); return d.toLocaleDateString('hu-HU', { month: 'long', day: 'numeric' }) + ' ' + d.toLocaleTimeString('hu-HU', { hour: '2-digit', minute: '2-digit' }); }
+
+function megjelenit() {
+    const d = aktualis;
+    $('fo-cim').textContent = '🧮 ' + d.cim;
+    $('allapot').innerHTML = `
+        <p>Szia, <b>${esc(d.becenev)}</b>! Ez a(z) <b>${d.kiserlet}.</b> próbálkozásod.</p>
+        <p>Eddigi legjobb: <b>${d.legjobbSzazalek}%</b>, <b>${d.legjobbArany} / ${d.maxArany}</b> arany.</p>
+        <p>Határidő: <b>${datum(d.hatarido)}</b> (utána a dolgozatig 60%, a dolgozat után 30% arany jár). Most: <b>${esc(d.szakasz)}</b>.</p>`;
+    piszkozatKulcs = `gyakorlo-piszkozat|${d.kod}|${SOR}|${d.kiserlet}`;
+    const piszkozat = JSON.parse(tarol.get(piszkozatKulcs) || '{}');
+
+    $('feladatok').innerHTML = d.feladatok.map(f => `
+        <div class="task-card">
+            <h3>${f.sorszam}. ${esc(f.cim)} <span class="feladat-pont" id="fp-${f.sorszam}"></span></h3>
+            <p class="feladat-szoveg">${esc(f.szoveg)}</p>
+            ${f.mezok.map(m => `
+                <div class="mezo-sor">
+                    <label for="m-${m.id}">${esc(m.cimke)}</label>
+                    <input id="m-${m.id}" data-id="${m.id}" class="valasz" inputmode="decimal" autocomplete="off" value="${esc(piszkozat[m.id] || '')}">
+                    <span class="egyseg">${esc(m.egyseg)}</span>
+                    <span class="mezo-uzenet" id="u-${m.id}"></span>
+                </div>`).join('')}
+            <label><b>Számolás${d.szamolasKotelezo ? ' (kötelező)' : ''}:</b>
+                <textarea class="szamolas" data-f="${f.sorszam}" placeholder="Írd le, hogyan számoltál! Pl.: 1% = 250 : 100 = 2,5 g">${esc(piszkozat['sz' + f.sorszam] || '')}</textarea>
+            </label>
+        </div>`).join('');
+    document.querySelectorAll('.valasz, .szamolas').forEach(el => el.addEventListener('input', piszkozatMent));
+    $('bekuldes-kartya').style.display = 'block';
+    $('bekuld-gomb').disabled = false;
+    $('bekuld-hiba').textContent = '';
+    $('eredmeny-doboz').style.display = 'none';
+    $('ujra-gomb').style.display = 'none';
+    document.querySelector('#feladatok .task-card').scrollIntoView({ behavior: 'smooth' });
+}
+
+function piszkozatMent() {
+    const p = {};
+    document.querySelectorAll('.valasz').forEach(el => p[el.dataset.id] = el.value);
+    document.querySelectorAll('.szamolas').forEach(el => p['sz' + el.dataset.f] = el.value);
+    tarol.set(piszkozatKulcs, JSON.stringify(p));
+}
+
+async function bekuld() {
+    const d = aktualis;
+    const valaszok = {}, szamolas = {};
+    let ures = 0;
+    document.querySelectorAll('.valasz').forEach(el => { valaszok[el.dataset.id] = el.value.trim(); if (!el.value.trim()) ures++; });
+    document.querySelectorAll('.szamolas').forEach(el => szamolas[el.dataset.f] = el.value);
+    if (d.szamolasKotelezo) {
+        const hianyzik = [...document.querySelectorAll('.szamolas')].filter(el => el.value.trim().length < 3).map(el => el.dataset.f);
+        if (hianyzik.length) { $('bekuld-hiba').textContent = `Írd le a számolásodat ezeknél a feladatoknál is: ${hianyzik.join(', ')}.`; return; }
+    }
+    if (ures && !confirm(`${ures} mezőt üresen hagytál. Biztosan beküldöd?`)) return;
+    if (!ures && !confirm('Biztosan beküldöd? Ezt a próbálkozást utána már nem lehet módosítani.')) return;
+
+    $('bekuld-gomb').disabled = true; $('bekuld-gomb').textContent = 'Küldés…'; $('bekuld-hiba').textContent = '';
+    try {
+        const r = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify({ kod: d.kod, sor: SOR, kiserlet: d.kiserlet, valaszok, szamolas }) });
+        const e = await r.json();
+        if (!e.ok) { $('bekuld-hiba').textContent = e.hiba; $('bekuld-gomb').disabled = false; return; }
+        tarol.del(piszkozatKulcs);
+        ertekelesMutat(e);
+    } catch (err) {
+        $('bekuld-hiba').textContent = 'Nem sikerült a beküldés. A válaszaid el vannak mentve ezen a gépen, próbáld újra!';
+        $('bekuld-gomb').disabled = false;
+    } finally { $('bekuld-gomb').textContent = 'Beküldöm'; }
+}
+
+function ertekelesMutat(e) {
+    document.querySelectorAll('.valasz, .szamolas').forEach(el => el.readOnly = true);
+    const feladatPont = {};
+    for (const id in e.mezok) {
+        const m = e.mezok[id], inp = $('m-' + id), f = id.split('.')[0];
+        feladatPont[f] = feladatPont[f] || [0, 0]; feladatPont[f][1]++;
+        inp.classList.add(m.jo ? 'jo' : m.koveto ? 'koveto' : 'rossz');
+        if (m.jo || m.koveto) feladatPont[f][0]++;
+        $('u-' + id).innerHTML = m.jo ? '✔' : m.koveto ? '↪ ' + esc(m.uzenet) : `✘ Helyesen: <b>${esc(m.helyes)}</b>. ${esc(m.uzenet)}`;
+    }
+    for (const f in feladatPont) $('fp-' + f).textContent = `${feladatPont[f][0]} / ${feladatPont[f][1]} pont`;
+    const box = $('eredmeny-doboz');
+    box.style.display = 'block';
+    box.className = 'visszajelzes-doboz ' + (e.szazalek >= 80 ? 'helyes-valasz' : e.szazalek >= 60 ? '' : 'hibas-valasz');
+    box.innerHTML = `<b>Eredmény: ${e.pont} / ${e.max} pont (${e.szazalek}%)</b><br>
+        Ezért a próbálkozásért: <b>${e.arany}</b> arany (${esc(e.szakasz)}). Ebből a feladatsorból eddig a legjobb: <b>${e.legjobbArany}</b> arany.<br>
+        ${e.szazalek === 100 ? '🏆 Hibátlan!' : 'A pirossal jelölt mezőknél megnézheted a helyes eredményt és egy tippet. Próbáld újra új számokkal!'}`;
+    $('ujra-gomb').style.display = 'inline-block';
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+$('indit-gomb').addEventListener('click', indit);
+$('kod').addEventListener('keydown', e => { if (e.key === 'Enter') indit(); });
+$('bekuld-gomb').addEventListener('click', bekuld);
+$('ujra-gomb').addEventListener('click', indit);
+
+// ===== Számológép =====
+const kijelzo = $('szg-kijelzo');
+function szamol() {
+    const kif = kijelzo.value.replace(/×/g, '*').replace(/÷|:/g, '/').replace(/−/g, '-').replace(/,/g, '.');
+    if (!/^[0-9+\-*/(). ]+$/.test(kif)) { $('szg-elozo').textContent = 'Hibás kifejezés'; return; }
+    try {
+        const ered = Function('"use strict"; return (' + kif + ')')();
+        if (!isFinite(ered)) throw 0;
+        $('szg-elozo').textContent = kijelzo.value + ' =';
+        kijelzo.value = String(Math.round(ered * 1e8) / 1e8).replace('.', ',');
+    } catch (e) { $('szg-elozo').textContent = 'Hibás kifejezés'; }
+}
+document.querySelectorAll('.szg-gombok button').forEach(b => b.addEventListener('click', () => {
+    const v = b.dataset.v || b.textContent;
+    if (v === '=') szamol();
+    else if (v === 'C') { kijelzo.value = ''; $('szg-elozo').textContent = ''; }
+    else if (v === '⌫') kijelzo.value = kijelzo.value.slice(0, -1);
+    else kijelzo.value += v;
+}));
+kijelzo.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); szamol(); } });
+function szgAllit(nyitva) { $('szamologep').classList.toggle('nyitva', nyitva); tarol.set('gyakorlo-szg', nyitva ? '1' : '0'); }
+$('szg-kapcsolo').addEventListener('click', () => szgAllit(!$('szamologep').classList.contains('nyitva')));
+szgAllit(tarol.get('gyakorlo-szg') === '1');
+// Húzás a fogantyúnál fogva (egérrel és ujjal is)
+(function () {
+    const gep = $('szamologep'), fogo = $('szg-fogo');
+    let dx = 0, dy = 0, huz = false;
+    fogo.addEventListener('pointerdown', e => {
+        const r = gep.getBoundingClientRect();
+        dx = e.clientX - r.left; dy = e.clientY - r.top; huz = true; fogo.setPointerCapture(e.pointerId);
+    });
+    fogo.addEventListener('pointermove', e => {
+        if (!huz) return;
+        const x = Math.min(Math.max(0, e.clientX - dx), innerWidth - gep.offsetWidth);
+        const y = Math.min(Math.max(0, e.clientY - dy), innerHeight - gep.offsetHeight);
+        gep.style.left = x + 'px'; gep.style.top = y + 'px'; gep.style.bottom = 'auto';
+    });
+    fogo.addEventListener('pointerup', () => huz = false);
+})();
+</script>
+</body>
+</html>
