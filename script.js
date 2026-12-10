@@ -332,8 +332,7 @@ const TARTALOM = [
             {
                 name: "Táblázatkezelés",
                 items: [
-                    // TODO: évfolyam beírása, ha élesíted őket
-                    { title: "Excel alapok", file: "Excel_01_alapok.html", active: false },
+                    { title: "Excel alapok", file: "Excel_01_alapok.html", evfolyam: "7", active: true },
                     { title: "Excel alapok gyakorlása", file: "Excel_02_gyakorlas_01.html", active: false },
                     { title: "Logikai értékek és formázás", file: "Excel_03_logika.html", active: false },
                     {title: "Gyakorló: üdítőrendelés", file: "excel_08_03_uditok.html", evfolyam: "8", active: true},
@@ -342,6 +341,7 @@ const TARTALOM = [
                     {title: "10. – Excel gyakorlás: hangszerbolt", file: "excel_10_01_hangszerbolt.html", evfolyam: "10", active: true},
                     {title: "10. – Excel csapatmunka: hangszerbolt-hálózat", file: "excel_10_02_csapatmunka_halozat.html", evfolyam: "10", active: true},
                     {title: "10. – Excel csapatdolgozat: téli koncertsorozat", file: "excel_10_dolgozat_koncert.html", evfolyam: "10", active: false},
+                    {title: "10. – Excel otthoni feladat: téli koncertsorozat", file: "excel_10_otthoni_koncert.html", evfolyam: "10", active: true},
                     {title: "10. – Excel csapatmunka haladóknak: hangszerbolt-hálózat (kimutatással)", file: "excel_10_03_csapatmunka_halozat_halado.html", evfolyam: "10", active: false},
                     {title: "10. – Excel csapatdolgozat haladóknak: téli koncertsorozat (kimutatással)", file: "excel_10_dolgozat_koncert_halado.html", evfolyam: "10", active: false},
                     {title: "11. – Excel gyakorlás: koncertterem", file: "Excel_11_koncertterem.html", evfolyam: "11", active: true},
