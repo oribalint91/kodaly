@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8. évfolyam – Excel dolgozat: karácsonyi vásár</title>
+    <link rel="stylesheet" href="../style.css?v=4">
+    <script type="text/javascript" src="../script.js?v=4"></script>
+    <style>
+        .gep-valaszto { background: var(--card-bg); border: 3px solid var(--secondary); border-radius: 8px; padding: 20px; text-align: center; margin-bottom: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .gep-valaszto input { font-size: 1.3rem; padding: 8px 12px; width: 9em; text-align: center; border-radius: 6px; border: 2px solid var(--border-dark); background: var(--raw-box-bg); color: var(--text); }
+        .gep-btn { font-size: 1.1rem; font-weight: bold; padding: 10px 20px; cursor: pointer; background-color: var(--secondary); color: white; border: none; border-radius: 6px; margin-left: 8px; transition: transform 0.2s, background-color 0.2s; }
+        .gep-btn:hover { transform: scale(1.05); background-color: var(--primary); }
+        .gep-hiba { color: #c0392b; font-weight: bold; min-height: 1.5em; margin-top: 8px; }
+        .gep-badge { display: inline-block; background: var(--secondary); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.9em; margin-left: 10px; }
+        #feladat-tartalom, #tanari-nezet { display: none; }
+        .lepesek li { margin-bottom: 6px; }
+        .tanari-tabla td, .tanari-tabla th { padding: 6px 8px !important; font-size: 0.9em; text-align: right !important; white-space: nowrap; overflow-wrap: normal !important; hyphens: none; text-transform: none; letter-spacing: 0; }
+        #adat-tabla th { text-transform: none; letter-spacing: 0; }
+        #fajlnev, .fajlnev-ismet, #ha-keplet { white-space: nowrap; hyphens: none; }
+        .tanari-tabla td:first-child, .tanari-tabla th:first-child { text-align: left !important; }
+        .tanari-tabla tr { cursor: pointer; }
+        @media print { .top-nav, #theme-toggle, .progress-sticky { display: none !important; } }
+    </style>
+</head>
+<body>
+
+<h2>🎄 Karácsonyi vásár – Excel dolgozat <span id="gep-jelzo" class="gep-badge" style="display:none;"></span></h2>
+
+<div id="diak-resz">
+<div class="intro">
+    <p>Karácsony előtt mindenki bevásárol egy kicsit az ajándékvásárban. A te bevásárlólistádat a gép kapja meg, és <b>minden gépen más</b> a lista. Ezért fontos, hogy pontosan a saját gépedet add meg!</p>
+    <p>A feladat rövid, és csupa olyan dologból áll, amit már csináltál. Az új dolgokhoz (HA függvény, feltételes formázás) lépésről lépésre leírtam, mit kell csinálni. Dolgozz nyugodtan, és <b>gyakran ments</b> <span class="billentyu-kombo"><b>Ctrl + S</b></span>!</p>
+</div>
+
+<div class="gep-valaszto" id="valaszto-doboz">
+    <h3>Melyik gépen ülsz?</h3>
+    <p>A gép nevét a Windows <b>Gépház</b>ában találod meg:</p>
+    <ol class="lepesek" style="display:inline-block; text-align:left;">
+        <li>Nyomd meg a <b>Windows + I</b> billentyűket (vagy: Start menü → <b>Gépház</b>, a fogaskerék ikon).</li>
+        <li>Kattints a <b>Rendszer</b> részre, majd lent a <b>Névjegy</b> pontra.</li>
+        <li>Az <b>Eszköz neve</b> sorban látod a géped nevét, például: <b>a-07</b> vagy <b>b-12</b>.</li>
+    </ol>
+    <input type="text" id="gep-input" placeholder="pl. a-07" autocomplete="off">
+    <button class="gep-btn" onclick="gepValasztas()">Mutasd a feladatomat!</button>
+    <div class="gep-hiba" id="gep-hiba"></div>
+</div>
+
+<div id="feladat-tartalom">
+
+<div class="task-card">
+    <h3>1. Az adatok és a mentés</h3>
+    <ol class="lepesek">
+        <li>Nyiss egy új, üres munkafüzetet az Excelben!</li>
+        <li>Kattints az alábbi <b>Másolás</b> gombra, majd az Excelben kattints az <b>A1</b> cellába, és illeszd be (<b>Ctrl + V</b>)!</li>
+        <li>Mentsd el a fájlt a saját meghajtódra, az osztályod mappájába, ezen a néven: <code class="inline" id="fajlnev">gép_Neved.xlsx</code> (a saját nevedet írd be)!</li>
+    </ol>
+    <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Másolás</button>
+        <div class="table-wrap"><table class="tema-tabla" id="adat-tabla"></table></div>
+    </div>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>2. Fejléc és oszlopok</h3>
+    <ul>
+        <li>Írd be a <b>D1</b> cellába: <b>bruttó ár</b>, az <b>E1</b> cellába: <b>összesen</b>, az <b>F1</b> cellába: <b>megjegyzés</b>!</li>
+        <li>Az 1. sor legyen <b>félkövér</b>, és kapjon valamilyen <b>háttérszínt</b>!</li>
+        <li>Minden oszlop legyen olyan széles, hogy kiférjen benne minden. (Tipp: dupla kattintás két oszlop betűjele között a határvonalon.)</li>
+    </ul>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>3. Bruttó ár</h3>
+    <ul>
+        <li>A <b>G1</b> cellába írd: <b>ÁFA kulcs</b>, a <b>H1</b> cellába: <b>27%</b>!</li>
+        <li>A <b>D</b> oszlopba számold ki az ajándékok bruttó árát! A nettó árhoz hozzá kell adni az ÁFA-t, és az ÁFA kulcsát a <b>H1</b> cellából vedd: <code class="inline">=B2*(1+$H$1)</code>. Ezután húzd le a képletet az utolsó ajándékig!</li>
+        <li>A B és a D oszlop számai jelenjenek meg <b>forintban</b> (Pénznem formátum, 0 tizedesjegy, Ft)!</li>
+    </ul>
+    <div class="feladat-ellenorzo" data-pont="4">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>4. Mennyit fizetek az egyes ajándékokért?</h3>
+    <p>Az <b>E</b> oszlopba számold ki, mennyit kell fizetni összesen az egyes ajándékokért: a bruttó árat szorozd meg a darabszámmal! Ez is forintban jelenjen meg.</p>
+    <div class="feladat-ellenorzo" data-pont="2">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>5. Végösszeg és a legdrágább ajándék</h3>
+    <ul>
+        <li>Az <b>A11</b> cellába írd: <b>Végösszeg</b>, és az <b>E11</b> cellába számold ki a <b>SZUM</b> függvénnyel, mennyit fizetsz összesen!</li>
+        <li>Az <b>A12</b> cellába írd: <b>Legdrágább ajándék</b>, és a <b>D12</b> cellába írasd ki a <b>MAX</b> függvénnyel a legnagyobb bruttó árat!</li>
+        <li>Mindkettő forintban jelenjen meg.</li>
+    </ul>
+    <div class="feladat-ellenorzo" data-pont="3">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>6. Melyik ajándék drága? – a HA függvény</h3>
+    <p>Az <b>F</b> oszlopba írj képletet, amely kiírja, hogy <b>drága</b>, ha az ajándék bruttó ára <b>több mint <span class="hatar-szoveg">…</span> Ft</b>, egyébként pedig nem ír ki semmit!</p>
+    <div class="szorgalmi">
+        <p><b>Így működik a HA függvény:</b> megvizsgál valamit, és ha igaz, mást ír ki, mint ha hamis. Három része van, pontosvesszővel elválasztva:</p>
+        <p><code class="inline">=HA(mit vizsgálok; mit írjon ki, ha igaz; mit írjon ki, ha hamis)</code></p>
+        <p>Nálad ez így néz ki az <b>F2</b> cellában:</p>
+        <p><code class="inline" id="ha-keplet">=HA(D2&gt;…;"drága";"")</code></p>
+        <ul>
+            <li><code class="inline">D2&gt;<span class="hatar-szam">…</span></code>: ezt vizsgálja meg, vagyis hogy a bruttó ár nagyobb-e ennél a számnál.</li>
+            <li><code class="inline">"drága"</code>: ha igaz, ezt írja ki. A szöveget mindig idézőjelbe kell tenni!</li>
+            <li><code class="inline">""</code>: ha hamis, ezt írja ki. A két idézőjel között nincs semmi, ezért ilyenkor üres marad a cella.</li>
+        </ul>
+        <p>Ha beírtad, nyomj Entert, aztán húzd le a képletet az utolsó ajándékig!</p>
+    </div>
+    <div class="feladat-ellenorzo" data-pont="3">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>7. Kiemelés feltételes formázással</h3>
+    <p>Az <b>E</b> oszlopban emeld ki színnel azokat az összegeket, amelyek <b>az átlag felett vannak</b>!</p>
+    <div class="szorgalmi">
+        <p><b>A feltételes formázás</b> azt jelenti, hogy egy cella csak akkor kap színt, ha teljesül rá egy feltétel. Ha megváltozik a szám, a szín is magától változik. Így csináld lépésről lépésre:</p>
+        <ol class="lepesek">
+            <li>Jelöld ki az <b>E2:E9</b> cellákat (csak a számokat, a fejlécet és a végösszeget ne!).</li>
+            <li>Fent a <b>Kezdőlap</b> fülön keresd meg a <b>Stílusok</b> részt, és kattints a <b>Feltételes formázás</b> gombra.</li>
+            <li>A lenyíló menüben vidd az egeret a <b>Felső/alsó értékek szabályai</b> sorra.</li>
+            <li>A kinyíló kis menüben kattints az <b>Átlag felett...</b> pontra.</li>
+            <li>A felugró ablakban a jobb oldali lenyíló listából válassz egy színt (például <b>Világospiros kitöltés sötétpiros szöveggel</b>), és kattints az <b>OK</b> gombra.</li>
+        </ol>
+        <p>Ha jól csináltad, néhány összeg színes lett, a többi nem. Ha minden cella színes lett, vagy egyik sem, akkor valószínűleg rossz cellákat jelöltél ki. Ilyenkor a <b>Feltételes formázás → Szabályok törlése → Szabályok törlése a kijelölt cellákból</b> paranccsal törölheted, és kezdheted újra.</p>
+    </div>
+    <div class="feladat-ellenorzo" data-pont="4">
+        <label><input type="checkbox" class="kesz-box"> Kész</label>
+        <label class="hibatlan-label disable-label"><input type="checkbox" class="hibatlan-box" disabled> Szerintem hibátlan</label>
+    </div>
+</div>
+
+<div class="task-card">
+    <h3>Beadás</h3>
+    <ol>
+        <li>Mentsd el a fájlt (<b>Ctrl + S</b>)! Nézd meg, hogy a neve <code class="inline fajlnev-ismet">gép_Neved.xlsx</code> legyen.</li>
+        <li>Zárd be az Excelt!</li>
+        <li>A Fájlkezelőben kattints a fájlodra, és másold ki (<b>Ctrl + C</b>)!</li>
+        <li>Nyisd meg az <b>Ez a gép</b> alatt a <b>Beadott</b> meghajtót, és illeszd be ide a fájlt (<b>Ctrl + V</b>)!</li>
+    </ol>
+    <p>Ha nem látod a saját meghajtódat vagy a Beadott meghajtót, szólj, és segítek!</p>
+    <p class="kiemeles">Ha beadtad, kész vagy! Boldog karácsonyt! 🎄</p>
+</div>
+
+</div><!-- feladat-tartalom -->
+</div><!-- diak-resz -->
+
+<!-- ================= TANÁRI NÉZET (?tanar a cím végén) ================= -->
+<div id="tanari-nezet">
+    <div class="intro">
+        <p><b>Tanári nézet.</b> A gépenkénti helyes eredmények. Egy sorra kattintva lent megjelenik az adott gép teljes megoldása. A diákok ugyanezt a nevet beírva ugyanezt az adatot kapják. (A <code class="inline">?tanar</code> nélküli címen a diáknézet látszik.)</p>
+        <p>Gépek száma termenként: <input type="number" id="gepszam" value="16" min="1" max="40" style="width:4em;"> &nbsp; Termek: <input type="text" id="termek" value="a,b" style="width:5em;"> <button class="gep-btn" onclick="tanariTabla()">Frissítés</button></p>
+        <p>Egyedi gépnév: <input type="text" id="tanar-gep" placeholder="pl. a-07" style="width:7em;"> <button class="gep-btn" onclick="reszletek(normalizal(document.getElementById('tanar-gep').value))">Mutasd</button></p>
+    </div>
+    <div class="table-wrap"><table class="tema-tabla tanari-tabla" id="tanari-tabla"></table></div>
+    <div class="task-card" id="tanari-reszlet" style="display:none;"></div>
+</div>
+
+<div class="progress-sticky" id="progress-sav">
+    <div class="progress-info">
+        <span id="haladas-szoveg">Haladás: 0%</span>
+        <div class="progress-bar-container"><div class="progress-bar-fill" id="progress-fill"></div></div>
+    </div>
+    <div class="pont-info">
+        Pont: <span id="szerzett-pont">0</span> / <span id="max-pont">0</span>
+        <span class="jegy-jelzo" id="varhato-jegy">Várható jegy: -</span>
+    </div>
+</div>
+
+<button id="theme-toggle" title="Sötét/Világos mód">🌙</button>
+
+<script>
+// ---- Ajándéklista: név, nettó ár tartománya (százasokban) ----
+const AJANDEKOK = [
+    ["mézeskalács-szett", 8, 20], ["illatgyertya", 10, 30], ["kötött sál", 25, 60], ["kesztyű", 15, 40],
+    ["társasjáték", 40, 120], ["bögre", 12, 30], ["hógömb", 15, 45], ["karácsonyfadísz-készlet", 10, 35],
+    ["csokimikulás", 5, 15], ["puzzle (1000 db)", 30, 70], ["regény", 30, 60], ["fülhallgató", 50, 150],
+    ["plüssmaci", 20, 60], ["vicces zokni", 8, 20], ["falinaptár", 15, 35], ["kulcstartó", 5, 15],
+    ["színesceruza-készlet", 20, 60], ["termosz", 30, 80], ["kártyajáték", 15, 35], ["építőjáték-készlet", 60, 200]
+];
+const DARAB_TERMEK = 8;   // sorok: 2–9
+const AFA = 0.27;
+
+function normalizal(s) {
+    const m = String(s || "").trim().toLowerCase().match(/^([a-z])\s*[-_ ]?\s*(\d{1,2})$/);
+    if (!m) return null;
+    return m[1] + "-" + m[2].padStart(2, "0");
+}
+
+// Determinisztikus véletlen a gépnévből (ugyanaz a név -> ugyanaz az adat)
+function hash(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+}
+function rng(seed) {
+    return function () {
+        seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+        let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+}
+
+function feladat(gep) {
+    const r = rng(hash("karacsony2026|" + gep));
+    const egesz = (a, b) => a + Math.floor(r() * (b - a + 1));
+    const pool = AJANDEKOK.slice();
+    for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+    const sorok = pool.slice(0, DARAB_TERMEK).map(([nev, a, b]) => {
+        const netto = egesz(a, b) * 100;
+        const darab = egesz(1, 4);
+        const brutto = Math.round(netto * (1 + AFA));   // százasra kerek nettó -> egész bruttó
+        return { nev, netto, darab, brutto, ossz: brutto * darab };
+    });
+    // határ: 2–4 ajándék legyen "drága", lehetőleg kerek számmal
+    const rendezett = sorok.map(s => s.brutto).sort((x, y) => y - x);
+    const kk = [2, 3, 4];
+    for (let i = kk.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [kk[i], kk[j]] = [kk[j], kk[i]]; }
+    let hatar = null;
+    for (const k of kk) {
+        const hi = rendezett[k - 1], lo = rendezett[k];
+        if (hi === lo) continue;
+        let t = Math.ceil(lo / 100) * 100;
+        if (t >= hi) t = lo;
+        hatar = t; break;
+    }
+    if (hatar === null) hatar = rendezett[2];
+    const vegosszeg = sorok.reduce((s, x) => s + x.ossz, 0);
+    const atlag = vegosszeg / sorok.length;
+    sorok.forEach(s => { s.draga = s.brutto > hatar; s.kiemelt = s.ossz > atlag; });
+    return {
+        gep, sorok, hatar, vegosszeg,
+        max: Math.max(...sorok.map(s => s.brutto)),
+        dragaDb: sorok.filter(s => s.draga).length,
+        kiemeltDb: sorok.filter(s => s.kiemelt).length
+    };
+}
+
+const ft = n => n.toLocaleString("hu-HU") + " Ft";
+
+function gepValasztas() {
+    const gep = normalizal(document.getElementById("gep-input").value);
+    const hiba = document.getElementById("gep-hiba");
+    if (!gep) { hiba.textContent = "Ezt nem értem. A gép nevét így írd be: a-07 vagy b-12"; return; }
+    hiba.textContent = "";
+    try { localStorage.setItem("karacsony_gep", gep); } catch (e) {}
+    megjelenit(gep);
+}
+
+function megjelenit(gep) {
+    const f = feladat(gep);
+    let html = "<tr><th>ajándék</th><th>nettó ár</th><th>darab</th></tr>";
+    f.sorok.forEach(s => { html += `<tr><td>${s.nev}</td><td>${s.netto}</td><td>${s.darab}</td></tr>`; });
+    document.getElementById("adat-tabla").innerHTML = html;
+    document.querySelectorAll(".hatar-szoveg").forEach(e => e.textContent = f.hatar.toLocaleString("hu-HU"));
+    document.querySelectorAll(".hatar-szam").forEach(e => e.textContent = f.hatar);
+    document.getElementById("ha-keplet").textContent = `=HA(D2>${f.hatar};"drága";"")`;
+    document.getElementById("fajlnev").textContent = gep + "_Neved.xlsx";
+    document.querySelectorAll(".fajlnev-ismet").forEach(e => e.textContent = gep + "_Neved.xlsx");
+    const jelzo = document.getElementById("gep-jelzo");
+    jelzo.textContent = "🖥️ " + gep; jelzo.style.display = "inline-block";
+    document.getElementById("valaszto-doboz").innerHTML =
+        `<p>A te géped: <b>${gep}</b>. Ha ez nem a te géped, <a href="#" onclick="gepTorles();return false;">kattints ide, és add meg újra</a>!</p>`;
+    document.getElementById("feladat-tartalom").style.display = "block";
+}
+
+function gepTorles() {
+    try { localStorage.removeItem("karacsony_gep"); } catch (e) {}
+    location.reload();
+}
+
+// ---------------- Tanári nézet ----------------
+function tanariTabla() {
+    const n = parseInt(document.getElementById("gepszam").value) || 16;
+    const termek = document.getElementById("termek").value.split(",").map(x => x.trim().toLowerCase()).filter(x => /^[a-z]$/.test(x));
+    let html = "<tr><th>gép</th><th>1. ajándék bruttó ára</th><th>végösszeg (E11)</th><th>legdrágább (D12)</th><th>határ</th><th>„drága” db</th><th>kiemelt db</th></tr>";
+    termek.forEach(t => {
+        for (let i = 1; i <= n; i++) {
+            const g = t + "-" + String(i).padStart(2, "0");
+            const f = feladat(g);
+            html += `<tr onclick="reszletek('${g}')"><td><b>${g}</b></td><td>${ft(f.sorok[0].brutto)}</td><td>${ft(f.vegosszeg)}</td><td>${ft(f.max)}</td><td>${f.hatar.toLocaleString("hu-HU")}</td><td>${f.dragaDb}</td><td>${f.kiemeltDb}</td></tr>`;
+        }
+    });
+    document.getElementById("tanari-tabla").innerHTML = html;
+}
+
+function reszletek(gep) {
+    if (!gep) return;
+    const f = feladat(gep);
+    let html = `<h3>${gep} – teljes megoldás</h3><div class="table-wrap"><table class="tema-tabla tanari-tabla">
+        <tr><th>ajándék</th><th>nettó ár</th><th>darab</th><th>bruttó ár</th><th>összesen</th><th>megjegyzés</th></tr>`;
+    f.sorok.forEach(s => {
+        html += `<tr><td>${s.nev}</td><td>${ft(s.netto)}</td><td>${s.darab}</td><td>${ft(s.brutto)}</td>
+            <td${s.kiemelt ? ' style="background:#ffc7ce;color:#9c0006;font-weight:bold;"' : ""}>${ft(s.ossz)}</td><td>${s.draga ? "drága" : ""}</td></tr>`;
+    });
+    html += `</table></div><p>Végösszeg (E11): <b>${ft(f.vegosszeg)}</b> · Legdrágább (D12): <b>${ft(f.max)}</b> · HA-képlet: <code class="inline">=HA(D2&gt;${f.hatar};"drága";"")</code> · Átlag (E2:E9): ${ft(Math.round(f.vegosszeg / f.sorok.length))}</p>`;
+    const doboz = document.getElementById("tanari-reszlet");
+    doboz.innerHTML = html; doboz.style.display = "block";
+    doboz.scrollIntoView({ behavior: "smooth" });
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    if (new URLSearchParams(location.search).has("tanar")) {
+        document.getElementById("diak-resz").style.display = "none";
+        document.getElementById("progress-sav").style.display = "none";
+        document.getElementById("tanari-nezet").style.display = "block";
+        tanariTabla();
+        return;
+    }
+    document.getElementById("gep-input").addEventListener("keydown", e => { if (e.key === "Enter") gepValasztas(); });
+    let mentett = null;
+    try { mentett = localStorage.getItem("karacsony_gep"); } catch (e) {}
+    if (mentett) megjelenit(mentett);
+});
+</script>
+</body>
+</html>
