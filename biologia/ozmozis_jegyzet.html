@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<!--
+  Diffúzió és ozmózis – tanulói jegyzet (9. évfolyam)
+  Copyright (c) 2026 Őri Bálint
+  A tananyag (szövegek, feladatok, ábrák): CC BY-SA 4.0
+  https://creativecommons.org/licenses/by-sa/4.0/deed.hu
+  A program kódja (HTML, CSS, JavaScript): MIT-licenc. Részletek: LICENC_ozmozis.txt
+  SPDX-License-Identifier: CC-BY-SA-4.0 AND MIT
+-->
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diffúzió és ozmózis – jegyzet</title>
+<link rel="stylesheet" href="../style.css?v=4">
+<script type="text/javascript" src="../script.js?v=4"></script>
+<style>
+  /* Oldalspecifikus stílusok – a színek a közös style.css témaváltozóit követik (világos és sötét mód) */
+  .jegyezd{background:var(--intro-bg);border-left:5px solid var(--secondary);border-radius:8px;padding:10px 15px;margin:12px 0;text-align:left}
+  .figyelj{background:var(--megoldasok-bg);border-left:5px solid var(--megoldasok-color);border-radius:8px;padding:10px 15px;margin:12px 0;text-align:left}
+  .figyelj > b:first-child,.jegyezd > b:first-child{display:block;margin-bottom:2px}
+  .labor{border:2px dashed var(--secondary);border-radius:8px;padding:10px 15px;margin:12px 0}
+  .sim-doboz{background:rgba(122,47,184,.10);border-left:5px solid #7a2fb8;border-radius:8px;padding:10px 15px;margin:12px 0}
+  .sim-gomb{display:inline-block;background:#7a2fb8;color:#fff !important;text-decoration:none !important;padding:9px 14px;border-radius:8px;font-weight:600}
+  .abra{background:#fff;border-radius:8px;padding:10px;margin:12px 0;text-align:center}
+  .abra svg{max-width:100%;height:auto}
+  .abra figcaption{font-size:.9em;color:#5a6273;font-style:italic;margin-top:6px}
+  td.ures{height:2em}
+  .tema-tabla th{text-transform:none;letter-spacing:.3px}
+  .tema-tabla th,.tema-tabla td{hyphens:manual;overflow-wrap:normal}
+  .tema-tabla caption{text-align:left;font-size:.9em;opacity:.8;caption-side:top;padding-bottom:4px}
+  footer.licenc{font-size:.9rem;opacity:.85;margin-top:24px;text-align:left}
+  @media print{
+    .top-nav,#theme-toggle,.sim-gomb{display:none !important}
+    details > *:not(summary){display:block}
+  }
+</style>
+</head>
+<body class="theme-bio">
+<h2>🌹 Diffúzió és ozmózis – jegyzet</h2>
+<div class="intro"><p>Jegyzet a 9. évfolyamnak: hogyan jut a víz a sejtekbe és a sejtekből? Az órák menetét követi, a végén önellenőrző kérdéseket találsz.</p></div>
+
+
+<div class="task-card" role="navigation" aria-label="Tartalom">
+  <b>Tartalom</b>
+  <ol>
+    <li><a href="#ora1">1. óra – Miért oszlik el a festék keverés nélkül?</a></li>
+    <li><a href="#ora2">2. óra – Merre megy a víz?</a></li>
+    <li><a href="#ora3">3. óra – Mi történik az élő sejtekkel?</a></li>
+    <li><a href="#osszefoglalas">Összefoglalás</a></li>
+    <li><a href="#ellenorizd">Ellenőrizd magad!</a></li>
+  </ol>
+</div>
+
+<!-- ===================== 1. ÓRA ===================== -->
+<div class="task-card" id="ora1">
+  <h2>1. óra – Miért oszlik el a festék keverés nélkül?</h2>
+  <p >Ha egy kálium-permanganát-kristályt vízbe teszünk, a lila szín lassan szétterjed az egész pohárban, pedig senki nem keveri. Hogyan lehetséges ez?</p>
+
+  <div class="labor">
+    <b>A kísérletünk</b>
+    <p>Két főzőpohárba hideg (kb. 10 °C) és meleg (kb. 50 °C) vizet töltöttünk, és mindkettőbe egy-egy apró kálium-permanganát-kristályt tettünk. 2 percenként megmértük a lila színű rész átmérőjét.</p>
+    <div class="table-wrap"><table class="tema-tabla">
+      <caption>Másold le a füzetedbe, és írd be a saját adataidat!</caption>
+      <tr><th>Idő (perc)</th><th>0</th><th>2</th><th>4</th><th>6</th><th>8</th><th>10</th></tr>
+      <tr><td><b>Átmérő hideg vízben (mm)</b></td><td class="ures"></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td><b>Átmérő meleg vízben (mm)</b></td><td class="ures"></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </table></div>
+    <p><b>Amit tapasztaltunk:</b> a szín mindkét pohárban szétterjedt, a meleg vízben gyorsabban.</p>
+  </div>
+
+  <h3>A magyarázat: a részecskék soha nem állnak meg</h3>
+  <p>A víz és a benne oldott anyag részecskéi folyamatosan, <b>rendezetlenül</b> mozognak: ütköznek, irányt váltanak, bármerre elmozdulhatnak. Egyik részecske sem „tudja”, hová kellene mennie.</p>
+  <p>Ahol sok a festékrészecske, onnan sok indul el bármerre. Ahol kevés van, onnan kevés. Ezért <b>összességében</b> több részecske jut a sűrűbb helyről a ritkább felé, mint fordítva. Ez a <b>diffúzió</b>.</p>
+
+  <figure class="abra">
+    <svg viewBox="0 0 560 180" role="img" aria-labelledby="f1t f1d">
+      <title id="f1t">Diffúzió részecskeszinten</title>
+      <desc id="f1d">Bal oldalon a festékrészecskék egy helyen sűrűsödnek, középen véletlenszerű irányokba mozognak, jobb oldalon egyenletesen kitöltik a teret, de továbbra is mozognak.</desc>
+      <g font-size="13" fill="#1d2330" text-anchor="middle">
+        <rect x="10" y="20" width="160" height="120" rx="8" fill="#eef5fe" stroke="#5d6675"/>
+        <rect x="200" y="20" width="160" height="120" rx="8" fill="#eef5fe" stroke="#5d6675"/>
+        <rect x="390" y="20" width="160" height="120" rx="8" fill="#eef5fe" stroke="#5d6675"/>
+        <g fill="#7a2fb8">
+          <circle cx="40" cy="110" r="5"/><circle cx="52" cy="118" r="5"/><circle cx="35" cy="124" r="5"/><circle cx="58" cy="104" r="5"/><circle cx="46" cy="98" r="5"/><circle cx="64" cy="120" r="5"/><circle cx="30" cy="102" r="5"/><circle cx="50" cy="130" r="5"/>
+          <circle cx="225" cy="115" r="5"/><circle cx="250" cy="95" r="5"/><circle cx="240" cy="128" r="5"/><circle cx="275" cy="110" r="5"/><circle cx="300" cy="70" r="5"/><circle cx="262" cy="60" r="5"/><circle cx="320" cy="118" r="5"/><circle cx="230" cy="50" r="5"/>
+          <circle cx="410" cy="40" r="5"/><circle cx="470" cy="50" r="5"/><circle cx="530" cy="40" r="5"/><circle cx="430" cy="90" r="5"/><circle cx="500" cy="88" r="5"/><circle cx="415" cy="125" r="5"/><circle cx="470" cy="128" r="5"/><circle cx="530" cy="120" r="5"/>
+        </g>
+        <g stroke="#7a2fb8" stroke-width="1.6" fill="none">
+          <path d="M250 95 l14 -10"/><path d="M275 110 l12 6"/><path d="M262 60 l-10 -6"/><path d="M300 70 l10 -12"/><path d="M240 128 l-8 6"/>
+          <path d="M430 90 l12 -6"/><path d="M500 88 l-12 8"/><path d="M470 50 l8 10"/>
+        </g>
+        <text x="90" y="158">kezdetben</text><text x="280" y="158">közben:</text><text x="280" y="173">rendezetlen mozgás</text><text x="470" y="158">a végén: egyenletes,</text><text x="470" y="173">de tovább mozognak</text>
+      </g>
+    </svg>
+    <figcaption>1. ábra. Diffúzió részecskeszinten (saját ábra). A rövid vonalak az egyes részecskék mozgását jelölik. A részecskék valójában sokkal kisebbek és sokkal többen vannak.</figcaption>
+  </figure>
+
+  <div class="jegyezd">
+    <b>Jegyezd meg!</b>
+    <ul>
+      <li><b>Diffúzió:</b> a részecskék rendezetlen mozgása miatt az anyag eloszlása kiegyenlítődik. Az eredő elmozdulás a nagyobb koncentrációjú hely felől a kisebb koncentrációjú hely felé mutat.</li>
+      <li>Amikor az eloszlás már egyenletes, a diffúzió véget ér, de a részecskék mozgása <b>nem áll le</b>.</li>
+      <li>Magasabb hőmérsékleten a részecskék gyorsabban mozognak, ezért gyorsabb a diffúzió.</li>
+    </ul>
+  </div>
+
+  <div class="figyelj">
+    <b>Figyelj a szavakra!</b> Néha így olvasod: „a részecskék a kisebb koncentrációjú hely felé igyekeznek”. Ez félrevezető: a részecskék nem igyekeznek sehová. Pontosabban: <i>a rendezetlen mozgás miatt több részecske jut a sűrűbb helyről a ritkább felé, mint fordítva.</i>
+  </div>
+
+  <h3>Hol találkozunk vele a szervezetünkben?</h3>
+  <p>A tüdőhólyagocskákban az oxigén diffúzióval jut a levegőből a vérbe, mert a levegőben nagyobb az oxigén koncentrációja, mint az odaérkező vérben. A szén-dioxid ugyanígy, csak ellenkező irányban jut ki a vérből.</p>
+</div>
+
+<!-- ===================== 2. ÓRA ===================== -->
+<div class="task-card" id="ora2">
+  <h2>2. óra – Merre megy a víz?</h2>
+  <p >Mi történik, ha két oldatot olyan hártya választ el, amelyen a víz átjut, de az oldott anyag nem?</p>
+
+  <div class="sim-doboz">
+    <b>Szimuláció</b>
+    <p>Ha még nem próbáltad ki, <b>előbb a szimulációt csináld végig</b>, és csak utána olvass tovább! Rajzold be, merre lépnek át szerinted a vízmolekulák, és nézd meg, mi történne, ha igazad lenne.</p>
+    <p><a class="sim-gomb" href="ozmozis_szimulacio.html">▶ Merre megy a víz? – szimuláció</a></p>
+  </div>
+
+  <h3>A féligáteresztő hártya</h3>
+  <p>A <b>féligáteresztő hártya</b> egyes részecskéket átenged, másokat nem. A celofán ilyen: a vízmolekulák átjutnak rajta, a cukormolekulák nem. A sejthártya is féligáteresztő, de ennél sokkal „válogatósabb” (erről a 3. órán lesz szó).</p>
+
+  <div class="labor">
+    <b>A kísérletünk: modellsejtek celofánból</b>
+    <div class="table-wrap"><table class="tema-tabla">
+      <tr><th>Zacskó</th><th>Bent</th><th>Kint</th><th>Tömeg előtte (g)</th><th>Tömeg utána (g)</th><th>Változás (%)</th></tr>
+      <tr><td>A</td><td>cukoroldat</td><td>desztillált víz</td><td class="ures"></td><td></td><td></td></tr>
+      <tr><td>B</td><td>desztillált víz</td><td>cukoroldat</td><td class="ures"></td><td></td><td></td></tr>
+      <tr><td>C (kontroll)</td><td>desztillált víz</td><td>desztillált víz</td><td class="ures"></td><td></td><td></td></tr>
+    </table></div>
+    <p>Százalékos változás = (tömeg utána − tömeg előtte) ÷ tömeg előtte × 100.</p>
+    <p><b>Amit tapasztaltunk:</b> az A zacskó tömege nőtt, a B zacskóé csökkent, a C zacskóé alig változott. A kontrollra azért volt szükség, hogy lássuk: a változást nem a celofán vagy a mérés okozza.</p>
+  </div>
+
+  <h3>Az ozmózis</h3>
+  <p>Az <b>ozmózis</b> a víz diffúziója féligáteresztő hártyán át. A vízmolekulák <b>mindkét irányba</b> átlépnek a hártyán. A töményebb oldat felé azonban több lép át, mert ott kisebb a víz aránya: a térfogat egy részét az oldott anyag részecskéi foglalják el.</p>
+
+  <figure class="abra">
+    <svg viewBox="0 0 560 200" role="img" aria-labelledby="f2t f2d">
+      <title id="f2t">Az ozmózis a hártyánál</title>
+      <desc id="f2d">Bal oldalon cukoroldat, jobb oldalon tiszta víz, középen féligáteresztő hártya. Két nyíl a cukoroldat felé: vastag, felirata eleinte erős, egyre gyengébb. Egy nyíl a tiszta víz felé: vékony, felirata eleinte gyenge, egyre erősebb.</desc>
+      <rect x="20" y="20" width="250" height="150" fill="#d6e6fb" stroke="#5d6675"/>
+      <rect x="290" y="20" width="250" height="150" fill="#e3effd" stroke="#5d6675"/>
+      <line x1="280" y1="20" x2="280" y2="170" stroke="#e07a1f" stroke-width="6" stroke-dasharray="10 4"/>
+      <g fill="#f2c230" stroke="#6b4e00" stroke-width="1.5">
+        <circle cx="60" cy="50" r="8"/><circle cx="120" cy="80" r="8"/><circle cx="80" cy="130" r="8"/><circle cx="180" cy="60" r="8"/><circle cx="200" cy="140" r="8"/><circle cx="150" cy="115" r="8"/>
+      </g>
+      <g fill="#2f6fd6">
+        <circle cx="45" cy="95" r="4"/><circle cx="100" cy="45" r="4"/><circle cx="160" cy="150" r="4"/><circle cx="230" cy="95" r="4"/><circle cx="110" cy="150" r="4"/>
+        <circle cx="320" cy="45" r="4"/><circle cx="350" cy="80" r="4"/><circle cx="390" cy="50" r="4"/><circle cx="420" cy="120" r="4"/><circle cx="460" cy="70" r="4"/><circle cx="500" cy="140" r="4"/><circle cx="340" cy="150" r="4"/><circle cx="480" cy="40" r="4"/><circle cx="380" cy="130" r="4"/><circle cx="520" cy="95" r="4"/>
+      </g>
+      <polygon points="350,74 226,78 226,70 206,82 226,94 226,86 350,90" fill="#7a2fb8"/>
+      <polygon points="210,125 334,120 334,112 356,128 334,144 334,136 210,131" fill="#7a2fb8"/>
+      <g font-size="13" font-weight="600" fill="#5b1f8c" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">
+        <text x="280" y="66">eleinte erősebb, egyre gyengébb</text>
+        <text x="280" y="106">eleinte gyengébb, egyre erősebb</text>
+      </g>
+      <g font-size="14" font-weight="700" fill="#1d2330"><text x="30" y="190">cukoroldat</text><text x="460" y="190">tiszta víz</text></g>
+      <text x="280" y="190" font-size="13" fill="#b25a10" text-anchor="middle">féligáteresztő hártya</text>
+    </svg>
+    <figcaption>2. ábra. A vízmolekulák mindkét irányba átlépnek (saját ábra). A nyíl vastagsága azt mutatja, eleinte melyik irányba lép át több. Sárga = cukormolekula, kék = vízmolekula.</figcaption>
+  </figure>
+
+  <h3>Miért áll meg a folyadékszint?</h3>
+  <p>A cukoroldat szintje eleinte emelkedik. Közben két dolog történik:</p>
+  <ul>
+    <li>A <b>cukoroldat felé</b> irányuló átlépés <b>egyre gyengül</b>: a tiszta víz oldalán süllyed a folyadékoszlop, egyre kisebb nyomással „tolja át” a vizet.</li>
+    <li>A <b>tiszta víz felé</b> irányuló átlépés <b>egyre erősödik</b>: a cukoroldat emelkedő oszlopa egyre több vizet „présel vissza”, és közben a cukoroldat hígul is.</li>
+  </ul>
+  <p>Amikor a két irány egyenlő lesz, a szint megáll. A vízmolekulák ekkor is átlépnek, mindkét irányba ugyanannyi. Ez a <b>dinamikus egyensúly</b>.</p>
+
+  <div class="jegyezd">
+    <b>Jegyezd meg!</b>
+    <ul>
+      <li><b>Ozmózis:</b> a víz diffúziója féligáteresztő hártyán át.</li>
+      <li>A víz <b>eredő</b> áramlása a <b>kisebb oldottanyag-koncentrációjú</b> (hígabb) oldatból a <b>nagyobb oldottanyag-koncentrációjú</b> (töményebb) oldat felé mutat.</li>
+      <li>A vízmolekulák mindig mindkét irányba átlépnek. Az <b>eredő</b> a két irány különbsége.</li>
+      <li><b>Dinamikus egyensúly:</b> a két irány egyenlő, a szint nem változik, de a mozgás nem áll le.</li>
+    </ul>
+  </div>
+
+  <div class="figyelj">
+    <b>Figyelj a szavakra! – A „koncentráció” csapdája</b>
+    <p>A diffúziónál megtanultuk: „a nagyobb koncentrációjú helyről a kisebb felé”. Az ozmózisnál ez a szabály a <b>vízre</b> vonatkozik! A tiszta vízben a legnagyobb a víz aránya, ezért onnan lép át több víz a cukoroldat felé.</p>
+    <p>Hogy ne keveredj bele, mindig mondd ki, <i>melyik anyag</i> koncentrációjáról beszélsz. A legbiztosabb így: <b>a víz a kisebb oldottanyag-koncentrációjú oldatból a nagyobb oldottanyag-koncentrációjú felé áramlik.</b></p>
+    <p>Az „egyirányú anyagáramlás” kifejezés is félrevezető: a vízmolekulák mindkét irányba átlépnek, csak az <i>eredőnek</i> van iránya.</p>
+  </div>
+
+  <h3>Mit nem tud a modell?</h3>
+  <p>A celofánzacskó és a szimuláció is <b>modell</b>, nem valódi sejt. A celofán csak „szűr”, a sejthártya viszont válogat. A szimulációban a részecskék óriásiak, és kevesen vannak. A valódi sejtben anyagcsere is zajlik. Írd le a füzetedbe legalább két további különbséget!</p>
+</div>
+
+<!-- ===================== 3. ÓRA ===================== -->
+<div class="task-card" id="ora3">
+  <h2>3. óra – Mi történik az élő sejtekkel?</h2>
+  <p >A sózott uborka levet ereszt, a vízbe áztatott mazsola megduzzad. Mi a közös bennük?</p>
+
+  <h3>Sejthártya és sejtfal: ki dönt?</h3>
+  <ul>
+    <li>A <b>sejthártya</b> féligáteresztő, és válogat: nem csak a részecskék mérete dönti el, mi jut át rajta. A K⁺- és Cl⁻-ionok kicsik, mégsem jutnak át szabadon.</li>
+    <li>A <b>sejtfal</b> (növényeknél) <b>teljesen áteresztő</b>: a vizet és az oldott anyagokat is átengedi. Szilárd, merev réteg, ezért megakadályozza, hogy a sejt kipukkadjon.</li>
+  </ul>
+  <div class="figyelj"><b>Figyelj!</b> Néha azt olvasod, hogy a sejtfal is féligáteresztő. Ez nem igaz: a sejtfal mindent átenged, csak a sejthártya féligáteresztő. A plazmolízisnél ezt látni is lehet (lásd lent).</div>
+
+  <h3>Mi történik a sejtekkel különböző oldatokban?</h3>
+  <div class="table-wrap"><table class="tema-tabla">
+    <tr><th>A sejt környezete</th><th>Eredő vízáramlás</th><th>Növényi sejt (van sejtfala)</th><th>Állati sejt, pl. vörösvértest (nincs sejtfala)</th></tr>
+    <tr><td>Hígabb, mint a sejt belseje (pl. desztillált víz)</td><td>befelé</td><td>vizet vesz fel, a sejthártya a sejtfalhoz préselődik, a sejt feszes lesz (pl. a mazsola megduzzad)</td><td>megduzzad, végül kipukkad: <b>hemolízis</b></td></tr>
+    <tr><td>Ugyanolyan töménységű (pl. 0,9%-os sóoldat)</td><td>nincs eredő: mindkét irányba ugyanannyi</td><td>nem változik</td><td>nem változik</td></tr>
+    <tr><td>Töményebb, mint a sejt belseje (pl. tömény sóoldat)</td><td>kifelé</td><td>a sejthártya és a sejtplazma összezsugorodik, és elválik a sejtfaltól: <b>plazmolízis</b> (pl. a sózott uborka levet ereszt)</td><td>összezsugorodik, ráncos lesz</td></tr>
+  </table></div>
+
+  <figure class="abra">
+    <svg viewBox="0 0 560 190" role="img" aria-labelledby="f3t f3d">
+      <title id="f3t">Növényi sejt vízben és tömény oldatban</title>
+      <desc id="f3d">Bal oldalon növényi sejt vízben: a sejthártya a sejtfalhoz simul. Jobb oldalon tömény oldatban: a sejthártya összezsugorodott, elvált a sejtfaltól, a köztük lévő teret a külső oldat tölti ki.</desc>
+      <g>
+        <rect x="30" y="25" width="200" height="130" rx="14" fill="#eef5fe" stroke="#3c9a52" stroke-width="7" stroke-dasharray="14 4"/>
+        <rect x="40" y="35" width="180" height="110" rx="10" fill="#f4ecfb" stroke="#e07a1f" stroke-width="4"/>
+        <rect x="320" y="25" width="200" height="130" rx="14" fill="#fdf3d6" stroke="#3c9a52" stroke-width="7" stroke-dasharray="14 4"/>
+        <ellipse cx="420" cy="90" rx="62" ry="38" fill="#f4ecfb" stroke="#e07a1f" stroke-width="4"/>
+      </g>
+      <g font-size="13" fill="#1d2330" text-anchor="middle">
+        <text x="130" y="178">vízben: feszes sejt</text>
+        <text x="420" y="178">10%-os KCl-oldatban: plazmolízis</text>
+      </g>
+      <g font-size="12">
+        <text x="236" y="40" fill="#2d7a40">sejtfal</text>
+        <text x="130" y="95" fill="#b25a10" text-anchor="middle">sejthártya + sejtplazma</text>
+        <text x="420" y="94" fill="#b25a10" text-anchor="middle">sejthártya + sejtplazma</text>
+        <text x="335" y="50" fill="#6b4e00">külső oldat</text>
+      </g>
+    </svg>
+    <figcaption>3. ábra. Plazmolízis vöröshagyma-bőrsejtben, vázlatos rajz (saját ábra). A sejtfal a helyén marad, és mögé beáramlik a külső oldat, mert a sejtfal teljesen áteresztő.</figcaption>
+  </figure>
+
+  <div class="jegyezd">
+    <b>Miért 0,9%-os sóoldat az infúzió?</b>
+    <p>A 0,9%-os (fiziológiás) sóoldatnak ugyanakkora az oldottanyag-koncentrációja, mint a vérnek. Ebben a vörösvértestek mérete nem változik. Desztillált vízben kipukkadnának, tömény sóoldatban összezsugorodnának. 0,9 m/m% azt jelenti, hogy 100 g oldatban 0,9 g só van.</p>
+  </div>
+
+  <div class="labor">
+    <b>A vizsgálatunk: krumplikorongok sóoldatokban</b>
+    <p><b>Kutatási kérdés:</b> Hogyan függ a krumplikorongok tömegváltozása a sóoldat koncentrációjától?</p>
+    <div class="table-wrap"><table class="tema-tabla">
+      <tr><th>Változó</th><th>Nálunk</th></tr>
+      <tr><td>Független változó (amit mi változtatunk)</td><td class="ures"></td></tr>
+      <tr><td>Függő változó (amit mérünk)</td><td class="ures"></td></tr>
+      <tr><td>Állandó változók (amit ugyanannyin tartunk)</td><td class="ures"></td></tr>
+      <tr><td>Hány ismétlés oldatonként?</td><td class="ures"></td></tr>
+    </table></div>
+    <p><b>Az eredmények ábrázolása:</b> az x tengelyre a sóoldat koncentrációja (%), az y tengelyre a százalékos tömegváltozás kerül. Ahol a görbe metszi a nulla vonalat, ott a krumpli tömege nem változik. Ennél a koncentrációnál a krumplisejtek belsejének és a külső oldatnak ugyanakkora az oldottanyag-koncentrációja.</p>
+    <p><b>Következtetés (CER):</b> Állítás – mit állítasz? Bizonyíték – melyik mért adatod támasztja alá? Indoklás – hogyan magyarázza ezt az ozmózis?</p>
+  </div>
+
+  <div class="sim-doboz">
+    <b>Gyakorolj a szimulációval!</b> A szimuláció <a href="ozmozis_szimulacio.html">„Hétköznapi helyzetek”</a> részében mind az öt esetet (mazsola, uborka, vörösvértest vízben és sóoldatban, hagymasejt) kipróbálhatod.
+  </div>
+</div>
+
+<!-- ===================== ÖSSZEFOGLALÁS ===================== -->
+<div class="task-card" id="osszefoglalas">
+  <h2>Összefoglalás</h2>
+  <ol>
+    <li>A részecskék folyamatosan, rendezetlenül mozognak. Emiatt az anyag eloszlása kiegyenlítődik: ez a <b>diffúzió</b>. Melegebben gyorsabb.</li>
+    <li>Az <b>ozmózis</b> a víz diffúziója féligáteresztő hártyán át. A víz eredő áramlása a hígabb oldatból a töményebb felé mutat.</li>
+    <li>A vízmolekulák mindig <b>mindkét irányba</b> átlépnek. A töményebb oldat felé irányuló átlépés egyre gyengül, a másik egyre erősödik, amíg be nem áll a <b>dinamikus egyensúly</b>.</li>
+    <li>A <b>sejthártya</b> féligáteresztő és válogat, a <b>sejtfal</b> teljesen áteresztő, de megakadályozza a sejt kipukkadását.</li>
+    <li>Töményebb oldatban a növényi sejtben <b>plazmolízis</b> következik be. Hígabb oldatban (vízben) a vörösvértest kipukkad: ez a <b>hemolízis</b>.</li>
+  </ol>
+</div>
+
+<!-- ===================== ÖNELLENŐRZÉS ===================== -->
+<div class="task-card" id="ellenorizd">
+  <h2>Ellenőrizd magad!</h2>
+  <p>Először gondold végig a választ, csak utána nyisd le!</p>
+
+  <details><summary>1. Egy pohár vízbe tett tinta egy nap alatt egyenletesen elszínezi a vizet. Utána megállnak a tinta részecskéi?</summary>
+  <p>Nem. A részecskék tovább mozognak, csak az eloszlásuk már nem változik.</p></details>
+
+  <details><summary>2. Miért terjed gyorsabban egy illat a meleg szobában?</summary>
+  <p>Magasabb hőmérsékleten a részecskék gyorsabban mozognak, ezért gyorsabb a diffúzió.</p></details>
+
+  <details><summary>3. Egy hártya bal oldalán 5%-os, jobb oldalán 20%-os cukoroldat van. Merre lép át a víz?</summary>
+  <p>Mindkét irányba. Az eredő a 20%-os (töményebb) oldat felé mutat. Ez az irány egyre gyengül, a másik egyre erősödik, amíg ki nem egyenlítődnek.</p></details>
+
+  <details><summary>4. Miért nem iható a tengervíz?</summary>
+  <p>A tengervíz töményebb, mint a testnedveink. Ha sokat innánk belőle, a sejtekből víz áramlana ki, és a szervezet nem tudna megszabadulni a sok sótól. A só kiválasztásához még több vízre lenne szükség, mint amennyit a tengervízzel bevittünk.</p></details>
+
+  <details><summary>5. Plazmolízisnél mi tölti ki a teret a sejtfal és a sejthártya között?</summary>
+  <p>A külső oldat. Azért juthat oda, mert a sejtfal teljesen áteresztő.</p></details>
+
+  <details><summary>6. Miért nem pukkad ki a vízbe tett mazsola sejtje, a desztillált vízbe tett vörösvértest viszont igen?</summary>
+  <p>A növényi sejtnek van merev sejtfala, amely nem engedi tovább tágulni a sejtet. A vörösvértestnek nincs sejtfala.</p></details>
+</div>
+
+
+<footer class="licenc">
+  <p>© 2026 Őri Bálint. Saját jegyzet, minden ábrája saját készítésű. Tanulói adatot nem gyűjt és nem tárol.</p>
+  <p>A tananyag (szövegek, feladatok, ábrák) a <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/deed.hu">Creative Commons Nevezd meg! – Így add tovább! 4.0 Nemzetközi (CC BY-SA 4.0)</a> licenc alatt szabadon felhasználható és átdolgozható: meg kell nevezni a szerzőt, és az átdolgozott változatot ugyanilyen licenccel kell közzétenni. A program kódja MIT-licenc alatt áll. Részletek: <a href="LICENC_ozmozis.txt">LICENC_ozmozis.txt</a>.</p>
+</footer>
+</body>
+</html>

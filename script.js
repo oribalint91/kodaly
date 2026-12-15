@@ -412,13 +412,21 @@ const TARTALOM = [
     {
         title: "🌹 Biológia",
         indexCim: "🌹 Bioszos tartalmak",
-        folder: "biosz",
+        folder: "biologia",
         indexSorrend: 4,
         categories: [
             {
                 name: "Bevezetés a biológiába",
                 items: [
                     // { title: "1. A biológia tudománya", file: "biosz_01_01.html", active: false }
+                ]
+            },
+            {
+                name: "Diffúzió és ozmózis",
+                items: [
+                    // Egyelőre rejtve (active: false): a menüsávban és a kezdőlapon nem jelenik meg, közvetlen linkkel elérhető.
+                    { title: "Diffúzió és ozmózis – jegyzet", file: "ozmozis_jegyzet.html", evfolyam: "9", active: false },
+                    { title: "Merre megy a víz? – ozmózis-szimuláció", file: "ozmozis_szimulacio.html", evfolyam: "9", active: false }
                 ]
             }
         ]

@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<!--
+  Merre megy a víz? – Ozmózis-kísérletező
+  Copyright (c) 2026 Őri Bálint
+
+  Kettős licenc:
+  - A tananyag (szövegek, feladatok, ábrák): CC BY-SA 4.0
+    https://creativecommons.org/licenses/by-sa/4.0/deed.hu
+  - A program kódja (HTML, CSS, JavaScript): MIT-licenc
+  Részletek: LICENC_ozmozis.txt
+
+  SPDX-License-Identifier: CC-BY-SA-4.0 AND MIT
+-->
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merre megy a víz? – Ozmózis-kísérletező</title>
+<link rel="stylesheet" href="../style.css?v=4">
+<script type="text/javascript" src="../script.js?v=4"></script>
+<style>
+  /* Oldalspecifikus stílusok – a színek a közös style.css témaváltozóit követik (világos és sötét mód) */
+  body.theme-bio{--water:#2f6fd6;--solute:#f2c230;--soluteEdge:#6b4e00;--membrane:#e07a1f;--wall:#3c9a52;--arrow:#7a2fb8;--ok:#1e8449;--bad:#b3261e;}
+  html.dark-mode body.theme-bio{--ok:#58d68d;--bad:#ff7675;}
+  nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  nav.tabs button{border:1px solid var(--border-light);background:var(--card-bg);color:var(--text);padding:9px 14px;border-radius:8px;font-size:1rem;cursor:pointer}
+  nav.tabs button[aria-selected="true"]{background:var(--primary);color:#fff;border-color:var(--primary)}
+  section.panel{display:none}
+  section.panel.active{display:block}
+  .steps{margin:0;padding-left:1.3em;text-align:left}
+  .steps li{margin:3px 0}
+  .stage{position:relative;width:100%;margin:0 auto;background:#fff;border-radius:8px;overflow:hidden}
+  .stage canvas,.stage svg.overlay{display:block;width:100%;height:auto}
+  .stage svg.overlay{position:absolute;inset:0;touch-action:none;cursor:crosshair}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+  button.btn{border:none;border-radius:8px;padding:10px 14px;font-size:1rem;cursor:pointer;background:var(--gomb-bg);color:var(--text)}
+  button.btn.primary{background:var(--primary);color:#fff}
+  button.btn.hyp{background:var(--arrow);color:#fff}
+  button.tbtn[aria-pressed="true"]{background:var(--arrow);color:#fff}
+  button.btn:disabled{opacity:.45;cursor:not-allowed}
+  button.btn:focus-visible,nav.tabs button:focus-visible,.scenarios button:focus-visible{outline:3px solid #ffb000;outline-offset:2px}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.95rem;opacity:.85;margin-bottom:8px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{display:inline-block;border-radius:50%}
+  .counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:8px}
+  .counter{border:1px solid var(--border-light);border-radius:10px;padding:8px 12px;background:var(--card-bg)}
+  .counter b{font-size:1.35rem}
+  .bar{height:10px;background:var(--border-light);border-radius:5px;overflow:hidden;margin-top:4px}
+  .bar i{display:block;height:100%;background:var(--water);width:0}
+  .status{font-weight:600;min-height:1.5em;text-align:left}
+  .feedback{border-left:6px solid var(--border-dark);padding:10px 14px;background:var(--card-bg);border-radius:8px;margin-top:10px;text-align:left}
+  .feedback.hypo{border-color:var(--arrow);background:rgba(122,47,184,.10)}
+  .feedback.ok{border-color:var(--ok);background:rgba(39,174,96,.12)}
+  .feedback.bad{border-color:var(--bad);background:rgba(179,38,30,.10)}
+  .feedback h3{margin:0 0 4px;font-size:1.05rem;color:var(--text)}
+  .scenarios{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .scenarios button{border:1px solid var(--border-light);background:var(--card-bg);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:.98rem}
+  .scenarios button[aria-pressed="true"]{background:var(--primary);color:#fff;border-color:var(--primary)}
+  .cellstage{max-width:560px;margin:0 auto;position:relative}
+  .cellstage svg{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair;background:#fff;border-radius:10px;border:1px solid var(--border-light)}
+  dl.gloss{text-align:left}
+  dl.gloss dt{font-weight:700;margin-top:8px}
+  dl.gloss dd{margin:0}
+  .hint{opacity:.8;font-size:.95rem}
+  .think{background:rgba(240,200,0,.12);border:1px solid rgba(224,168,0,.6);border-radius:10px;padding:10px 14px;margin-top:10px;text-align:left}
+  footer.licenc{font-size:.9rem;opacity:.85;margin-top:24px;text-align:left}
+</style>
+</head>
+<body class="theme-bio">
+<h2>🌹 Merre megy a víz? – Ozmózis-kísérletező</h2>
+<div class="intro"><p>Rajzold be a nyilakat, és nézd meg, mi történne, ha igazad lenne! Utána hasonlítsd össze a valósággal. A tanulói jegyzetet <a href="ozmozis_jegyzet.html">itt</a> találod.</p></div>
+
+<main>
+  <nav class="tabs" role="tablist" aria-label="Részek">
+    <button role="tab" aria-selected="true" aria-controls="p1" id="t1">1. A hártyánál</button>
+    <button role="tab" aria-selected="false" aria-controls="p2" id="t2">2. Hétköznapi helyzetek</button>
+    <button role="tab" aria-selected="false" aria-controls="p3" id="t3">Szószedet és a modell korlátai</button>
+  </nav>
+
+  <!-- ===================== 1. RÉSZ ===================== -->
+  <section class="panel active" id="p1" role="tabpanel" aria-labelledby="t1">
+    <div class="task-card">
+      <ol class="steps">
+        <li>A bal oldalon <b>cukoroldat</b>, a jobb oldalon <b>tiszta víz</b> van. Középen <b>féligáteresztő hártya</b>: a vízmolekulák átférnek rajta, a cukormolekulák nem.</li>
+        <li><b>Rajzolj nyilat</b> a hártyán át (egérrel vagy ujjal húzva) arra, amerre szerinted a vízmolekulák átlépnek. Több nyilat is rajzolhatsz, akár mindkét irányba is. Ha szerinted egyáltalán nem lép át víz, ne rajzolj semmit.</li>
+        <li>Minden nyílnak <b>fajtája</b> is van: <b>állandó</b>, <b>egyre erősebb</b> vagy <b>egyre gyengébb</b>. Ez azt mutatja meg, hogyan változik idővel, hány vízmolekula lép át arra. A fajtát rajzolás előtt választhatod ki, vagy utólag, egy nyílra kattintva.</li>
+        <li>Nyomd meg a <b>„Mi történne, ha így lenne?”</b> gombot. A modell úgy fut le, ahogy a nyilaid mondják.</li>
+        <li>Utána nézd meg, <b>mit mutat a valóság</b>, és hasonlítsd össze!</li>
+      </ol>
+    </div>
+
+    <div class="task-card">
+      <div class="legend" aria-hidden="true">
+        <span><i class="dot" style="width:8px;height:8px;background:var(--water)"></i>vízmolekula (kicsi, kék)</span>
+        <span><i class="dot" style="width:14px;height:14px;background:var(--solute);border:2px solid var(--soluteEdge)"></i>cukormolekula (nagy, sárga)</span>
+        <span><i style="display:inline-block;width:4px;height:16px;background:var(--membrane)"></i>féligáteresztő hártya</span>
+        <span><i style="display:inline-block;width:18px;height:3px;background:var(--arrow)"></i>a te nyilad</span>
+      </div>
+      <div class="stage" id="stage1">
+        <canvas id="cv" width="760" height="440" role="img" aria-label="Két folyadékoszlop egymás mellett, középen féligáteresztő hártyával. Bal oldalon cukoroldat, jobb oldalon tiszta víz. A folyadékszintek magassága változhat."></canvas>
+        <svg class="overlay" id="ov" viewBox="0 0 760 440" aria-label="Rajzfelület a nyilaknak"></svg>
+      </div>
+      <div class="row" role="group" aria-label="A következő nyíl fajtája">
+        <span class="hint">A következő nyíl fajtája:</span>
+        <button class="btn tbtn" data-t="const" aria-pressed="true">━ állandó</button>
+        <button class="btn tbtn" data-t="inc" aria-pressed="false">◢ egyre erősebb</button>
+        <button class="btn tbtn" data-t="dec" aria-pressed="false">◣ egyre gyengébb</button>
+      </div>
+      <div class="row" aria-label="Nyilak billentyűzettel">
+        <span class="hint">Nyíl hozzáadása gombbal:</span>
+        <button class="btn" id="addL">+ nyíl ← (a cukoroldat felé)</button>
+        <button class="btn" id="addR">+ nyíl → (a tiszta víz felé)</button>
+        <button class="btn" id="clr">Nyilak törlése</button>
+      </div>
+      <div class="row">
+        <button class="btn hyp" id="runHyp">▶ Mi történne, ha így lenne?</button>
+        <button class="btn primary" id="runReal" disabled>▶ Mit mutat a valóság?</button>
+        <button class="btn" id="stop">■ Megállítás</button>
+        <button class="btn" id="speed" aria-pressed="false">Gyorsítás: 1×</button>
+        <button class="btn" id="reset">↺ Újrakezdés</button>
+      </div>
+      <p class="status" id="status" aria-live="polite">Rajzold be a nyilaidat!</p>
+      <div class="counters">
+        <div class="counter">← a cukoroldat felé átlépett: <b id="cL">0</b><div class="bar"><i id="bL"></i></div><span class="hint" id="rL">az utolsó 5 mp-ben: 0</span></div>
+        <div class="counter">→ a tiszta víz felé átlépett: <b id="cR">0</b><div class="bar"><i id="bR"></i></div><span class="hint" id="rR">az utolsó 5 mp-ben: 0</span></div>
+      </div>
+      <div id="fb1" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 2. RÉSZ ===================== -->
+  <section class="panel" id="p2" role="tabpanel" aria-labelledby="t2">
+    <div class="task-card">
+      <p>Válassz egy helyzetet! Rajzolj nyilat a <b>sejthártyán</b> (narancssárga vonal) át: kívülről befelé vagy belülről kifelé. Több nyilat is rajzolhatsz. Utána nézd meg, mi történne, ha igazad lenne, és mit látunk a valóságban.</p>
+      <div class="scenarios" id="scenBtns" role="group" aria-label="Helyzetek"></div>
+    </div>
+    <div class="task-card">
+      <h2 id="scTitle" style="margin:0 0 4px;font-size:1.2rem"></h2>
+      <p id="scDesc" style="margin:0 0 8px"></p>
+      <div class="legend" aria-hidden="true">
+        <span><i class="dot" style="width:8px;height:8px;background:var(--water)"></i>víz</span>
+        <span><i class="dot" style="width:12px;height:12px;background:var(--solute);border:2px solid var(--soluteEdge)"></i>oldott anyag</span>
+        <span><i style="display:inline-block;width:18px;height:4px;background:var(--membrane)"></i>sejthártya</span>
+        <span id="wallLeg"><i style="display:inline-block;width:18px;height:6px;background:var(--wall)"></i>sejtfal</span>
+      </div>
+      <div class="cellstage">
+        <svg id="cellSvg" viewBox="0 0 400 300" role="img" aria-labelledby="scTitle scDesc"></svg>
+      </div>
+      <div class="row">
+        <span class="hint">Gombbal:</span>
+        <button class="btn" id="cIn">+ nyíl befelé</button>
+        <button class="btn" id="cOut">+ nyíl kifelé</button>
+        <button class="btn" id="cClr">Nyilak törlése</button>
+      </div>
+      <div class="row">
+        <button class="btn hyp" id="cHyp">▶ Mi történne, ha így lenne?</button>
+        <button class="btn primary" id="cReal" disabled>▶ Mit látunk a valóságban?</button>
+        <button class="btn" id="cReset">↺ Újra</button>
+      </div>
+      <div id="fb2" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 3. RÉSZ ===================== -->
+  <section class="panel" id="p3" role="tabpanel" aria-labelledby="t3">
+    <div class="task-card">
+      <h2 style="margin-top:0;font-size:1.2rem">Szószedet</h2>
+      <dl class="gloss">
+        <dt>Diffúzió</dt><dd>A részecskék rendezetlen (véletlenszerű) mozgása miatt az anyag eloszlása kiegyenlítődik. Az egyes részecskék bármerre mozoghatnak, de összességében több jut a sűrűbb helyről a ritkább felé.</dd>
+        <dt>Féligáteresztő hártya</dt><dd>Olyan hártya, amely egyes részecskéket átenged (például a vizet), másokat nem (például a cukrot vagy az ionok nagy részét).</dd>
+        <dt>Ozmózis</dt><dd>A víz diffúziója féligáteresztő hártyán át. A víz eredő áramlása a <b>kisebb oldottanyag-koncentrációjú</b> (hígabb) oldatból a <b>nagyobb oldottanyag-koncentrációjú</b> (töményebb) oldat felé mutat.</dd>
+        <dt>Eredő áramlás</dt><dd>A két irányban átlépő részecskék számának különbsége. Ha balra 10, jobbra 7 lép át, az eredő 3 balra.</dd>
+        <dt>Dinamikus egyensúly</dt><dd>Ugyanannyi részecske lép át mindkét irányba. A mozgás nem áll le, csak az eredő lesz nulla.</dd>
+        <dt>Sejtfal</dt><dd>A növényi sejt külső, merev rétege. A vizet és az oldott anyagokat is átengedi (teljesen áteresztő), de megakadályozza, hogy a sejt kipukkadjon.</dd>
+        <dt>Plazmolízis</dt><dd>Töményebb oldatban a növényi sejt vizet veszít, a sejthártya elválik a sejtfaltól.</dd>
+        <dt>Hemolízis</dt><dd>Hígabb oldatban (például desztillált vízben) a vörösvértest vizet vesz fel, és kipukkad.</dd>
+      </dl>
+    </div>
+    <div class="task-card">
+      <h2 style="margin-top:0;font-size:1.2rem">Mire figyelj: ez egy modell!</h2>
+      <ul>
+        <li><b>Méretek:</b> a részecskék óriásira vannak nagyítva. Egy vízmolekula kb. 0,3 nm, egy cukormolekula kb. 1 nm, a sejt pedig 10–100 µm, tehát a valóságban tízezerszer nagyobb a molekuláknál.</li>
+        <li><b>Mennyiség:</b> a valóságban egy csepp vízben is kb. 10<sup>21</sup> molekula van. Itt csak néhány száz szerepel.</li>
+        <li><b>A hártya</b> itt egy vonal. A valódi sejthártya lipidekből és fehérjékből áll. A víz részben a lipidrétegen, részben fehérjecsatornákon jut át. Hogy mi jut át, azt nem egyedül a részecske mérete dönti el: a kis K<sup>+</sup>- és Cl<sup>−</sup>-ionok sem jutnak át szabadon.</li>
+        <li><b>A sebességek</b> kitaláltak, hogy jól látható legyen a folyamat. A valóságban a sejtek ozmózisa másodpercek–percek alatt zajlik le.</li>
+        <li><b>Az áthaladást</b> a modell valószínűséggel számolja: a vízmolekula annál gyakrabban lép át egy oldalról, minél nagyobb ott a víz aránya és a folyadékoszlop nyomása. A két irány erőssége ezért folyamatosan változik, amíg egyenlővé nem válnak.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="licenc">
+  <p>© 2026 Őri Bálint. Saját fejlesztés. Képek, ikonok és külső könyvtárak nélkül készült, tanulói adatot nem gyűjt és nem tárol.</p>
+  <p>A tananyag (szövegek, feladatok, ábrák) a <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/deed.hu">Creative Commons Nevezd meg! – Így add tovább! 4.0 Nemzetközi (CC BY-SA 4.0)</a> licenc alatt szabadon felhasználható és átdolgozható: meg kell nevezni a szerzőt, és az átdolgozott változatot ugyanilyen licenccel kell közzétenni. A program kódja MIT-licenc alatt áll. Részletek: <a href="LICENC_ozmozis.txt">LICENC_ozmozis.txt</a>.</p>
+</footer>
+
+<script>
+(() => {
+"use strict";
+
+/* ---------------- Fülek ---------------- */
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+tabs.forEach(b=>b.addEventListener('click',()=>{
+  tabs.forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));
+  document.querySelectorAll('section.panel').forEach(p=>p.classList.toggle('active',p.id===b.getAttribute('aria-controls')));
+}));
+
+/* =========================================================
+   1. RÉSZ – részecskés modell a hártyánál
+   ========================================================= */
+const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+const ov=document.getElementById('ov');
+const NS='http://www.w3.org/2000/svg';
+const G={L0:60,L1:368,R0:392,R1:700,MX:380,BOT:420,TOP:40,K:0.9}; // geometria
+const S_VOL=2;            // egy cukormolekula "térfogata" vízmolekulában
+const START={WL:132,S:60,WR:252};
+const RATE=10;            // átlépés / s (alap)
+const PRESS=0.00186;      // a folyadékoszlopok nyomásának hatása
+let st;                   // állapot
+let arrows=[];            // {dir:'L'|'R', y}
+let speed=1;
+let hypDone=false, hypType=null;
+
+function lvlUnits(side){return side==='L'? st.WL+S_VOL*st.S : st.WR;}
+function lvlY(side){return G.BOT-lvlUnits(side)*G.K;}
+function rnd(a,b){return a+Math.random()*(b-a);}
+
+function initState(){
+  st={WL:START.WL,S:START.S,WR:START.WR,parts:[],t:0,mode:'idle',cL:0,cR:0,hist:[],flash:[],msg:'',ended:false,eqTimer:0};
+  const yL=G.BOT-(START.WL+S_VOL*START.S)*G.K, yR=G.BOT-START.WR*G.K;
+  for(let i=0;i<START.WL;i++) st.parts.push({t:'w',side:'L',x:rnd(G.L0+6,G.L1-6),y:rnd(yL+6,G.BOT-6),vx:0,vy:0});
+  for(let i=0;i<START.S;i++)  st.parts.push({t:'s',side:'L',x:rnd(G.L0+10,G.L1-10),y:rnd(yL+10,G.BOT-10),vx:0,vy:0});
+  for(let i=0;i<START.WR;i++) st.parts.push({t:'w',side:'R',x:rnd(G.R0+6,G.R1-6),y:rnd(yR+6,G.BOT-6),vx:0,vy:0});
+  updCounters();
+}
+
+/* ---- nyilak ---- */
+const TYPE_LBL={const:'állandó',inc:'egyre erősebb',dec:'egyre gyengébb'};
+let curType='const';
+// egy nyíl "erőssége" az idő függvényében (0–20 s alatt változik)
+function wAt(type,t){ const k=Math.min(1,t/20); if(type==='dec') return 1-0.85*k; if(type==='inc') return 0.15+0.85*k; return 0.6; }
+function sums(t){let L=0,R=0;arrows.forEach(a=>{const w=wAt(a.type,t); if(a.dir==='L')L+=w; else R+=w;});return {L,R};}
+function curW(a){ return (st && st.lock!=null && a.wl!=null) ? a.wl : wAt(a.type, st? st.t:0); }
+function arrowPoly(a,w1,w2){
+  const left=a.dir==='L', s=left?-1:1;
+  const xs=G.MX-s*75, xe=G.MX+s*75, xh=xe-s*16, hw=Math.max(w2*1.1,9), y=a.y;
+  return `${xs},${y-w1/2} ${xh},${y-w2/2} ${xh},${y-hw} ${xe},${y} ${xh},${y+hw} ${xh},${y+w2/2} ${xs},${y+w1/2}`;
+}
+function drawArrows(){
+  ov.innerHTML='';
+  const playing = st && st.mode==='hyp';
+  arrows.forEach((a,i)=>{
+    const g=document.createElementNS(NS,'g'); g.setAttribute('data-i',i);
+    g.style.cursor = (st && st.mode==='idle') ? 'pointer' : 'default';
+    let w1,w2;
+    if(playing){ const w=curW(a); w1=w2=3+10*w; }
+    else if(a.type==='dec'){w1=15;w2=4;} else if(a.type==='inc'){w1=4;w2=15;} else {w1=w2=8;}
+    const p=document.createElementNS(NS,'polygon');
+    p.setAttribute('points',arrowPoly(a,w1,w2)); p.setAttribute('fill','#7a2fb8'); p.setAttribute('opacity','0.85');
+    const t=document.createElementNS(NS,'text');
+    t.setAttribute('x',G.MX); t.setAttribute('y',a.y-13); t.setAttribute('text-anchor','middle');
+    t.setAttribute('font-size','13'); t.setAttribute('font-weight','600'); t.setAttribute('fill','#5b1f8c');
+    t.setAttribute('paint-order','stroke'); t.setAttribute('stroke','#fff'); t.setAttribute('stroke-width','3');
+    t.textContent=TYPE_LBL[a.type];
+    g.appendChild(p); g.appendChild(t); ov.appendChild(g);
+  });
+}
+function invalidate(){ hypDone=false; document.getElementById('runReal').disabled=true; }
+let drag=null, ghost=null;
+function svgPt(e){const r=ov.getBoundingClientRect();return {x:(e.clientX-r.left)*760/r.width,y:(e.clientY-r.top)*440/r.height};}
+ov.addEventListener('pointerdown',e=>{
+  if(st.mode!=='idle') return;
+  const g=e.target.closest ? e.target.closest('g[data-i]') : null;
+  if(g){ // meglévő nyílra kattintás: fajtaváltás
+    const a=arrows[+g.getAttribute('data-i')];
+    a.type = a.type==='const'?'inc':a.type==='inc'?'dec':'const';
+    invalidate(); drawArrows(); describeArrows(); e.preventDefault(); return;
+  }
+  drag=svgPt(e); ov.setPointerCapture(e.pointerId);
+  ghost=document.createElementNS(NS,'line');
+  ghost.setAttribute('stroke','#7a2fb8');ghost.setAttribute('stroke-width','4');ghost.setAttribute('stroke-dasharray','6 5');
+  ghost.setAttribute('x1',drag.x);ghost.setAttribute('y1',drag.y);ghost.setAttribute('x2',drag.x);ghost.setAttribute('y2',drag.y);
+  ov.appendChild(ghost);
+});
+ov.addEventListener('pointermove',e=>{if(!drag||!ghost)return;const p=svgPt(e);ghost.setAttribute('x2',p.x);ghost.setAttribute('y2',p.y);});
+ov.addEventListener('pointerup',e=>{
+  if(!drag) return; const p=svgPt(e); const s=drag; drag=null; if(ghost){ghost.remove();ghost=null;}
+  const y=Math.min(G.BOT-15,Math.max(G.TOP+60,(s.y+p.y)/2));
+  if(s.x<G.MX-8 && p.x>G.MX+8) addArrow('R',y);
+  else if(s.x>G.MX+8 && p.x<G.MX-8) addArrow('L',y);
+  else setStatus('A nyílnak át kell mennie a hártyán (a narancssárga vonalon)!');
+});
+function addArrow(dir,y){
+  if(st.mode!=='idle') return;
+  if(arrows.length>=8){setStatus('Legfeljebb 8 nyilat rajzolhatsz.');return;}
+  if(y===undefined) y=G.BOT-28-arrows.length*34;
+  arrows.push({dir,y,type:curType}); invalidate();
+  drawArrows(); describeArrows();
+}
+function describeArrows(){
+  if(!arrows.length){ setStatus('Nincs nyíl: szerinted nem lép át víz a hártyán.'); return; }
+  const d=dir=>{const xs=arrows.filter(a=>a.dir===dir); return xs.length? xs.map(a=>TYPE_LBL[a.type]).join(', ') : 'nincs';};
+  setStatus(`A nyilaid – a cukoroldat felé (←): ${d('L')}; a tiszta víz felé (→): ${d('R')}. Egy nyílra kattintva megváltoztathatod a fajtáját.`);
+}
+document.getElementById('addL').onclick=()=>addArrow('L');
+document.getElementById('addR').onclick=()=>addArrow('R');
+document.getElementById('clr').onclick=()=>{if(st.mode!=='idle')return;arrows=[];invalidate();drawArrows();describeArrows();};
+document.querySelectorAll('.tbtn').forEach(b=>b.addEventListener('click',()=>{
+  curType=b.dataset.t;
+  document.querySelectorAll('.tbtn').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+}));
+
+/* ---- hipotézis típusa ---- */
+function trendOf(dir){const a=sums(0)[dir], b=sums(20)[dir]; return b>a+1e-6?'inc':b<a-1e-6?'dec':'const';}
+function classify(){
+  const nL=arrows.filter(a=>a.dir==='L').length, nR=arrows.length-nL;
+  const s0=sums(0), s1=sums(20);
+  const base={nL,nR,tL:trendOf('L'),tR:trendOf('R')};
+  if(nL===0&&nR===0) return {...base,type:'none'};
+  if(nR===0) return {...base,type:'oneLeft'};
+  if(nL===0) return {...base,type:'oneRight'};
+  const g0=s0.L-s0.R, g1=s1.L-s1.R;
+  if(Math.abs(g0)<1e-6) return {...base,type:'equal'};
+  if(g0<0) return {...base,type:'bothRight'};
+  if(g1<g0-1e-6){ // a két irány közeledik egymáshoz
+    if(base.tL==='dec'&&base.tR==='inc') return {...base,type:'perfect'};
+    return {...base,type:'converge'};
+  }
+  if(g1>g0+1e-6) return {...base,type:'diverge'};
+  return {...base,type:'bothLeft'};
+}
+
+/* ---- futtatás ---- */
+function start(mode){
+  initState(); st.mode=mode; hypType=classify();
+  st.lock=null; st.tLock=null; arrows.forEach(a=>a.wl=null);
+  document.getElementById('fb1').innerHTML='';
+  document.getElementById('runHyp').disabled=true; document.getElementById('runReal').disabled=true;
+  setStatus(mode==='hyp'?'A TE MODELLED fut: a víz úgy lép át, ahogy a nyilaid mutatják…':'A VALÓSÁG modellje fut…');
+  ov.style.opacity = mode==='real' ? '0.25' : '1';
+}
+document.getElementById('runHyp').onclick=()=>start('hyp');
+document.getElementById('runReal').onclick=()=>start('real');
+document.getElementById('stop').onclick=()=>{ if(st.mode!=='idle') finish('Megállítottad.'); };
+document.getElementById('reset').onclick=()=>{arrows=[];hypDone=false;initState();drawArrows();ov.style.opacity='1';document.getElementById('fb1').innerHTML='';document.getElementById('runHyp').disabled=false;document.getElementById('runReal').disabled=true;setStatus('Rajzold be a nyilaidat!');};
+document.getElementById('speed').onclick=e=>{speed=speed===1?3:1;e.target.textContent='Gyorsítás: '+speed+'×';e.target.setAttribute('aria-pressed',speed===3);};
+
+function rates(){
+  if(st.mode==='hyp'){
+    let s;
+    if(st.lock!=null) s={L:st.lock,R:st.lock};
+    else {
+      s=sums(st.t);
+      const both=hypType.nL>0&&hypType.nR>0, g=s.L-s.R;
+      if(st.sign0===undefined) st.sign0=Math.sign(g);
+      // ha a nyilak szerint a két irány egyenlővé válik, onnantól egyenlő marad (dinamikus egyensúly)
+      if(both && st.sign0!==0 && Math.sign(g)!==st.sign0){
+        const v=(s.L+s.R)/2; st.lock=v; st.tLock=st.t;
+        arrows.forEach(a=>{ const sd=a.dir==='L'?s.L:s.R; a.wl=wAt(a.type,st.t)*(sd>0?v/sd:1); });
+        s={L:v,R:v};
+      }
+    }
+    return {toL:RATE*Math.min(1.6,s.L), toR:RATE*Math.min(1.6,s.R)};
+  }
+  // VALÓSÁG: mindkét oldalon számít a víz aránya és a folyadékoszlop nyomása
+  const xwL=st.WL/(st.WL+st.S), xwR=1;
+  const dh=lvlUnits('L')-lvlUnits('R');
+  return {toL:RATE*xwR*(1-PRESS*dh), toR:RATE*xwL*(1+PRESS*dh)};
+}
+
+function poisson(l){ // kis λ-ra elég
+  let k=0,p=Math.exp(-l),s=p,u=Math.random(); while(u>s&&k<20){k++;p*=l/k;s+=p;} return k;
+}
+function cross(from){
+  const to=from==='L'?'R':'L';
+  let best=null,bd=1e9;
+  for(let i=0;i<20;i++){
+    const p=st.parts[(Math.random()*st.parts.length)|0];
+    if(p.t!=='w'||p.side!==from||p.anim) continue;
+    const d=Math.abs(p.x-G.MX); if(d<bd){bd=d;best=p;}
+  }
+  if(!best) return false;
+  if(from==='L'){st.WL--;st.WR++;st.cR++;} else {st.WR--;st.WL++;st.cL++;}
+  best.side=to;
+  const yMax=G.BOT-6, yMin=Math.max(lvlY('L'),lvlY('R'))+8;
+  const ty=Math.min(yMax,Math.max(yMin,best.y));
+  best.anim={t:0,x0:best.x,y0:best.y,x1:to==='R'?rnd(G.R0+8,G.R0+50):rnd(G.L1-50,G.L1-8),y1:ty};
+  st.flash.push({y:ty,dir:to,t:0});
+  st.hist.push({t:st.t,dir:to});
+  return true;
+}
+
+function step(dt){
+  if(st.mode==='idle'||st.ended) return;
+  st.t+=dt;
+  const r=rates();
+  let nl=poisson(r.toL*dt), nr=poisson(r.toR*dt);
+  for(let i=0;i<nl;i++) cross('R');
+  for(let i=0;i<nr;i++) cross('L');
+  st.hist=st.hist.filter(h=>st.t-h.t<5);
+  const uL=lvlUnits('L'), uR=lvlUnits('R');
+  if(uL>415||uR>415){ finish('A folyadék kifolyna a csőből! A szint soha nem állna meg.'); return; }
+  if(st.WL<20||st.WR<20){ finish('Az egyik oldal szinte kiürülne!'); return; }
+  if(st.mode==='hyp'){
+    if(st.lock!=null){
+      setStatus('A TE MODELLED: a két irány egyenlővé vált – a szint megállt, de a víz mindkét irányba tovább lép át.');
+      if(st.t-st.tLock>8){ finish('A két irány kiegyenlítődött, a szint megállt.'); return; }
+    }
+    if(st.t>40){ finish('Letelt az idő.'); return; }
+  }
+  if(st.mode==='real'){
+    const dh=uL-uR, xwL=st.WL/(st.WL+st.S);
+    const eq=Math.abs(xwL*(1+PRESS*dh)-(1-PRESS*dh))<0.03;
+    if(eq){ st.eqTimer+=dt; setStatus('Dinamikus egyensúly: a víz most mindkét irányba nagyjából ugyanannyiszor lép át. A szint nem változik, de a mozgás nem állt le!'); }
+    if(st.eqTimer>8||st.t>70){ finish('Beállt a dinamikus egyensúly.'); return; }
+  }
+}
+
+function finish(msg){
+  const mode=st.mode; st.ended=true; st.mode='idle';
+  document.getElementById('runHyp').disabled=false;
+  drawArrows();
+  if(mode==='hyp'){ hypDone=true; document.getElementById('runReal').disabled=false; setStatus(msg+' Most nézd meg, mit mutat a valóság!'); hypFeedback(); }
+  else if(mode==='real'){ document.getElementById('runReal').disabled=false; setStatus(msg); realFeedback(); ov.style.opacity='1'; }
+}
+
+function hypText(h){
+  switch(h.type){
+    case 'none': return 'Szerinted a víz nem lép át a hártyán. Ha így lenne, a két oldal örökre változatlan maradna. A celofánzacskós kísérletben akkor sem duzzadna meg a zacskó.';
+    case 'oneLeft': return h.tL==='dec'
+      ? 'Szerinted a víz csak a cukoroldat felé lép át, és egyre gyengébben. Ha így lenne, a szint emelkedése lelassulna, a víz átlépése pedig szinte leállna. A vízmolekulák mozgása azonban soha nem áll le.'
+      : 'Szerinted a víz csak egy irányba, a cukoroldat felé lép át. Ha így lenne, a cukoroldat szintje megállás nélkül emelkedne, amíg ki nem folyna a csőből.';
+    case 'oneRight': return 'Szerinted a víz a tiszta víz felé lép át. Ha így lenne, a cukoroldat egyre töményebb lenne, a tiszta víz szintje pedig emelkedne. Egy vízbe tett mazsola ekkor még jobban összeaszalódna!';
+    case 'bothLeft': return 'Szerinted a víz mindkét irányba átlép, a cukoroldat felé többször, és a két irány erőssége nem változik. Ha így lenne, a cukoroldat szintje soha nem állna meg.';
+    case 'diverge': return 'Szerinted eleinte a cukoroldat felé lép át több víz, és ez a különbség egyre nő. Ha így lenne, a szint egyre gyorsabban emelkedne, és kifolyna a csőből.';
+    case 'converge': return 'Szerinted eleinte a cukoroldat felé lép át több víz, de a két irány közeledik egymáshoz. Ha így lenne, a szint egyre lassabban emelkedne, és megállna, amikor a két irány egyenlő lesz.';
+    case 'perfect': return 'Szerinted eleinte a cukoroldat felé lép át több víz, de ez egyre gyengül, a tiszta víz felé irányuló pedig egyre erősödik. Ha így lenne, a szint egyre lassabban emelkedne, és megállna, amikor a két irány egyenlő lesz.';
+    case 'bothRight': return 'Szerinted a víz mindkét irányba átlép, de a tiszta víz felé többször. Ha így lenne, a cukoroldat egyre töményebb lenne, és a tiszta víz szintje emelkedne.';
+    case 'equal': return 'Szerinted a víz mindkét irányba ugyanannyiszor lép át. Ha így lenne, a szintek egyáltalán nem változnának.';
+  }
+}
+function hypFeedback(){
+  document.getElementById('fb1').innerHTML=`<div class="feedback hypo"><h3>Ha a nyilaid igazak lennének…</h3><p>${hypText(hypType)}</p></div>`;
+}
+function realFeedback(){
+  const ty=hypType.type;
+  const tip='<p><b>Tipp:</b> a nyilak fajtáját is beállíthatod: <i>állandó</i>, <i>egyre erősebb</i> vagy <i>egyre gyengébb</i> (a gombokkal, vagy egy már berajzolt nyílra kattintva). Próbáld meg úgy, hogy a te modelled is ugyanúgy viselkedjen, mint a valóság!</p>';
+  const base='<p>A valóságban a vízmolekulák <b>mindkét irányba</b> átlépnek: nézd a két számlálót! Eleinte a cukoroldat felé lép át több, mert ott kisebb a víz aránya. A cukormolekulák mintegy „elfoglalják a helyet”.</p><p>Figyeld meg az „utolsó 5 mp” sávokat is. A cukoroldat felé irányuló átlépés <b>egyre gyengül</b>, mert a tiszta víz oldalán süllyedő folyadékoszlop egyre kisebb nyomással „tolja át” a vizet. A tiszta víz felé irányuló <b>egyre erősödik</b>, mert a cukoroldat emelkedő oszlopa egyre több vizet „présel vissza”, és közben a cukoroldat hígul is. Amikor a két irány egyenlő lesz, a szint megáll: ez a <b>dinamikus egyensúly</b>.</p>';
+  const map={
+    none:['bad','A te modelledben semmi sem mozdult.','A vízmolekulák folyamatosan mozognak, és átlépnek a hártyán, az egyensúly beállta után is.'],
+    oneLeft:['ok','Az irány jó!','Az eredő vízáramlás valóban a cukoroldat felé mutat. A víz azonban nem csak egy irányba lép át, és éppen ezért áll meg végül a szint.'+tip],
+    oneRight:['bad','Fordítva történik.','Az eredő áramlás a cukoroldat felé mutat. Tipp: a „nagyobb koncentrációból a kisebb felé” szabály a <i>vízre</i> igaz. A tiszta vízben nagyobb a víz aránya, ezért a víz onnan megy a cukoroldat felé.'],
+    bothLeft:['ok','Nagyon közel jártál!','Jól gondoltad, hogy mindkét irányba lép át víz, és a cukoroldat felé több. A valóságban azonban a két irány erőssége közben változik, és ezért áll meg végül a szint.'+tip],
+    diverge:['bad','Az irány jó, de a különbség nem nő, hanem csökken.','A két irány erőssége közeledik egymáshoz, ezért a szint emelkedése lelassul, majd megáll.'+tip],
+    converge:['ok','Helyes!','Eltaláltad a lényeget: eleinte a cukoroldat felé lép át több víz, a két irány aztán közeledik egymáshoz, és ezért áll meg a szint. A valóságban egyébként mindkét irány változik: a cukoroldat felé irányuló gyengül, a tiszta víz felé irányuló erősödik.'],
+    perfect:['ok','Hibátlan!','Pontosan ez történik. Mindkét irányba lép át víz, eleinte a cukoroldat felé több. Ez az irány egyre gyengül, a másik egyre erősödik, amíg egyenlővé nem válnak.'],
+    bothRight:['bad','Jó, hogy mindkét irányt berajzoltad, de az eredő iránya fordított.','A cukoroldat felé lép át több víz, nem a tiszta víz felé.'],
+    equal:['bad','Ez csak a folyamat végén igaz.','Eleinte a cukoroldat felé több víz lép át. Csak a dinamikus egyensúlyban lesz a két irány egyforma, és akkor sem áll meg a mozgás.'+tip]
+  };
+  const [cls,h,t]=map[ty];
+  document.getElementById('fb1').innerHTML=`<div class="feedback hypo"><h3>A te modelled</h3><p>${hypText(hypType)}</p></div>
+  <div class="feedback ${cls}"><h3>${h}</h3><p>${t}</p>${base}</div>
+  <div class="think"><b>Gondold végig:</b> Mi történne, ha a bal oldalon kétszer annyi cukor lenne? Magasabbra vagy alacsonyabbra emelkedne a szint? Miért?</div>`;
+}
+
+function setStatus(s){document.getElementById('status').textContent=s;}
+function updCounters(){
+  document.getElementById('cL').textContent=st.cL; document.getElementById('cR').textContent=st.cR;
+  const hl=st.hist.filter(h=>h.dir==='L').length, hr=st.hist.filter(h=>h.dir==='R').length;
+  document.getElementById('rL').textContent='az utolsó 5 mp-ben: '+hl;
+  document.getElementById('rR').textContent='az utolsó 5 mp-ben: '+hr;
+  document.getElementById('bL').style.width=Math.min(100,hl*2)+'%';
+  document.getElementById('bR').style.width=Math.min(100,hr*2)+'%';
+}
+
+/* ---- rajzolás ---- */
+function draw(){
+  ctx.clearRect(0,0,760,440);
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,760,440);
+  const yL=lvlY('L'), yR=lvlY('R');
+  // folyadék
+  ctx.fillStyle='#d6e6fb'; ctx.fillRect(G.L0,yL,G.MX-G.L0,G.BOT-yL);
+  ctx.fillStyle='#e3effd'; ctx.fillRect(G.MX,yR,G.R1-G.MX,G.BOT-yR);
+  // szintvonalak
+  ctx.strokeStyle='#2f6fd6';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(G.L0,yL);ctx.lineTo(G.MX,yL);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(G.MX,yR);ctx.lineTo(G.R1,yR);ctx.stroke();
+  // kiindulási szint szaggatottan
+  const y0=G.BOT-252*G.K; ctx.setLineDash([5,5]);ctx.strokeStyle='#9aa3b2';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(G.L0-30,y0);ctx.lineTo(G.R1+30,y0);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#5a6273';ctx.font='13px system-ui';ctx.fillText('kiinduló',G.R1+4,y0-4);ctx.fillText('szint',G.R1+4,y0+12);
+  // edény
+  ctx.strokeStyle='#5d6675';ctx.lineWidth=4;
+  ctx.beginPath();ctx.moveTo(G.L0,G.TOP);ctx.lineTo(G.L0,G.BOT);ctx.lineTo(G.R1,G.BOT);ctx.lineTo(G.R1,G.TOP);ctx.stroke();
+  // részecskék
+  st.parts.forEach(p=>{
+    if(p.t==='s'){ctx.fillStyle='#f2c230';ctx.strokeStyle='#6b4e00';ctx.lineWidth=2;ctx.beginPath();ctx.arc(p.x,p.y,7,0,7);ctx.fill();ctx.stroke();}
+  });
+  st.parts.forEach(p=>{
+    if(p.t==='w'){ctx.fillStyle=p.anim?'#0b3a8c':'#2f6fd6';ctx.beginPath();ctx.arc(p.x,p.y,p.anim?4.5:3.2,0,7);ctx.fill();}
+  });
+  // hártya
+  ctx.strokeStyle='#e07a1f';ctx.lineWidth=5;ctx.setLineDash([10,4]);
+  ctx.beginPath();ctx.moveTo(G.MX,G.TOP+20);ctx.lineTo(G.MX,G.BOT);ctx.stroke();ctx.setLineDash([]);
+  // villanó átlépés-nyilacskák
+  st.flash.forEach(f=>{
+    const a=1-f.t/0.7; if(a<=0) return;
+    ctx.globalAlpha=a; ctx.fillStyle='#0b3a8c';
+    const d=f.dir==='R'?1:-1; ctx.beginPath();ctx.moveTo(G.MX+d*16,f.y);ctx.lineTo(G.MX-d*4,f.y-7);ctx.lineTo(G.MX-d*4,f.y+7);ctx.closePath();ctx.fill();
+    ctx.globalAlpha=1;
+  });
+  // feliratok
+  ctx.fillStyle='#1d2330';ctx.font='bold 16px system-ui';
+  ctx.fillText('cukoroldat',G.L0+10,G.TOP+10);ctx.fillText('tiszta víz',G.R1-90,G.TOP+10);
+  ctx.font='13px system-ui';ctx.fillStyle='#b25a10';ctx.textAlign='center';ctx.fillText('féligáteresztő',G.MX,G.TOP-14);ctx.fillText('hártya',G.MX,G.TOP+2);ctx.textAlign='left';
+  ctx.font='bold 14px system-ui';
+  if(st.mode==='hyp'){ctx.fillStyle='#7a2fb8';ctx.fillText('A TE MODELLED',G.MX-55,G.BOT+16);}
+  if(st.mode==='real'){ctx.fillStyle='#1f5fbf';ctx.fillText('VALÓSÁG (modell)',G.MX-62,G.BOT+16);}
+}
+
+function move(dt){
+  const yL=lvlY('L'), yR=lvlY('R');
+  st.parts.forEach(p=>{
+    if(p.anim){
+      p.anim.t+=dt/0.5; const k=Math.min(1,p.anim.t);
+      p.x=p.anim.x0+(p.anim.x1-p.anim.x0)*k; p.y=p.anim.y0+(p.anim.y1-p.anim.y0)*k;
+      if(k>=1) p.anim=null; return;
+    }
+    const sp=p.t==='w'?90:60;
+    p.vx+=rnd(-1,1)*sp*0.6; p.vy+=rnd(-1,1)*sp*0.6;
+    p.vx*=0.85; p.vy*=0.85;
+    p.x+=p.vx*dt; p.y+=p.vy*dt;
+    const r=p.t==='w'?4:9;
+    const x0=p.side==='L'?G.L0+r:G.R0+r-10, x1=p.side==='L'?G.L1-r+10:G.R1-r;
+    const yt=(p.side==='L'?yL:yR)+r;
+    if(p.x<x0){p.x=x0;p.vx=Math.abs(p.vx);} if(p.x>x1){p.x=x1;p.vx=-Math.abs(p.vx);}
+    if(p.x>G.MX-r && p.side==='L'){p.x=G.MX-r;p.vx=-Math.abs(p.vx);}
+    if(p.x<G.MX+r && p.side==='R'){p.x=G.MX+r;p.vx=Math.abs(p.vx);}
+    if(p.y<yt){p.y=yt;p.vy=Math.abs(p.vy);} if(p.y>G.BOT-r){p.y=G.BOT-r;p.vy=-Math.abs(p.vy);}
+  });
+  st.flash.forEach(f=>f.t+=dt); st.flash=st.flash.filter(f=>f.t<0.7);
+}
+
+let last=performance.now();
+function loop(now){
+  const real=Math.min(0.05,(now-last)/1000); last=now;
+  const dt=real*speed;
+  step(dt); move(real);
+  if(st.mode==='hyp') drawArrows();
+  draw(); updCounters();
+  requestAnimationFrame(loop);
+}
+initState(); drawArrows(); describeArrows(); setStatus('Rajzold be a nyilaidat!');
+requestAnimationFrame(loop);
+
+/* =========================================================
+   2. RÉSZ – hétköznapi helyzetek (sejtszint)
+   ========================================================= */
+const SCEN=[
+  {id:'mazsola',btn:'Mazsola vízben',title:'Mazsola egy pohár vízben',
+   desc:'A mazsola egy aszalt szőlőszem. Sejtjeiben nagyon sok a cukor. Kívül tiszta víz van. A rajzon a mazsola egyetlen sejtje látható.',
+   wall:true,inS:14,outS:0,real:'in',
+   cons:{in:'A sejtek vizet vennének fel, és a mazsola megduzzadna.',out:'A sejtek vizet veszítenének, így a mazsola a vízben még jobban összeaszalódna, mintha tovább szárítanák.',none:'A mazsola akárhány órát áztatod, ugyanolyan ráncos maradna.'},
+   realTxt:'Pár óra áztatás után a mazsola megduzzad és kisimul. A sejtnedvben sok a cukor, kívül tiszta víz van, ezért a víz eredő áramlása befelé mutat. A sejtfal megakadályozza, hogy a sejt kipukkadjon.'},
+  {id:'uborka',btn:'Megsózott uborka',title:'Megsózott uborkaszelet',
+   desc:'Az uborkaszeletre sót szórtunk. A felszínen tömény sóoldat keletkezik, a sejtekben híg sejtnedv van.',
+   wall:true,inS:3,outS:16,real:'out',
+   cons:{in:'A sejtek vizet vennének fel a sós lé felől: a szelet ropogósabb lenne, és a tányér száraz maradna.',out:'A sejtekből víz lépne ki: a tányéron lé gyűlne össze, a szelet megpuhulna.',none:'Semmi sem változna, a tányéron nem gyűlne össze lé.'},
+   realTxt:'Fél óra múlva lé gyűlik össze a tányéron, a szelet megpuhul. Kívül nagyobb az oldottanyag-koncentráció, ezért a víz eredő áramlása kifelé mutat. A sejthártya elválik a sejtfaltól: ez a plazmolízis.'},
+  {id:'vvt_viz',btn:'Vörösvértest desztillált vízben',title:'Vörösvértest desztillált vízben',
+   desc:'A vörösvértestben sók és fehérjék (például hemoglobin) vannak oldva. Kívül desztillált víz van. A vörösvértestnek nincs sejtfala.',
+   wall:false,inS:8,outS:0,real:'in',
+   cons:{in:'A vörösvértest vizet venne fel és megduzzadna. Sejtfal nélkül végül kipukkadna (hemolízis).',out:'A vörösvértest vizet veszítene, és ráncossá zsugorodna.',none:'A vörösvértest változatlan maradna. Akkor viszont a kórházban sima desztillált vizet is adhatnának infúzióban.'},
+   realTxt:'A vörösvértest megduzzad és kipukkad: ez a hemolízis. Ezért nem adnak soha desztillált vizet a vérbe. Az infúzió fiziológiás (0,9%-os) sóoldat, amelynek a koncentrációja megegyezik a vérével.'},
+  {id:'vvt_fiz',btn:'Vörösvértest 0,9%-os sóoldatban',title:'Vörösvértest fiziológiás (0,9%-os) sóoldatban',
+   desc:'A sóoldat oldottanyag-koncentrációja ugyanakkora, mint a vörösvértest belsejéé.',
+   wall:false,inS:8,outS:8,real:'none',
+   cons:{in:'A sejt megduzzadna, és végül kipukkadna. Ilyen infúzió veszélyes lenne.',out:'A sejt zsugorodna. Ilyen infúzió is veszélyes lenne.',none:'A sejt mérete nem változna.'},
+   realTxt:'A sejt mérete nem változik. A víz közben mégis mozog: mindkét irányba ugyanannyi vízmolekula lép át (dinamikus egyensúly). Ezért ez a biztonságos infúzió.'},
+  {id:'hagyma',btn:'Hagymasejt 10%-os KCl-oldatban',title:'Vöröshagyma-bőrsejt 10%-os KCl-oldatban',
+   desc:'A vöröshagyma bőrszövetéből készített nyúzatra tömény kálium-klorid-oldatot cseppentünk, és mikroszkóppal figyeljük. A K⁺- és Cl⁻-ionok kicsik, mégsem jutnak át szabadon a sejthártyán.',
+   wall:true,inS:4,outS:18,real:'out',
+   cons:{in:'A sejt vizet venne fel, a sejthártya a sejtfalhoz préselődne. A mikroszkópban feszes sejtet látnál.',out:'A sejthártya és a sejtplazma összezsugorodna, és elválna a sejtfaltól. A sejtfal a helyén maradna.',none:'A mikroszkópban ugyanazt látnád, mint vízben.'},
+   realTxt:'A mikroszkópban plazmolízist látunk: a sejtplazma összezsugorodik, és elválik a sejtfaltól. A sejtfal és a sejthártya közé beáramlik a KCl-oldat, mert a sejtfal teljesen áteresztő. Csak a sejthártya féligáteresztő.'}
+];
+let sc=SCEN[0], cArrows=[], cHypDone=false, cAnim=null;
+const svg=document.getElementById('cellSvg');
+const scenBtns=document.getElementById('scenBtns');
+SCEN.forEach(s=>{
+  const b=document.createElement('button'); b.textContent=s.btn; b.setAttribute('aria-pressed',s===sc?'true':'false');
+  b.onclick=()=>{sc=s;[...scenBtns.children].forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));cReset();};
+  scenBtns.appendChild(b);
+});
+const C={cx:200,cy:150,rx:95,ry:70,wallRx:112,wallRy:86};
+let dotsIn=[],dotsOut=[],wDots=[];
+function seedDots(){
+  dotsIn=[];dotsOut=[];wDots=[];
+  for(let i=0;i<sc.inS;i++){const a=Math.random()*6.283,r=Math.sqrt(Math.random())*0.75;dotsIn.push({a,r});}
+  let n=0; while(dotsOut.length<sc.outS && n<999){n++;const x=rnd(12,388),y=rnd(12,288);const e=((x-C.cx)/(C.wallRx+14))**2+((y-C.cy)/(C.wallRy+14))**2; if(e>1) dotsOut.push({x,y});}
+  for(let i=0;i<40;i++){const a=Math.random()*6.283,r=Math.sqrt(Math.random())*0.85;wDots.push({inside:true,a,r});}
+  n=0; let k=0; while(k<45&&n<999){n++;const x=rnd(10,390),y=rnd(10,290);const e=((x-C.cx)/(C.wallRx+8))**2+((y-C.cy)/(C.wallRy+8))**2; if(e>1){wDots.push({inside:false,x,y});k++;}}
+}
+function cellDraw(scale=1,state={}){
+  const rx=C.rx*scale, ry=C.ry*scale;
+  let h='<defs><marker id="cah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7a2fb8"/></marker></defs>';
+  h+=`<rect x="0" y="0" width="400" height="300" fill="${sc.outS>sc.inS?'#fdf3d6':'#eef5fe'}"/>`;
+  h+=`<text x="10" y="20" font-size="13" fill="#5a6273">kívül: ${sc.outS===0?'tiszta víz':sc.outS>sc.inS?'tömény oldat':'ugyanolyan töménységű oldat'}</text>`;
+  if(sc.wall){
+    h+=`<ellipse cx="${C.cx}" cy="${C.cy}" rx="${C.wallRx}" ry="${C.wallRy}" fill="${sc.outS>sc.inS?'#fdf3d6':'#eef5fe'}" stroke="#3c9a52" stroke-width="7" stroke-dasharray="14 4"/>`;
+    h+=`<text x="${C.cx+C.wallRx-10}" y="${C.cy-C.wallRy-6}" font-size="12" fill="#2d7a40">sejtfal</text>`;
+  }
+  if(state.burst){
+    h+=`<path d="M${C.cx-rx},${C.cy} q20,-60 60,-${ry} M${C.cx+rx},${C.cy} q-15,50 -50,${ry} M${C.cx-20},${C.cy+ry} q-40,-5 -60,-30" stroke="#e07a1f" stroke-width="4" fill="none" stroke-dasharray="8 6"/>`;
+    h+=`<text x="${C.cx-40}" y="${C.cy+5}" font-size="22" font-weight="700" fill="#b3261e">PUKK!</text>`;
+  } else {
+    h+=`<ellipse cx="${C.cx}" cy="${C.cy}" rx="${rx}" ry="${ry}" fill="#f4ecfb" stroke="#e07a1f" stroke-width="4"/>`;
+    h+=`<text x="${C.cx-rx+6}" y="${C.cy+ry-8}" font-size="12" fill="#b25a10">sejthártya</text>`;
+  }
+  wDots.forEach(d=>{
+    if(d.inside){ if(state.burst) return; const x=C.cx+Math.cos(d.a)*d.r*rx, y=C.cy+Math.sin(d.a)*d.r*ry; h+=`<circle cx="${x}" cy="${y}" r="2.6" fill="#2f6fd6"/>`; }
+    else h+=`<circle cx="${d.x}" cy="${d.y}" r="2.6" fill="#2f6fd6"/>`;
+  });
+  dotsIn.forEach(d=>{const sp=state.burst?1.6:1;const x=C.cx+Math.cos(d.a)*d.r*rx*sp, y=C.cy+Math.sin(d.a)*d.r*ry*sp; h+=`<circle cx="${x}" cy="${y}" r="6" fill="#f2c230" stroke="#6b4e00" stroke-width="1.5"/>`;});
+  dotsOut.forEach(d=>{h+=`<circle cx="${d.x}" cy="${d.y}" r="6" fill="#f2c230" stroke="#6b4e00" stroke-width="1.5"/>`;});
+  (state.moving||[]).forEach(m=>{h+=`<circle cx="${m.x}" cy="${m.y}" r="4" fill="#0b3a8c"/>`;});
+  const ao=state.arrowOpacity??0.9;
+  cArrows.forEach((a,i)=>{
+    const ang=a.ang, r1=0.45, r2=1.55;
+    const p=(r)=>[C.cx+Math.cos(ang)*C.rx*r, C.cy+Math.sin(ang)*C.ry*r];
+    const [x1,y1]=a.dir==='in'?p(r2):p(r1), [x2,y2]=a.dir==='in'?p(r1):p(r2);
+    h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#7a2fb8" stroke-width="5" stroke-linecap="round" marker-end="url(#cah)" opacity="${ao}"/>`;
+  });
+  if(state.label) h+=`<text x="200" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="${state.labelColor}">${state.label}</text>`;
+  svg.innerHTML=h;
+}
+function cPt(e){const r=svg.getBoundingClientRect();return {x:(e.clientX-r.left)*400/r.width,y:(e.clientY-r.top)*300/r.height};}
+function inside(p){return ((p.x-C.cx)/C.rx)**2+((p.y-C.cy)/C.ry)**2<1;}
+let cd=null;
+svg.addEventListener('pointerdown',e=>{if(cAnim)return;cd=cPt(e);svg.setPointerCapture(e.pointerId);});
+svg.addEventListener('pointerup',e=>{
+  if(!cd) return; const p=cPt(e), s=cd; cd=null;
+  const si=inside(s), pi=inside(p);
+  if(si===pi){ msg2('<div class="feedback"><p>A nyílnak át kell mennie a sejthártyán (a narancssárga vonalon)!</p></div>'); return; }
+  const mid={x:(s.x+p.x)/2,y:(s.y+p.y)/2};
+  cAdd(si?'out':'in',Math.atan2((mid.y-C.cy)/C.ry,(mid.x-C.cx)/C.rx));
+});
+function cAdd(dir,ang){
+  if(cAnim) return;
+  if(cArrows.length>=8){msg2('<div class="feedback"><p>Legfeljebb 8 nyilat rajzolhatsz.</p></div>');return;}
+  if(ang===undefined) ang=-2.6+cArrows.length*0.75;
+  cArrows.push({dir,ang}); cHypDone=false; document.getElementById('cReal').disabled=true;
+  const ni=cArrows.filter(a=>a.dir==='in').length, no=cArrows.length-ni;
+  msg2(`<p class="hint">A nyilaid: ${ni} db befelé, ${no} db kifelé.</p>`);
+  cellDraw();
+}
+document.getElementById('cIn').onclick=()=>cAdd('in');
+document.getElementById('cOut').onclick=()=>cAdd('out');
+document.getElementById('cClr').onclick=()=>{if(cAnim)return;cArrows=[];cHypDone=false;document.getElementById('cReal').disabled=true;msg2('');cellDraw();};
+function msg2(h){document.getElementById('fb2').innerHTML=h;}
+function cNet(){const ni=cArrows.filter(a=>a.dir==='in').length,no=cArrows.length-ni;return {ni,no,net:ni>no?'in':no>ni?'out':'none'};}
+
+function animateCell(outcome,ratio,label,color,done){
+  // outcome: 'in'|'out'|'none'; ratio: [befelé, kifelé] átlépési arány
+  const T=4.2; let t=0, lastT=performance.now(); const moving=[];
+  let target=1;
+  if(outcome==='in') target=sc.wall?(C.wallRx-6)/C.rx:1.45;
+  if(outcome==='out') target=sc.wall?0.6:0.72;
+  let spawn=0;
+  cAnim=true;
+  function fr(now){
+    const dt=Math.min(0.05,(now-lastT)/1000); lastT=now; t+=dt;
+    const k=Math.min(1,t/(T*0.8)); const ease=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    const scale=1+(target-1)*ease;
+    const burst=!sc.wall && outcome==='in' && k>=1;
+    // mozgó vízmolekulák
+    spawn+=dt*6;
+    while(spawn>1 && !burst){spawn--;
+      const tot=ratio[0]+ratio[1]; if(tot===0) break;
+      const dir=Math.random()<ratio[0]/tot?'in':'out'; const ang=Math.random()*6.283;
+      moving.push({dir,ang,t:0});
+    }
+    const pts=[];
+    moving.forEach(m=>{m.t+=dt/1.1; const r=m.dir==='in'?1.5-1.0*m.t:0.5+1.0*m.t; pts.push({x:C.cx+Math.cos(m.ang)*C.rx*scale*r, y:C.cy+Math.sin(m.ang)*C.ry*scale*r});});
+    for(let i=moving.length-1;i>=0;i--) if(moving[i].t>=1) moving.splice(i,1);
+    cellDraw(scale,{moving:pts,burst,label,labelColor:color,arrowOpacity:0.25});
+    if(t<T) requestAnimationFrame(fr); else {cAnim=null; done&&done(scale,burst);}
+  }
+  requestAnimationFrame(fr);
+}
+document.getElementById('cHyp').onclick=()=>{
+  if(cAnim) return;
+  const {ni,no,net}=cNet();
+  const ratio = (ni+no)===0 ? [0,0] : [ni,no];
+  msg2('');
+  animateCell(net,ratio,'A TE MODELLED','#7a2fb8',()=>{
+    cHypDone=true; document.getElementById('cReal').disabled=false;
+    let extra='';
+    if(ni+no===0) extra=' (Nem rajzoltál nyilat, ezért a modelledben egyetlen vízmolekula sem lépett át.)';
+    else if(ni===0||no===0) extra=' (A modelledben a víz csak egy irányba lépett át.)';
+    msg2(`<div class="feedback hypo"><h3>Ha a nyilaid igazak lennének…</h3><p>${sc.cons[net]}${extra}</p></div>`);
+  });
+};
+document.getElementById('cReal').onclick=()=>{
+  if(cAnim) return;
+  const hyp=document.getElementById('fb2').innerHTML;
+  const ratio = sc.real==='in'?[3,1]:sc.real==='out'?[1,3]:[2,2];
+  animateCell(sc.real,ratio,'VALÓSÁG','#1f5fbf',()=>{
+    const {ni,no,net}=cNet();
+    const right = net===sc.real;
+    const oneWay = (ni+no)>0 && (ni===0||no===0);
+    let head = right ? 'Az eredő irány stimmel!' : 'A valóság mást mutat.';
+    let note='';
+    if(ni+no===0) note='<p>Figyeld meg: a valóságban a vízmolekulák mindig mozognak, és mindkét irányba átlépnek a sejthártyán, akkor is, ha a sejt mérete nem változik.</p>';
+    else if(oneWay) note='<p>Figyeld meg a kis kék pontokat: a víz <b>mindkét irányba</b> átlép. A sejt mérete attól függ, melyik irányba lép át több (eredő áramlás).</p>';
+    msg2(hyp+`<div class="feedback ${right?'ok':'bad'}"><h3>${head}</h3><p>${sc.realTxt}</p>${note}</div>`);
+  });
+};
+function cReset(){cArrows=[];cHypDone=false;cAnim=null;document.getElementById('cReal').disabled=true;
+  document.getElementById('scTitle').textContent=sc.title; document.getElementById('scDesc').textContent=sc.desc;
+  document.getElementById('wallLeg').style.display=sc.wall?'':'none';
+  seedDots(); msg2(''); cellDraw();}
+document.getElementById('cReset').onclick=cReset;
+cReset();
+})();
+</script>
+</body>
+</html>
