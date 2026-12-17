@@ -14,7 +14,7 @@
 
 // A Google Apps Script webalkalmazás címe (Telepítés → Webalkalmazás URL, .../exec a vége).
 // Ha üres, minden csak ezen a gépen (a böngészőben) mentődik, és nem kerül a táblázatba.
-const FV_SCRIPT_URL = "";
+const FV_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzQrDgRHa6ziuT6kJGmKyxKYEr2p90V87iFLZ0zZa7OtPNomHhI_LtmBidEq-mP7fLX/exec";
 
 // Jegy: minden (készség, szint) pár legjobb eredménye számít: 80%-tól 1 egész, 60%-tól fél "csillag".
 // A csillagok aránya adja a jegyet – ugyanazok a határok, mint a többi gyakorlón.
