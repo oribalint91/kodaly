@@ -274,6 +274,23 @@ function setupDarkMode() {
 // =====================================================================
 const TARTALOM = [
     {
+        title: "🎯 Felvételi",
+        indexCim: "🎯 Felvételi gyakorló (8. évfolyam)",
+        folder: "felveteli",
+        indexSorrend: 0,
+        categories: [
+            {
+                name: "Gyakorlók szintekkel, jegyért",
+                items: [
+                    { title: "Magyar – szövegértés, utasítások", file: "magyar_gyakorlo.html", active: true,
+                      leiras: "Magyar felvételi gyakorló: utasítások megértése, a lényeg kiemelése, ismeretlen szavak, szövegértés – 3 szinten, figurával" },
+                    { title: "Matek – szövegből egyenlet", file: "matek_gyakorlo.html", active: true,
+                      leiras: "Matek felvételi gyakorló: mit kérdez a feladat, szövegből kifejezés, átalakítások, egyenletrendezés, szöveges feladatok – 3 szinten, figurával" }
+                ]
+            }
+        ]
+    },
+    {
         title: "💻 Digitális kultúra",
         indexCim: "💻 Infós tartalmak",
         folder: "info",
