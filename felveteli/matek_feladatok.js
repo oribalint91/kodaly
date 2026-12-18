@@ -7,7 +7,7 @@
 const V = (kerdes, opciok, magyarazat = "", extra = {}) => ({ tipus: "valaszt", kerdes, opciok, helyes: 0, magyarazat, ...extra });
 const T = (kerdes, opciok, helyes, magyarazat = "", extra = {}) => ({ tipus: "tobb", kerdes, opciok, helyes, magyarazat, ...extra });
 const L = (kerdes, szoveg, resek, magyarazat = "", extra = {}) => ({ tipus: "lyukas", kerdes, szoveg, resek: resek.map(r => ({ opciok: egyedi(r), helyes: 0 })), magyarazat, ...extra });
-const N = (kerdes, mezok, magyarazat = "", extra = {}) => ({ tipus: "szam", kerdes, mezok: mezok.map(([cimke, helyes, egyseg]) => ({ cimke, helyes, egyseg })), magyarazat, ...extra });
+const N = (kerdes, mezok, magyarazat = "", extra = {}) => ({ tipus: "szam", kerdes, mezok: mezok.map(([cimke, helyes, egyseg, extra]) => ({ cimke, helyes, egyseg, ...extra })), magyarazat, ...extra });
 const M = (kerdes, bal, jobb, megoldas, optimalis, magyarazat = "", extra = {}) => ({ tipus: "merleg", kerdes, bal, jobb, megoldas, optimalis, magyarazat, ...extra });
 
 // azonos szövegű opciók kiszűrése (az első, helyes opció mindig megmarad)

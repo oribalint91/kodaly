@@ -175,3 +175,35 @@ html.dark-mode .hiba-uzenet { color: #ff8a80; }
 .fig-aura { animation: villog 3s infinite; }
 @media (prefers-reduced-motion: reduce) { .figura-svg * { animation: none !important; } }
 .bolt-elem, .bolt-info, .opciok label, .lyukas, .visszajelzes { text-align: left; }
+
+/* ---------- 2. kör: csoportok, villámkör, új feladattípusok ---------- */
+.csoport-sor td { background: var(--intro-bg); font-weight: bold; text-align: left !important; letter-spacing: .5px; }
+.szint-cella .ertek { display: block; font-size: .7em; color: var(--border-dark); }
+.villam-doboz { border-left: 5px solid #f1c40f; background: rgba(241, 196, 15, .12); padding: 10px 14px; border-radius: 6px; margin: 12px 0; }
+.villam-ido { height: 12px; background: var(--border-light); border-radius: 6px; overflow: hidden; margin: 12px 0; }
+#villam-sav { height: 100%; width: 100%; background: linear-gradient(90deg, #e74c3c, #f1c40f, #2ecc71); transition: width .25s linear; }
+.villam-allas { display: flex; gap: 24px; justify-content: center; font-size: 1.2em; }
+.villam-feladat { text-align: center; margin: 20px 0; min-height: 140px; }
+.villam-kerdes { font-size: 1.6em; margin-bottom: 14px; }
+.villam-feladat .fv-input { width: 10em; font-size: 1.4em; text-align: center; margin-right: 8px; }
+.villam-gombok { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.villam-gombok .fv-gomb { font-size: 1.2em; min-width: 6em; }
+.villam-vj { text-align: center; min-height: 1.6em; font-size: 1.1em; }
+.villam-vj.jo { color: #27ae60; } .villam-vj.rossz { color: #c0392b; }
+.jelolo-szoveg { line-height: 2.1; background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 6px; padding: 10px 14px; text-align: left; }
+.jelolheto { cursor: pointer; border-radius: 4px; padding: 1px 2px; transition: background .15s; }
+.jelolheto:hover { background: var(--intro-bg); }
+.jelolheto.kijelolt { background: rgba(52, 152, 219, .35); }
+.jelolheto.jo { background: rgba(46, 204, 113, .4); }
+.jelolheto.rossz { background: rgba(231, 76, 60, .4); text-decoration: line-through; }
+.jelolheto.kimaradt { text-decoration: underline wavy #f39c12; }
+.beir-mezo { font-size: 1rem; padding: 3px 4px; border-radius: 4px; border: 2px solid var(--border-dark); background: var(--raw-box-bg); color: var(--text); text-align: center; font-family: inherit; }
+.beir-mezo.jo { border-color: #27ae60; background: rgba(46, 204, 113, .18); }
+.beir-mezo.rossz { border-color: #e74c3c; background: rgba(231, 76, 60, .18); }
+.abra { display: block; margin: 8px auto; max-width: 100%; height: auto; }
+.abra text { font-family: 'Segoe UI', sans-serif; fill: var(--text); }
+.adat-tabla { border-collapse: collapse; margin: 8px 0; font-size: .95em; }
+.adat-tabla th, .adat-tabla td { border: 1px solid var(--border-dark); padding: 4px 10px; text-align: center; }
+.adat-tabla th { background: var(--intro-bg); }
+.plakat { border: 3px double var(--secondary); border-radius: 8px; padding: 12px 16px; background: var(--card-bg); text-align: center; margin: 8px 0; }
+.plakat h4 { margin: 4px 0; font-size: 1.3em; }

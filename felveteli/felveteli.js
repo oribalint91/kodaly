@@ -20,6 +20,11 @@ const FV_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzQrDgRHa6ziuT6kJ
 // A csillagok aránya adja a jegyet – ugyanazok a határok, mint a többi gyakorlón.
 const FV_JEGYHATAROK = [[85, 5], [70, 4], [55, 3], [40, 2]];
 const FV_TELJES = 80, FV_FEL = 60;
+// Egy (készség, szint) pár ennyi csillagpontot ér: a magasabb szint és a felvételi témakörök többet,
+// így az alapozó készségekből több csillag kell ugyanannyi ponthoz.
+const FV_SZINT_SULY = { 1: 1, 2: 2, 3: 3 };
+const FV_CSOPORT_SULY = { alap: 1, tema: 1.5 };
+const FV_CSOPORT_NEV = { alap: "🧱 Alapozó készségek", tema: "🎯 Felvételi témakörök" };
 
 // ---------------------------------------------------------------- segédfüggvények (a feladatfájlok is használják)
 const $fv = id => document.getElementById(id);
@@ -220,10 +225,20 @@ function kesszegJartassag(kId) { // utolsó 12 feladat átlaga (0–1) vagy null
     return utolso.reduce((a, b) => a + b, 0) / utolso.length;
 }
 function csillagErtek(legjobb) { return legjobb >= FV_TELJES ? 1 : legjobb >= FV_FEL ? 0.5 : 0; }
+function komboSuly(k, sz) { return FV_SZINT_SULY[sz] * (FV_CSOPORT_SULY[k.csoport || "alap"] ?? 1); }
+function tizedes(x) { return String(Math.round(x * 10) / 10).replace(".", ","); }
+function jegyKonfig() {
+    const kombok = {};
+    FV.cfg.keszsegek.forEach(k => [1, 2, 3].forEach(sz => kombok[k.id + "|" + sz] = komboSuly(k, sz)));
+    return { kombok, hatarok: FV_JEGYHATAROK, teljes: FV_TELJES, fel: FV_FEL };
+}
 function jegySzamol(oa = oldalAllapot()) {
-    const osszes = FV.cfg.keszsegek.length * 3;
-    let pont = 0;
-    FV.cfg.keszsegek.forEach(k => [1, 2, 3].forEach(sz => { const kb = oa.kombok[komboKulcs(k.id, sz)]; if (kb) pont += csillagErtek(kb.legjobb); }));
+    let osszes = 0, pont = 0;
+    FV.cfg.keszsegek.forEach(k => [1, 2, 3].forEach(sz => {
+        osszes += komboSuly(k, sz);
+        const kb = oa.kombok[komboKulcs(k.id, sz)]; if (kb) pont += csillagErtek(kb.legjobb) * komboSuly(k, sz);
+    }));
+    pont = Math.round(pont * 10) / 10;
     const szazalek = Math.round(pont / osszes * 100);
     let jegy = 1;
     for (const [h, j] of FV_JEGYHATAROK) if (szazalek >= h) { jegy = j; break; }
@@ -278,16 +293,20 @@ function pultMutat() {
         <div class="gomb-sor"><button class="fv-gomb kiemelt" id="ajanlott-gomb">▶ Ajánlott kör indítása</button>
         <button class="fv-gomb masodlagos kicsi" id="diag-gomb">🩺 Felmérés újra</button></div></div>`;
 
+    let elozoCsoport = null;
     const sorok = FV.cfg.keszsegek.map(k => {
+        const cs0 = k.csoport || "alap";
+        const fejlec = cs0 !== elozoCsoport ? `<tr class="csoport-sor"><td colspan="4">${FV_CSOPORT_NEV[cs0] || cs0}</td></tr>` : "";
+        elozoCsoport = cs0;
         const jar = kesszegJartassag(k.id);
         const diag = oa.diag ? oa.diag.eredmeny[k.id] : null;
         const cellak = [1, 2, 3].map(sz => {
             const kb = oa.kombok[komboKulcs(k.id, sz)];
             const cs = kb ? csillagErtek(kb.legjobb) : 0;
-            return `<td class="szint-cella ${cs === 1 ? "kesz" : cs ? "fel" : ""}" data-k="${k.id}" data-sz="${sz}" title="${sz}. szint indítása">
-                <span class="csillag">${cs === 1 ? "⭐" : cs ? "✨" : "▶"}</span><span class="legjobb">${kb ? kb.legjobb + "%" : "–"}</span></td>`;
+            return `<td class="szint-cella ${cs === 1 ? "kesz" : cs ? "fel" : ""}" data-k="${k.id}" data-sz="${sz}" title="${sz}. szint indítása – a teljes csillag ${tizedes(komboSuly(k, sz))} csillagpontot ér">
+                <span class="csillag">${cs === 1 ? "⭐" : cs ? "✨" : "▶"}</span><span class="legjobb">${kb ? kb.legjobb + "%" : "–"}</span><span class="ertek">${tizedes(komboSuly(k, sz))} p</span></td>`;
         }).join("");
-        return `<tr><td><b>${k.nev}</b><div class="keszseg-leiras">${k.leiras}</div>
+        return fejlec + `<tr><td><b>${k.nev}</b><div class="keszseg-leiras">${k.leiras}</div>
             <div class="mastery" title="Jártasság az utolsó feladatok alapján"><div style="width:${jar == null ? 0 : Math.round(jar * 100)}%;background:${mesterSzin(jar)}"></div></div>
             <div class="keszseg-leiras">${jar == null ? (diag != null ? "felmérés: " + diag + "%" : "") : "jártasság: " + Math.round(jar * 100) + "%" + (diag != null ? " · felmérés: " + diag + "%" : "")}</div></td>${cellak}</tr>`;
     }).join("");
@@ -300,13 +319,16 @@ function pultMutat() {
                 <p>Szia, <b>${escFv(FV.nev)}</b>! <span class="halvany">(Nem te vagy? <a href="#" id="kilep">Kilépés</a>)</span></p>
                 ${ajanlasHTML}
                 <div class="table-wrap"><table class="keszseg-racs"><thead><tr><th>Készség</th><th>1. szint</th><th>2. szint</th><th>3. szint</th></tr></thead><tbody>${sorok}</tbody></table></div>
-                <p class="halvany">⭐ = legalább ${FV_TELJES}%, ✨ = legalább ${FV_FEL}% a legjobb körödben. Bármelyik cellára kattintva elindíthatod azt a kört.</p>
-                <p><b>Gyűjtött csillagok:</b> ${j.pont} / ${j.osszes} (${j.szazalek}%) <span class="jegy-doboz" title="Ha a szünet végéig így marad">várható jegy: ${j.pont ? j.jegy : "–"}</span></p>
+                <p class="halvany">⭐ = legalább ${FV_TELJES}%, ✨ = legalább ${FV_FEL}% (fél csillag) a legjobb körödben. A cellák alján látod, hány csillagpontot ér a teljes csillag: a magasabb szintek és a felvételi témakörök többet érnek. Bármelyik cellára kattintva elindíthatod azt a kört.</p>
+                ${FV.cfg.villam ? `<div class="villam-doboz"><b>⚡ Villámkör:</b> ${FV.cfg.villam.leiras} Nem számít a jegybe, de érmét kapsz érte, és megdöntheted a saját rekordodat${oa.villamRekord ? ` (eddig: <b>${oa.villamRekord}</b>)` : ""}!
+                    <div class="gomb-sor"><button class="fv-gomb kiemelt kicsi" id="villam-gomb">⚡ Villámkör indítása (${FV.cfg.villam.ido % 60 ? FV.cfg.villam.ido + " mp" : FV.cfg.villam.ido / 60 + " perc"})</button></div></div>` : ""}
+                <p><b>Gyűjtött csillagpontok:</b> ${tizedes(j.pont)} / ${tizedes(j.osszes)} (${j.szazalek}%) <span class="jegy-doboz" title="Ha a szünet végéig így marad">várható jegy: ${j.pont ? j.jegy : "–"}</span></p>
                 <p class="kapcsolat-jelzo halvany" id="kapcsolat"></p>
             </div>
         </div></div>`;
     kapcsolatJelzo(!FV.all.fuggo.length);
     $fv("diag-gomb").addEventListener("click", () => korIndit(null, null, true));
+    if ($fv("villam-gomb")) $fv("villam-gomb").addEventListener("click", villamKor);
     if ($fv("ajanlott-gomb")) $fv("ajanlott-gomb").addEventListener("click", () => korIndit(aj.keszseg.id, aj.szint));
     t.querySelectorAll(".szint-cella").forEach(c => c.addEventListener("click", () => korIndit(c.dataset.k, Number(c.dataset.sz))));
     $fv("kilep").addEventListener("click", e => { e.preventDefault(); location.reload(); });
@@ -502,7 +524,7 @@ function feladatMegjelenit(f, el, diag) {
                 const jo = q && Math.abs(q.ertek() - m.helyes) <= (m.tures ?? 0.011);
                 if (jo) p++;
                 x.classList.add(jo ? "jo" : "rossz");
-                if (!jo) x.title = "Helyesen: " + szamSzoveg(m.helyes);
+                if (!jo) x.title = "Helyesen: " + (m.kiir ?? szamSzoveg(m.helyes));
             });
             return { pont: p, max: inp.length };
         };
@@ -517,6 +539,56 @@ function feladatMegjelenit(f, el, diag) {
             FV.kor.szabad = FV.kor.szabad || [];
             FV.kor.szabad.push({ kerdes: (f.kerdes || "").replace(/<[^>]+>/g, "").slice(0, 120), valasz: ta.value.trim() });
             return { pont: ok ? 1 : 0, max: 1, sajat: true };
+        };
+    }
+    else if (f.tipus === "jelol") {
+        // A szövegben {{így}} jelölt részek a helyesek; minden más szó is kattintható.
+        const darabok = f.szoveg.split(/(\{\{[^}]+\}\}|<[^>]+>|[0-9A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű-]+)/).filter(x => x !== "");
+        let html = "";
+        darabok.forEach(d => {
+            if (d.startsWith("{{")) html += `<span class="jelolheto" data-jo="1">${d.slice(2, -2)}</span>`;
+            else if (d.startsWith("<")) html += d;
+            else if (/^[0-9A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű-]+$/.test(d)) html += `<span class="jelolheto">${d}</span>`;
+            else html += d;
+        });
+        el.innerHTML = fejlec + `<div class="halvany">Kattints a szavakra! Ha meggondoltad magad, kattints újra.</div><div class="jelolo-szoveg">${html}</div>` + tipp + vj;
+        const spanok = [...el.querySelectorAll(".jelolheto")];
+        let zarva = false;
+        spanok.forEach(sp => sp.addEventListener("click", () => { if (!zarva) sp.classList.toggle("kijelolt"); }));
+        kitoltott = () => spanok.some(sp => sp.classList.contains("kijelolt"));
+        ertekel = () => {
+            zarva = true;
+            let talalt = 0, teves = 0, cel = 0;
+            spanok.forEach(sp => {
+                const jo = sp.dataset.jo === "1", jelolt = sp.classList.contains("kijelolt");
+                if (jo) cel++;
+                if (jo && jelolt) { talalt++; sp.classList.add("jo"); }
+                else if (jo) sp.classList.add("kimaradt");
+                else if (jelolt) { teves++; sp.classList.add("rossz"); }
+            });
+            return { pont: Math.max(0, talalt - teves), max: cel };
+        };
+    }
+    else if (f.tipus === "beir") {
+        let html = f.szoveg;
+        f.resek.forEach((r, i) => {
+            const sz = r.szeles || Math.max(2, ...r.helyes.map(h => h.length)) + 1;
+            html = html.replace(`[[${i}]]`, `<input class="beir-mezo" data-res="${i}" size="${sz}" autocomplete="off" autocapitalize="off" spellcheck="false">`);
+        });
+        el.innerHTML = fejlec + `<div class="lyukas">${html}</div>` + tipp + vj;
+        const inp = [...el.querySelectorAll("input")];
+        kitoltott = () => inp.some(x => x.value.trim());
+        const norm = s => { s = s.trim().replace(/\s+/g, " "); return f.kisNagy === false ? s.toLowerCase() : s; };
+        ertekel = () => {
+            let p = 0;
+            inp.forEach(x => {
+                const r = f.resek[Number(x.dataset.res)];
+                const jo = r.helyes.some(h => norm(h) === norm(x.value));
+                if (jo) p++;
+                x.classList.add(jo ? "jo" : "rossz");
+                if (!jo) x.title = "Helyesen: " + r.helyes[0];
+            });
+            return { pont: p, max: inp.length };
         };
     }
     else if (f.tipus === "merleg") {
@@ -543,7 +615,9 @@ function visszajelzesKiir(el, f, e) {
     if (e.sajat) s += `<div class="idezet">${f.minta}</div><div class="onellenorzes">${(f.ellenorzo || []).map(x => `<label><input type="checkbox"> ${x}</label>`).join("")}</div>`;
     if (f.tipus === "lyukas" && tip !== "jo") s += "A piros mezőknél a helyes válasz: " + f.resek.map((r, i) => `<b>${i + 1}.</b> ${r.opciok[r.helyes]}`).join(" · ") + "<br>";
     if (f.tipus === "sorrend" && tip !== "jo") s += "A helyes sorrend: " + f.elemek.map((x, i) => `<b>${i + 1}.</b> ${x}`).join(" → ") + "<br>";
-    if (f.tipus === "szam" && tip !== "jo") s += "Helyesen: " + f.mezok.map(m => `${m.cimke.replace(/:$/, "")}: <b>${szamSzoveg(m.helyes)}</b> ${m.egyseg || ""}`).join(" · ") + "<br>";
+    if (f.tipus === "beir" && tip !== "jo") s += "Helyesen: " + f.resek.map((r, i) => `<b>${i + 1}.</b> ${r.helyes[0]}`).join(" · ") + "<br>";
+    if (f.tipus === "jelol" && tip !== "jo") s += "Zölddel a jól megtalált, sárgán aláhúzva a kimaradt, pirossal a tévesen kijelölt részek. ";
+    if (f.tipus === "szam" && tip !== "jo") s += "Helyesen: " + f.mezok.map(m => `${m.cimke ? m.cimke.replace(/:\s*$/, "").replace(/=\s*$/, "=") + " " : ""}<b>${m.kiir ?? szamSzoveg(m.helyes)}</b> ${m.egyseg || ""}`).join(" · ") + "<br>";
     if (f.magyarazat) s += " " + f.magyarazat;
     d.innerHTML = s;
     d.className = "visszajelzes " + (e.sajat ? "reszben" : tip);
@@ -648,6 +722,85 @@ function merlegMegjelenit(f, el, fejlec, tipp, vj) {
     };
 }
 
+// ---------------------------------------------------------------- villámkör (időre, nem számít a jegybe)
+// A GYAKORLO.villam = { ido: másodperc, leiras, feladat() } ; feladat() → { kerdes, valasz: [elfogadott szövegek] } vagy { kerdes, opciok, helyes }
+function villamKor() {
+    const v = FV.cfg.villam;
+    const kor = { villam: true, pont: 0, rossz: 0, kezd: Date.now(), hibak: [] };
+    FV.kor = kor;
+    const t = $fv("fo-terulet");
+    t.innerHTML = `<div class="task-card villam-kartya">
+        <div class="kor-fejlec"><h3 style="margin:0">⚡ Villámkör</h3><button class="fv-gomb kicsi masodlagos" id="vissza-gomb">⬅ Vissza</button></div>
+        <div class="villam-ido"><div id="villam-sav"></div></div>
+        <div class="villam-allas"><span>✔ <b id="v-jo">0</b></span><span>✘ <b id="v-rossz">0</b></span><span>⏱ <b id="v-mp">${v.ido}</b> mp</span></div>
+        <div id="villam-feladat" class="villam-feladat"></div>
+        <div id="villam-visszajelzes" class="villam-vj"></div></div>`;
+    $fv("vissza-gomb").addEventListener("click", () => { clearInterval(kor.ora); pultMutat(); });
+    let akt = null;
+    const kovetkezo = () => {
+        akt = v.feladat();
+        const h = $fv("villam-feladat");
+        if (akt.opciok) {
+            const sorrend = kever(akt.opciok.map((_, i) => i));
+            h.innerHTML = `<div class="villam-kerdes">${akt.kerdes}</div><div class="villam-gombok">${sorrend.map(i => `<button class="fv-gomb" data-i="${i}">${akt.opciok[i]}</button>`).join("")}</div>`;
+            h.querySelectorAll("button").forEach(b => b.addEventListener("click", () => valaszol(Number(b.dataset.i) === akt.helyes, akt.opciok[akt.helyes])));
+        } else {
+            h.innerHTML = `<div class="villam-kerdes">${akt.kerdes}</div><input id="villam-input" class="fv-input" autocomplete="off" inputmode="${akt.szoveges ? "text" : "decimal"}" placeholder="válasz + Enter"><button class="fv-gomb" id="villam-ok">OK</button>`;
+            const inp = $fv("villam-input"); inp.focus();
+            const kuld = () => {
+                const be = inp.value.trim().replace(/\s+/g, " ");
+                if (!be) return;
+                const jo = akt.valasz.some(x => {
+                    if (akt.szoveges) return x.toLowerCase() === be.toLowerCase();
+                    const a = qOlvas(be), b = qOlvas(x);
+                    return a && b && Math.abs(a.ertek() - b.ertek()) < 1e-9;
+                });
+                valaszol(jo, akt.valasz[0]);
+            };
+            inp.addEventListener("keydown", e => { if (e.key === "Enter") kuld(); });
+            $fv("villam-ok").addEventListener("click", kuld);
+        }
+    };
+    const valaszol = (jo, helyes) => {
+        if (kor.vege) return;
+        if (jo) kor.pont++; else { kor.rossz++; if (kor.hibak.length < 15) kor.hibak.push(akt.kerdes.replace(/<[^>]+>/g, "")); }
+        $fv("v-jo").textContent = kor.pont; $fv("v-rossz").textContent = kor.rossz;
+        const vj = $fv("villam-visszajelzes");
+        vj.innerHTML = jo ? "✔" : `✘ helyesen: <b>${helyes}</b>`;
+        vj.className = "villam-vj " + (jo ? "jo" : "rossz");
+        kovetkezo();
+    };
+    kor.ora = setInterval(() => {
+        const hatra = Math.max(0, v.ido - Math.floor((Date.now() - kor.kezd) / 1000));
+        $fv("v-mp").textContent = hatra;
+        $fv("villam-sav").style.width = (hatra / v.ido * 100) + "%";
+        if (hatra <= 0) villamVege(kor);
+    }, 250);
+    kovetkezo();
+}
+function villamVege(kor) {
+    if (kor.vege) return;
+    kor.vege = true; clearInterval(kor.ora);
+    const oa = oldalAllapot();
+    const regi = oa.villamRekord || 0;
+    const rekord = kor.pont > regi;
+    if (rekord) oa.villamRekord = kor.pont;
+    // a rossz válaszok levonódnak, hogy ne érje meg találgatni
+    const erme = Math.max(0, Math.min(30, kor.pont - kor.rossz)) + (rekord && regi ? 5 : 0);
+    FV.all.erme += erme; FV.all.xp += kor.pont;
+    szinkron({ ido: new Date().toISOString(), oldal: FV.cfg.oldal, keszseg: "VILLÁM", szint: "", pont: kor.pont, max: kor.pont + kor.rossz,
+        szazalek: kor.pont + kor.rossz ? Math.round(kor.pont / (kor.pont + kor.rossz) * 100) : 0, perc: Math.round(FV.cfg.villam.ido / 60), hibak: kor.hibak.join(" | "), szabad: [], jegyKonfig: jegyKonfig() });
+    $fv("villam-feladat").innerHTML = `<div class="eredmeny-kartya"><div class="nagy">${kor.pont} jó válasz</div>
+        <p>${kor.rossz} rossz · ${rekord ? (regi ? "🏆 <b>Új rekord!</b> (+5 🪙)" : "Ez az első rekordod!") : "A rekordod: " + regi}</p>
+        <p><b>+${erme} 🪙</b> <span class="halvany">(jó válaszok mínusz rossz válaszok, legfeljebb 30)</span></p>
+        ${kor.hibak.length ? `<details><summary>Amit elrontottál</summary><ul>${kor.hibak.map(h => `<li>${escFv(h)}</li>`).join("")}</ul></details>` : ""}
+        <div class="gomb-sor" style="justify-content:center"><button class="fv-gomb" id="villam-ujra">⚡ Újra</button><button class="fv-gomb masodlagos" id="pult-gomb">🏠 Vissza a pulthoz</button></div></div>`;
+    $fv("villam-visszajelzes").innerHTML = "";
+    $fv("villam-ujra").addEventListener("click", villamKor);
+    $fv("pult-gomb").addEventListener("click", pultMutat);
+    miniStatusz();
+}
+
 // ---------------------------------------------------------------- kiértékelés
 function korEllenoriz() {
     const kor = FV.kor;
@@ -686,7 +839,7 @@ function korEllenoriz() {
         kb.db++; kb.legjobb = Math.max(kb.legjobb, szazalek); kb.utolso = ma;
         oa.kombok[kulcs] = kb;
         if (szazalek >= FV_TELJES) { erme += 5; xp += 5; bonuszok.push("+5 🪙 legalább " + FV_TELJES + "%"); }
-        if (csillagErtek(kb.legjobb) > regiCsillag) { erme += 10 * kor.szint; ujCsillag = true; bonuszok.push(`+${10 * kor.szint} 🪙 új csillag!`); }
+        if (csillagErtek(kb.legjobb) > regiCsillag) { const b = Math.round(10 * komboSuly(FV.cfg.keszsegek.find(x => x.id === kor.kId), kor.szint)); erme += b; ujCsillag = true; bonuszok.push(`+${b} 🪙 új csillag!`); }
     }
     oa.korok = (oa.korok || 0) + 1;
     const regiSzint = figuraSzint(FV.all.xp);
@@ -699,7 +852,7 @@ function korEllenoriz() {
     szinkron({
         ido: new Date().toISOString(), oldal: FV.cfg.oldal, keszseg: kor.diag ? "FELMÉRÉS" : kor.kId, szint: kor.diag ? "" : kor.szint,
         pont, max, szazalek, perc: Math.round((Date.now() - kor.kezdes) / 6e4), hibak: rosszak, szabad: kor.szabad || [],
-        diag: kor.diag ? oa.diag.eredmeny : null, csillag: j.pont, csillagMax: j.osszes, jegy: j.jegy,
+        diag: kor.diag ? oa.diag.eredmeny : null, csillag: j.pont, csillagMax: j.osszes, jegy: j.jegy, jegyKonfig: jegyKonfig(),
         jartassag: Object.fromEntries(FV.cfg.keszsegek.map(k => [k.nev, kesszegJartassag(k.id) == null ? "" : Math.round(kesszegJartassag(k.id) * 100)])),
     });
 
@@ -728,6 +881,23 @@ function korEllenoriz() {
     ermeFelugro("+" + erme + " 🪙", $fv("kor-eredmeny"));
     $fv("kor-eredmeny").scrollIntoView({ behavior: "smooth", block: "center" });
 }
+
+// ---------------------------------------------------------------- véletlen átállítás elleni védelem
+// Ha a diák rákattint egy válaszra, majd a nyilakkal görgetné az oldalt, a böngésző a nyíllal
+// a választ is átállítaná (rádiógomb, legördülő lista). Ezért választás után levesszük róla a fókuszt,
+// és a rádiógombokon a nyilak az oldalt görgetik.
+document.addEventListener("change", e => {
+    const t = e.target;
+    if (t.closest && t.closest("#kor-feladatok") && t.matches("input[type=radio], input[type=checkbox], select")) t.blur();
+});
+document.addEventListener("keydown", e => {
+    const t = e.target;
+    if (!t.matches || !t.matches("#kor-feladatok input[type=radio]")) return;
+    const lepes = { ArrowDown: 60, ArrowUp: -60, ArrowRight: 0, ArrowLeft: 0 }[e.key];
+    if (lepes === undefined) return;
+    e.preventDefault();
+    if (lepes) window.scrollBy({ top: lepes });
+});
 
 // ---------------------------------------------------------------- indulás
 document.addEventListener("DOMContentLoaded", () => {

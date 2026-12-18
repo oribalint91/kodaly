@@ -17,7 +17,7 @@ const T = (kerdes, opciok, helyes, magyarazat = "", extra = {}) => ({ tipus: "to
 const L = (kerdes, szoveg, resek, magyarazat = "", extra = {}) => ({ tipus: "lyukas", kerdes, szoveg, resek: resek.map(r => ({ opciok: r, helyes: 0 })), magyarazat, ...extra });
 const S = (kerdes, elemek, magyarazat = "", extra = {}) => ({ tipus: "sorrend", kerdes, elemek, magyarazat, ...extra });
 const IH = (allitas, v, magyarazat = "") => ({ tipus: "valaszt", kerdes: "Igaz, hamis, vagy nem derül ki a szövegből?", idezet: allitas, opciok: ["Igaz", "Hamis", "Nem derül ki a szövegből"], helyes: { i: 0, h: 1, n: 2 }[v], kever: false, magyarazat });
-const N = (kerdes, mezok, magyarazat = "", extra = {}) => ({ tipus: "szam", kerdes, mezok: mezok.map(([cimke, helyes, egyseg]) => ({ cimke, helyes, egyseg })), magyarazat, ...extra });
+const N = (kerdes, mezok, magyarazat = "", extra = {}) => ({ tipus: "szam", kerdes, mezok: mezok.map(([cimke, helyes, egyseg, extra]) => ({ cimke, helyes, egyseg, ...extra })), magyarazat, ...extra });
 const SAJAT = (kerdes, minta, ellenorzo, extra = {}) => ({ tipus: "sajat", kerdes, minta, ellenorzo, minHossz: 40, ...extra });
 
 const OLVASD = "Olvasd el figyelmesen az utasítást, és töltsd ki, mit kell csinálnod!";
@@ -73,7 +73,7 @@ const UTASITAS = {
             const masik = OSZLOPOK[(OSZLOPOK.indexOf(osz) + 1) % 6];
             return V("Melyik cellába kerül az eredmény?", [`${osz}${sor}`, `${osz}1`, `${masik}${sor}`, `A${sor}`],
                 `Az utasítás végén áll, hova kell írni: <b>${osz}${sor}</b>. A hosszú mondatokban a „hova?” sokszor a mondat végére kerül – ezért kell <b>végig</b>olvasni!`,
-                { idezet: `Add össze a táblázat ${osz} oszlopában lévő számokat, és az eredményt írd a ${osz}${sor} cellába!` });
+                { idezet: `Add össze a táblázat ${osz} oszlopában lévő számokat, és az eredményt írd a(z) ${osz}${sor} cellába!` });
         },
         () => {
             const a = veletlen(3, 9);
@@ -90,6 +90,18 @@ const UTASITAS = {
             { idezet: "Írd a vonalra a mondat alanyát!" })
     ],
     2: [
+        () => {
+            const n = valassz([4, 5, 6]), d = valassz([6, 7, 8, 9]);
+            return V("<b>Ne oldd meg a feladatot!</b> Csak azt válaszd ki, melyik művelettel lehetne megoldani!", ["osztással", `${d}`, "szorzással", "kivonással"],
+                `A feladat azt kérte, hogy a <b>műveletet</b> válaszd ki, nem az eredményt. ${n * d} : ${n} = ${d}, de most nem ezt kérdezték! Aki a ${d}-et jelöli be, jól számol, de nem olvasta el figyelmesen az utasítást.`,
+                { idezet: `Egy dobozban ${n * d} szaloncukor van, ezt ${n} gyerek között egyenlően osztják el. Hány szaloncukrot kap egy gyerek?` });
+        },
+        () => {
+            const ar = valassz([1600, 1800, 2200, 2500]), f = valassz([3, 4, 5]);
+            return V("<b>Ne számold ki!</b> Melyik kifejezéssel lehetne kiszámolni?", [`${f} · ${ar}`, `${(f * ar).toLocaleString("hu-HU")} Ft`, `${ar} + ${f}`, `${ar} : ${f}`],
+                `A feladat a <b>kifejezést</b> kérte, nem az eredményt. Az ${(f * ar).toLocaleString("hu-HU")} Ft a helyes eredmény lenne, de most nem azt kérdezték.`,
+                { idezet: `Egy mozijegy ${ar} Ft. Mennyit fizet egy ${f} fős család, ha mindenki vesz jegyet?` });
+        },
         S("Milyen sorrendben kell elvégezni a lépéseket?", ["Elmentem a fájlt.", "Bezárom a programot.", "Átmásolom a fájlt a Beadott mappába."],
             "A szövegben a lépések nem a végrehajtás sorrendjében szerepelnek! A <b>„mielőtt”</b> azt jelenti, hogy az a lépés jön <b>előbb</b>, amelyik utána áll a mondatban. A „csak a bezárás után” pedig a végére teszi a másolást.",
             { idezet: "Mielőtt bezárnád a programot, mentsd el a fájlt! A Beadott mappába csak a program bezárása után másold át." }),
@@ -209,7 +221,7 @@ const HUTO = {
 const LENYEG = {
     1: [
         V("Melyik mondatra <b>nincs szükség</b> a kérdés megválaszolásához?", ["Peti nagyon szereti a vonatokat.", "A vonat reggel 9 órakor indult.", "Peti vonattal utazott a nagymamájához."],
-            "A kérdés az indulás idejére kíváncsi. Hogy Peti szereti-e a vonatokat, az kedves információ, de a válaszhoz nem kell.",
+            "Itt <b>nem</b> a „Hány órakor indult?” kérdésre kellett válaszolni! A feladat azt kérte, hogy jelöld be azt a mondatot, amelyik <b>felesleges</b> a kérdés megválaszolásához. A kérdés az indulás idejére kíváncsi, ehhez a „9 órakor indult” mondat <b>kell</b> – az a felesleges, hogy Peti szereti a vonatokat. Ez a felvételi egyik kedvenc csapdája: a szövegben is van egy kérdés, de neked mindig <b>a feladat utasítására</b> kell felelned.",
             { idezet: "Peti vonattal utazott a nagymamájához. A vonat reggel 9 órakor indult. Peti nagyon szereti a vonatokat.<br><b>Kérdés:</b> Hány órakor indult Peti vonata?" }),
         V("Melyik a legjobb cím ehhez a rövid szöveghez?", ["Hogyan telel a sün?", "A sünök tüskéi", "Az ősz színei", "Mit eszik a sün nyáron?"],
             "Mindhárom mondat azt írja le, hogyan készül fel a sün a télre, és hol tölti azt. A jó cím a <b>szöveg egészét</b> fedi le, nem csak egy részletét.",
@@ -220,7 +232,7 @@ const LENYEG = {
         () => {
             const a = veletlen(10, 20), k = veletlen(3, 9), e = veletlen(2, a - 3);
             return V("Melyik adatra <b>nincs szükség</b> a feladat megoldásához?", [`${k} körte`, `${a} alma`, `${e} alma`],
-                "A kérdés csak az almákról szól, a körték száma felesleges adat. A felvételin is előfordul felesleges adat – ne használd fel csak azért, mert ott van!",
+                `Nem azt kellett kiszámolni, hány alma maradt (az ${a - e} lenne), hanem azt kellett bejelölni, melyik adat <b>felesleges</b>. A kérdés csak az almákról szól, ezért a körték száma nem kell. A felvételin is előfordul felesleges adat – ne használd fel csak azért, mert ott van!`,
                 { idezet: `Egy kosárban ${a} alma és ${k} körte van. Anna megevett ${e} almát. Hány alma maradt a kosárban?` });
         },
         V("A szöveg szerint miért forr a hegyen alacsonyabb hőmérsékleten a víz?", ["Mert ott kisebb a légnyomás.", "Mert ott hidegebb van.", "Mert ott tisztább a víz.", "Mert ott nagyobb a légnyomás."],
@@ -237,7 +249,16 @@ const LENYEG = {
         },
         L("Mi ennek a mondatnak a lényege?", "Az osztály idén [[0]] szeretne lenni.", [["az első", "a második", "a harmadik"]],
             "A „de” szó után jön a lényeg: <b>idén</b> szeretnék megnyerni, vagyis elsők lenni. A tavalyi második hely csak előzmény.",
-            { idezet: "A tavalyi versenyen a mi osztályunk lett a második, de idén szeretnénk megnyerni." })
+            { idezet: "A tavalyi versenyen a mi osztályunk lett a második, de idén szeretnénk megnyerni." }),
+        V("Melyik adat <b>felesleges</b> a kérdés megválaszolásához?", ["12 vásárló állt sorban", "3 tábla csokit vett", "egy tábla 450 Ft volt"],
+            "Nem azt kellett kiszámolni, mennyit fizetett Lili (az 1350 Ft lenne)! A feladat azt kérte, hogy keresd meg a <b>felesleges</b> adatot. A sorban álló vásárlók száma semmit nem változtat azon, mennyit fizet Lili.",
+            { idezet: "Lili 3 tábla csokit vett a boltban, egy tábla 450 Ft volt. A pénztárnál 12 vásárló állt sorban.<br><b>Kérdés:</b> Mennyit fizetett Lili?" }),
+        V("Hányadik mondatban van a válasz a kérdésre? (Nem a választ kell kiválasztanod!)", ["a (2.) mondatban", "17:30-kor", "az (1.) mondatban", "a (3.) mondatban"],
+            "A feladat azt kérdezte, <b>hányadik mondatban</b> van a válasz – nem azt, hogy mikor nyitják a kapukat. Aki a „17:30-kor”-t jelölte be, jól olvasta ki az adatot, de nem arra felelt, amit a feladat kért.",
+            { idezet: "(1) A koncert 18 órakor kezdődik. (2) A kapunyitás 17:30-kor lesz. (3) A belépés ingyenes.<br><b>Kérdés:</b> Mikor nyitják a kapukat?" }),
+        V("Hány különböző dolgot kell megadnod a válaszodban?", ["3", "1", "2", "4"],
+            "Számold meg, mit kér a feladat: <b>1.</b> a területet, <b>2.</b> a kerületet, <b>3.</b> hogy a kettő közül melyik a nagyobb szám. A felkiáltójeles mondatban két kérés is van, a kérdőjeles mondat a harmadik! Ha csak a területet írod le, a pontok kétharmadát elveszíted.",
+            { idezet: "Számold ki a téglalap területét és kerületét, ha oldalai 3 cm és 5 cm hosszúak! Melyik a nagyobb szám?" })
     ],
     2: [
         V("Melyik mondat foglalja össze a legjobban a szöveget?", [
@@ -273,7 +294,13 @@ const LENYEG = {
                 [[`${n / 4}`, `${n}`, `${n * 3 / 4}`, `${n / 2}`], [`${nap}`, `${nap - 1}`, "31"], ["összesen hány zselés szaloncukor készül", "összesen hány szaloncukor készül", "hány marcipános készül naponta"], ["nem kell", "igen, kell"]],
                 `December 1-jétől ${nap}-ig az ${nap} nap (mindkét napot beleszámolva). A negyed ${n} = ${n / 4}. A marcipános mondat felesleges adat. (A válasz egyébként ${n / 4} · ${nap} = ${n / 4 * nap}.)`,
                 { idezet: `Egy cukrászda karácsony előtt naponta ${n} szaloncukrot készít. A szaloncukrok negyedét zselével, a többit marcipánnal töltik. A cukrászda december 1-jétől ${nap}-ig minden nap nyitva tart. Hány zselés szaloncukor készül összesen ebben az időszakban?` });
-        }
+        },
+        V("Melyik kérdésre <b>nem</b> ad választ a szöveg?", ["Milyen hőmérsékletű volt a víz?", "Mennyi cukrot oldottunk fel?", "Mennyi ideig kevertük az oldatot?", "Mennyi vizet használtunk?"],
+            "A szövegből kiderül a cukor tömege (20 g), a víz tömege (180 g) és a keverés ideje (5 perc). A víz hőmérsékletéről viszont egy szó sincs. Most azt kellett megtalálni, amire <b>nincs</b> válasz – figyelj a „nem” szóra a kérdésben!",
+            { idezet: "A kísérlethez 20 g cukrot oldottunk fel 180 g vízben, és az oldatot 5 percig kevergettük, amíg teljesen át nem látszott." }),
+        V("Melyik mondat felesleges <b>a feladat megoldásához</b>?", ["A kórus tavaly is fellépett ezen a koncerten.", "A kórusban 32-en énekelnek.", "Minden kórustag 2 jegyet kaphat a családjának.", "A díszteremben 220 hely van."],
+            "Nem azt kellett kiszámolni, hány hely marad (220 − 32 · 2 = 156)! A feladat azt kérte, hogy jelöld meg a <b>felesleges</b> mondatot. Ahhoz, hogy hány hely marad, kell a létszám, a jegyek száma és a terem mérete – a tavalyi fellépés nem kell.",
+            { idezet: "A kórusban 32-en énekelnek. A kórus tavaly is fellépett ezen a koncerten. Minden kórustag 2 jegyet kaphat a családjának. A díszteremben 220 hely van.<br><b>Kérdés:</b> Hány hely marad a többi nézőnek, ha minden kórustag elkéri mindkét jegyét?" })
     ],
     3: [
         [
@@ -518,7 +545,7 @@ const OLVASMANYOK = {
                 IH("A kutyák rosszabbul hallják a magas hangokat, mint az emberek.", "h", "A kutyák „jóval magasabb hangokat is meghallanak”."),
                 IH("A gitárhúrok acélból készülnek.", "n", "A húrok anyagáról nincs szó."),
                 V("Miért az oboa adja meg a hangoló hangot?", ["Mert tiszta, jól hallható és kevésbé változó a hangja.", "Mert ez a leghangosabb hangszer.", "Mert ez a legrégebbi hangszer.", "Mert csak oboán lehet A hangot játszani."], "A „mert” után három ok is szerepel – a jó válasz mindhármat tartalmazza."),
-                L("Egészítsd ki!", "Ha a frekvencia nő, a hang [[0]] lesz. A hang erősségét [[1]]-ben mérjük, a frekvenciáját [[2]]-ben.", [["magasabb", "mélyebb", "halkabb"], ["decibel", "hertz", "méter"], ["hertz", "decibel", "másodperc"]]),
+                L("Egészítsd ki!", "Ha a frekvencia nő, a hang [[0]] lesz. A hangerősség mértékegysége: [[1]]. A frekvencia mértékegysége: [[2]].", [["magasabb", "mélyebb", "halkabb"], ["decibel", "hertz", "méter"], ["hertz", "decibel", "másodperc"]]),
                 N("Hányszorosa a normál A hang frekvenciája a 220 Hz-nek?", [["Hányszoros:", 2, ""]], "440 : 220 = 2. (Zeneileg ez pontosan egy oktáv különbség: az oktáv mindig kétszeres frekvenciát jelent.)")
             ]
         }
