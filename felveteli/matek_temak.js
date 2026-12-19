@@ -221,17 +221,22 @@ const MERTEKEGYSEG = {
         () => { const a = atvaltas(valassz(["terulet", "terfogat"]), 1); return N(`Váltsd át! ${X(sz(a.x) + " " + a.be)} = ? ${a.ki}`, [["", a.e, a.ki]], `Vigyázz! Területnél a váltószám a hosszúság váltószámának <b>négyzete</b> (1 dm = 10 cm, de 1 dm² = 100 cm²), térfogatnál a <b>köbe</b> (1 dm³ = 1000 cm³). Itt: 1 ${a.be} = ${sz(a.arany)} ${a.ki}.`); },
         () => { const t = valassz([["dm³", "l", 1], ["cm³", "ml", 1], ["m³", "l", 1000], ["l", "cm³", 1000], ["dl", "cm³", 100]]); const x = valassz([2, 3, 5, 0.5, 1.5, 2.5, 4]); return N(`Váltsd át! ${X(sz(x) + " " + t[0])} = ? ${t[1]}`, [["", x * t[2], t[1]]], `Ezt érdemes megjegyezni: <b>1 dm³ = 1 l</b> és <b>1 cm³ = 1 ml</b>. Így 1 m³ = 1000 dm³ = 1000 l, és 1 dl = 100 ml = 100 cm³.`); },
         () => {
+            // négy, egymáshoz közeli mennyiség, kerek számokkal, különböző mértékegységekben
             const r = valassz(["hossz", "tomeg", "urtartalom"]), e = MERTEK[r];
-            const kozos = valassz([[1, 0], [2, 1], [3, 2], [2, 2]]); // cél: négy, egymáshoz közeli mennyiség
-            const alap = { hossz: 1000, tomeg: 1000, urtartalom: 1000 }[r] * veletlen(2, 6);
+            const egysegek = { hossz: [["mm", 1], ["cm", 10], ["dm", 100], ["m", 1000]], tomeg: [["g", 1], ["dkg", 10], ["kg", 1000]], urtartalom: [["ml", 1], ["cl", 10], ["dl", 100], ["l", 1000]] }[r];
+            const lepes = { hossz: 50, tomeg: 50, urtartalom: 50 }[r];
             const mennyisegek = [], latott = new Set();
-            while (mennyisegek.length < 4) {
-                const u = valassz(e.slice(0, 4)); const ertek = Math.round(alap * (0.5 + Math.random()) / u[1] * 10) / 10;
-                const bazis = ertek * u[1];
-                if (ertek > 0 && !latott.has(bazis)) { latott.add(bazis); mennyisegek.push({ t: `${sz(ertek)} ${u[0]}`, b: bazis }); }
+            let proba = 0;
+            while (mennyisegek.length < 4 && proba++ < 500) {
+                const bazis = lepes * veletlen(20, 120);              // pl. 1000–6000 g
+                const u = valassz(egysegek);
+                const ertek = bazis / u[1];
+                if (latott.has(bazis) || Math.round(ertek * 100) !== ertek * 100) continue;   // legfeljebb 2 tizedes
+                latott.add(bazis); mennyisegek.push({ t: `${sz(ertek)} ${u[0]}`, b: bazis, alap: u[1] === 1 });
             }
             mennyisegek.sort((x, y) => x.b - y.b);
-            return S("Állítsd növekvő sorrendbe (a legkisebbel kezdd)!", mennyisegek.map(m => m.t), "Előbb váltsd át mindet <b>ugyanarra</b> a mértékegységre, csak utána hasonlítsd össze őket! " + mennyisegek.map(m => `${m.t} = ${sz(m.b)} ${e[0][0]}`).join("; "));
+            return S("Állítsd növekvő sorrendbe (a legkisebbel kezdd)!", mennyisegek.map(m => m.t),
+                `Előbb váltsd át mindet <b>ugyanarra</b> a mértékegységre (${e[0][0]}), csak utána hasonlítsd össze őket! ` + mennyisegek.map(m => m.alap ? m.t : `${m.t} = ${sz(m.b)} ${e[0][0]}`).join("; ") + ".");
         },
         () => { const h1 = veletlen(6, 20), p1 = valassz([5, 15, 25, 35, 45, 50]), d = veletlen(40, 200); const v = h1 * 60 + p1 + d; return N(`A vonat ${h1}:${String(p1).padStart(2, "0")}-kor indul, és ${d} percig tart az út. Mikor ér be?`, [["óra:", Math.floor(v / 60) % 24, ""], ["perc:", v % 60, ""]], `${d} perc = ${Math.floor(d / 60)} óra ${d % 60} perc. ${h1}:${String(p1).padStart(2, "0")} + ${Math.floor(d / 60)} óra ${d % 60} perc = ${Math.floor(v / 60) % 24}:${String(v % 60).padStart(2, "0")}.`); },
     ],
@@ -332,7 +337,12 @@ const ADATOK = {
     ],
     3: [
         () => { const p = veletlen(2, 6), k = veletlen(1, 5), z = veletlen(1, 4), n = p + k + z; const melyik = valassz([["piros", p], ["kék", k], ["zöld", z]]); const q = new Q(melyik[1], n); return N(`Egy dobozban ${p} piros, ${k} kék és ${z} zöld golyó van. Csukott szemmel kihúzunk egyet. Mennyi a valószínűsége, hogy ${melyik[0]} lesz? <span class="halvany">(tört alakban, pl. 2/7)</span>`, [["", q.ertek(), "", { ...PONTOS, kiir: tortSz(q.n, q.d) }]], `Valószínűség = kedvező esetek száma : összes eset száma = ${melyik[1]} : ${n} = ${tortSz(q.n, q.d)}.`); },
-        () => { const t = valassz([["páros számot", 3], ["4-nél nagyobb számot", 2], ["prímszámot", 3], ["3-mal osztható számot", 2], ["6-ost", 1], ["legalább 3-ast", 4]]); const q = new Q(t[1], 6); return N(`Feldobunk egy szabályos dobókockát. Mennyi a valószínűsége, hogy ${t[0]} dobunk? <span class="halvany">(tört alakban)</span>`, [["", q.ertek(), "", { ...PONTOS, kiir: tortSz(q.n, q.d) }]], `A kockán 6 lehetőség van (1–6), ebből ${t[1]} kedvező: ${tortSz(t[1], 6)}${q.d !== 6 ? " = " + tortSz(q.n, q.d) : ""}. (A 2, 3, 5 prím; az 1 nem prím!)`); },
+        () => {
+            const t = valassz([["páros számot", [2, 4, 6], ""], ["4-nél nagyobb számot", [5, 6], " (A 4 nem nagyobb 4-nél!)"], ["prímszámot", [2, 3, 5], " (Az 1 nem prímszám!)"], ["3-mal osztható számot", [3, 6], ""], ["6-ost", [6], ""], ["legalább 3-ast", [3, 4, 5, 6], " (A „legalább 3” a 3-at is jelenti!)"], ["3-nál nagyobb számot", [4, 5, 6], ""]]);
+            const k = t[1].length, q = new Q(k, 6);
+            return N(`Feldobunk egy szabályos dobókockát. Mennyi a valószínűsége, hogy ${t[0]} dobunk? <span class="halvany">(tört alakban)</span>`, [["", q.ertek(), "", { ...PONTOS, kiir: tortSz(q.n, q.d) }]],
+                `A kockán 6 lehetőség van (1–6). Kedvező: ${t[1].join(", ")} – ez ${k} eset.${t[2]} A valószínűség ${k}/6${q.d !== 6 ? " = " + tortSz(q.n, q.d) : ""}.`);
+        },
         () => { const n = valassz([20, 25, 40, 50]); const fej = veletlen(Math.round(n * 0.3), Math.round(n * 0.7)); return N(`Egy érmét ${n} alkalommal dobtunk fel, ebből ${fej} alkalommal lett fej. Mennyi a fej relatív gyakorisága? Add meg tizedes törtként és százalékban is!`, [["tizedes tört:", fej / n, ""], ["százalék:", fej / n * 100, "%"]], `Relatív gyakoriság = ahányszor bekövetkezett : összes kísérlet = ${fej} : ${n} = ${sz(fej / n)} = ${sz(fej / n * 100)}%. (A valószínűség 1/2 lenne – a kísérlet eredménye ettől eltérhet!)`); },
         () => {
             let t, s7;

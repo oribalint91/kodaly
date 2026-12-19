@@ -34,6 +34,9 @@ function kever(t) { const m = [...t]; for (let i = m.length - 1; i > 0; i--) { c
 function mintaVesz(t, n) { return kever(t).slice(0, n); }
 function escFv(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 function szamSzoveg(x) { return String(Math.round(x * 1000) / 1000).replace(".", ","); }
+function vesszo(x) {
+    return String(x ?? "").replace(/(^|>)([^<]*)/g, (m, a, b) => a + b.replace(/(\d)\.(\d)/g, "$1,$2"));
+}
 function maiNap() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 const tarolo = {
     get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -455,7 +458,7 @@ function korIndit(kId, szint, diag = false) {
 }
 
 function feladatMegjelenit(f, el, diag) {
-    const fejlec = `<span class="pont-jelzo" data-pont></span><div class="kerdes">${f.sorszam}. ${f.kerdes || ""}</div>${f.idezet ? `<span class="idezet">${f.idezet}</span>` : ""}`;
+    const fejlec = `<span class="pont-jelzo" data-pont></span><div class="kerdes">${f.sorszam}. ${vesszo(f.kerdes)}</div>${f.idezet ? `<span class="idezet">${f.idezet}</span>` : ""}`;
     const tipp = !diag && f.tipp ? `<details class="tipp"><summary>💡 Segítség kérek</summary>${f.tipp}</details>` : "";
     const vj = `<div class="visszajelzes" hidden></div>`;
     const nev = "f" + f.sorszam + "_" + Math.random().toString(36).slice(2, 7);
@@ -465,7 +468,7 @@ function feladatMegjelenit(f, el, diag) {
         const sorrend = f.kever === false ? f.opciok.map((_, i) => i) : kever(f.opciok.map((_, i) => i));
         const tipus = f.tipus === "valaszt" ? "radio" : "checkbox";
         el.innerHTML = fejlec + (f.tipus === "tobb" ? `<div class="halvany">Több jó válasz is lehet – jelöld be mindet!</div>` : "") +
-            `<div class="opciok">${sorrend.map(i => `<label><input type="${tipus}" name="${nev}" value="${i}"> ${f.opciok[i]}</label>`).join("")}</div>` + tipp + vj;
+            `<div class="opciok">${sorrend.map(i => `<label><input type="${tipus}" name="${nev}" value="${i}"> ${vesszo(f.opciok[i])}</label>`).join("")}</div>` + tipp + vj;
         const jelolt = () => [...el.querySelectorAll("input:checked")].map(x => Number(x.value));
         kitoltott = () => jelolt().length > 0;
         ertekel = () => {
@@ -483,7 +486,7 @@ function feladatMegjelenit(f, el, diag) {
         let html = f.szoveg;
         f.resek.forEach((r, i) => {
             const opc = r.kever === false ? r.opciok.map((_, j) => j) : kever(r.opciok.map((_, j) => j));
-            html = html.replace(`[[${i}]]`, `<select data-res="${i}"><option value="">– válassz –</option>${opc.map(j => `<option value="${j}">${r.opciok[j]}</option>`).join("")}</select>`);
+            html = html.replace(`[[${i}]]`, `<select data-res="${i}"><option value="">– válassz –</option>${opc.map(j => `<option value="${j}">${vesszo(r.opciok[j])}</option>`).join("")}</select>`);
         });
         el.innerHTML = fejlec + `<div class="lyukas">${html}</div>` + tipp + vj;
         const sel = [...el.querySelectorAll("select")];
@@ -619,7 +622,7 @@ function visszajelzesKiir(el, f, e) {
     if (f.tipus === "jelol" && tip !== "jo") s += "Zölddel a jól megtalált, sárgán aláhúzva a kimaradt, pirossal a tévesen kijelölt részek. ";
     if (f.tipus === "szam" && tip !== "jo") s += "Helyesen: " + f.mezok.map(m => `${m.cimke ? m.cimke.replace(/:\s*$/, "").replace(/=\s*$/, "=") + " " : ""}<b>${m.kiir ?? szamSzoveg(m.helyes)}</b> ${m.egyseg || ""}`).join(" · ") + "<br>";
     if (f.magyarazat) s += " " + f.magyarazat;
-    d.innerHTML = s;
+    d.innerHTML = vesszo(s);
     d.className = "visszajelzes " + (e.sajat ? "reszben" : tip);
     d.hidden = false;
     const pj = el.querySelector("[data-pont]");
@@ -901,7 +904,7 @@ document.addEventListener("keydown", e => {
 
 // ---------------------------------------------------------------- indulás
 document.addEventListener("DOMContentLoaded", () => {
-    if (typeof GYAKORLO === "undefined") return;
+    if (typeof GYAKORLO === "undefined" || window.FV_TANARI) return;
     FV.cfg = GYAKORLO;
     belepesInit();
 });

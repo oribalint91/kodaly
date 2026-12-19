@@ -165,7 +165,7 @@ const KERDES = {
             const x = veletlen(15, 40), d = veletlen(5, 20), ossz = 4 * x + d;
             return L("Írjuk fel lépésről lépésre!", `Legyen x = [[0]].<br>A 8.a: [[1]] kg<br>A 8.c: [[2]] kg<br>Az egyenlet: [[3]]<br>x = [[4]]<br>A kérdésre a válasz: [[5]] kg`,
                 [["a 8.b által gyűjtött papír (kg)", "a 8.a által gyűjtött papír (kg)", "az összes papír (kg)"], [`x + ${d}`, `${d}x`, `x ${MI} ${d}`], ["2x", "x + 2", "x/2"],
-                [`x + (x + ${d}) + 2x = ${ossz}`, `x + ${d} + 2 = ${ossz}`, `2x + ${d} = ${ossz}`], [x, x + d, 2 * x, ossz / 4], [x + d, x, 2 * x]],
+                [`x + (x + ${d}) + 2x = ${ossz}`, `x + ${d} + 2 = ${ossz}`, `2x + ${d} = ${ossz}`], [x, x + d, 2 * x, x - 1], [x + d, x, 2 * x]],
                 `Mindkét másik osztályt a 8.b-hez viszonyítják, ezért az legyen x. Összevonva: 4x + ${d} = ${ossz}, 4x = ${ossz - d}, x = ${x}. A kérdés a 8.a: x + ${d} = ${x + d} kg.`,
                 { idezet: `Három osztály papírt gyűjtött. A 8.a ${d} kg-mal többet gyűjtött, mint a 8.b, a 8.c pedig kétszer annyit, mint a 8.b. Összesen ${ossz} kg papír gyűlt össze. Hány kg papírt gyűjtött a 8.a?` });
         },
@@ -191,7 +191,7 @@ const KERDES = {
             const [m, p] = valassz([[200, 15], [250, 10], [400, 5], [300, 20], [500, 4]]), viz = valassz([50, 100, 150]), so = m * p / 100;
             return L("Mit kérdez a feladat, és mi kell hozzá?", `Só az oldatban az elején: [[0]] g<br>A víz hozzáöntése után a só tömege: [[1]] g<br>Az egyik részben a só: [[2]] g<br>Kell-e a számoláshoz a hozzáöntött víz mennyisége? [[3]]`,
                 [[so, m, p, m - so], [so, so + viz, m + viz], [so / 2, (m + viz) / 2, so], ["nem kell", "igen, kell"]],
-                `A víz hozzáöntésétől az oldat hígabb lesz, de <b>a só mennyisége nem változik</b>! ${m} g ${p}%-a = ${so} g só, ennek a fele ${so / 2} g. A ${viz} g víz felesleges adat (csak a koncentrációhoz kellene).`,
+                `A víz hozzáöntésétől az oldat hígabb lesz, de <b>a só mennyisége nem változik</b>! ${m} g ${p}%-a = ${so} g só, ennek a fele ${so / 2} g. A hozzáöntött ${viz} g víz felesleges adat (csak a koncentrációhoz kellene).`,
                 { idezet: `Egy ${m} g tömegű sóoldat ${p}%-a só. A tanár ${viz} g vizet önt hozzá, majd az oldatot két egyenlő részre osztja. Hány gramm só van az egyik részben?` });
         }
     ]
@@ -429,7 +429,7 @@ const SZOVEGES = {
         () => { const r = veletlen(3, 12), d = veletlen(2, 8), K = 2 * (2 * r + d); return N(`Egy téglalap egyik oldala ${d} cm-rel hosszabb a másiknál. A kerülete ${K} cm. Mekkorák az oldalai?`, [["Rövidebb oldal:", r, "cm"], ["Hosszabb oldal:", r + d, "cm"]], `Ha a rövidebb oldal x, a hosszabb x + ${d}. A kerület a négy oldal összege: 2 · (x + x + ${d}) = ${K} → 2x + ${d} = ${K / 2} → x = ${r}.`); },
         () => { const x = veletlen(5, 40), S = 3 * x + 3; return N(`Három egymást követő egész szám összege ${S}. Melyik a legkisebb?`, [["Legkisebb:", x, ""]], `x + (x + 1) + (x + 2) = ${S} → 3x + 3 = ${S} → 3x = ${S - 3} → x = ${x}. (A három szám: ${x}, ${x + 1}, ${x + 2}.)`); },
         () => { const n = valassz([20, 25]), k = veletlen(3, n - 4); return N(`Egy ${n} fős osztályból ${k} tanuló jár kórusba. Az osztály hány százaléka kórustag?`, [["Kórustagok aránya:", k / n * 100, "%"]], `${k} : ${n} = ${szamSzoveg(k / n)}, ez ${szamSzoveg(k / n * 100)}%. (Rész : egész · 100.)`); },
-        () => { const ar = valassz([800, 1200, 1500, 2000, 2500]), p = valassz([20, 25, 50]), uj = ar * (100 + p) / 100; return N(`A jegyár ${p}%-kal nőtt, így most ${uj} Ft. Mennyi volt az eredeti ár?`, [["Eredeti ár:", ar, "Ft"]], `Az új ár az eredeti ${100 + p}%-a. Ha x az eredeti ár: ${szamSzoveg((100 + p) / 100)} · x = ${uj} → x = ${ar} Ft. Csapda: aki az ${uj}-ból vonja le a ${p}%-ot, rossz eredményt kap (${uj * (100 - p) / 100} Ft)!`); },
+        () => { const ar = valassz([800, 1200, 1500, 2000, 2500]), p = valassz([20, 25, 50]), uj = ar * (100 + p) / 100; return N(`A jegyár ${p}%-kal nőtt, így most ${uj} Ft. Mennyi volt az eredeti ár?`, [["Eredeti ár:", ar, "Ft"]], `Az új ár az eredeti ${100 + p}%-a. Ha x az eredeti ár: ${szamSzoveg((100 + p) / 100)} · x = ${uj} → x = ${ar} Ft. Csapda: aki az új árból vonja le a ${p}%-ot, rossz eredményt kap (${szamSzoveg(uj * (100 - p) / 100)} Ft)!`); },
     ],
     3: [
         () => { const [m, p, q] = valassz([[200, 10, 5], [40, 20, 10], [150, 20, 12], [300, 6, 4], [100, 15, 10]]); const so = m * p / 100, ossz = so * 100 / q; return N(`Hány gramm vizet kell ${m} g ${p}%-os sóoldathoz önteni, hogy ${q}%-os oldatot kapjunk?`, [["Só az oldatban:", so, "g"], ["Az új oldat tömege:", ossz, "g"], ["Hozzáöntendő víz:", ossz - m, "g"]], `A só mennyisége nem változik: ${m} · ${p}% = ${so} g. Az új oldatban ez ${q}%, tehát az új oldat tömege ${so} : ${q / 100} = ${ossz} g. Víz: ${ossz} − ${m} = ${ossz - m} g.`); },

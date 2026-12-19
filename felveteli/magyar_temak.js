@@ -172,8 +172,8 @@ const HELYESIRAS = {
             "Helyesen: folyóparton (ly), gólya (ly), két kacsa (számnév után egyes szám!), Magyarország (országnév nagybetűvel)."),
         JELOL("Kattints a <b>hibásan írt</b> szavakra! (4 hiba van)", "A kémiaórán a tanár elmondta, hogy a {{hidrogén peroxid}} bomlásakor oxigén keletkezik. A kísérlet nagyon látványos volt. Utána mindenki {{le írta}} a füzetébe az {{egyenlletet}}, és rajzot {{készítet}} a habról.",
             "Helyesen: hidrogén-peroxid (a vegyületnév kötőjeles), leírta (az igével egybeírt igekötő), egyenletet, készített. A „rajzot” helyes volt – ha rákattintottál, az hibának számít."),
-        V("Melyik mondatban van helyesen az igekötő?", ["Holnap meg fogom írni a házi feladatot.", "Holnap megfogom írni a házi feladatot.", "Holnap meg fogom-írni a házi feladatot.", "Holnap fogom megírni a házifeladatot."],
-            "Ha az igekötő elválik az igétől (meg fogom írni), külön írjuk. A „házifeladat” egybeírva hibás.")
+        V("Melyik mondatban van helyesen írva az igekötő?", ["Holnap meg fogom írni a házi feladatot.", "Holnap megfogom írni a házi feladatot.", "Holnap fogom meg írni a házi feladatot.", "Holnap fogom írni a házi feladatot."],
+            "Ha az igekötő elválik az igétől (meg fogom írni), külön írjuk; ha közvetlenül az ige előtt áll, egybe (Holnap fogom megírni – ez is helyes lenne, csak a „holnap” szót hangsúlyozza). A „megfogom írni” hibás: a meg itt az írni igéhez tartozik, nem a fogomhoz (a „megfogom” azt jelentené: kézzel megfogom). A „fogom meg írni” sorrend nem létezik. A „Holnap fogom írni…” mondat nyelvtanilag rendben van, de <b>nincs benne igekötő</b>, így nem felel a kérdésre – figyelj arra is, mit kérdez pontosan a feladat!")
     ]
 };
 

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Felvételi gyakorló – tanári áttekintés</title>
+    <link rel="stylesheet" href="../style.css?v=4">
+    <link rel="stylesheet" href="felveteli.css?v=4">
+    <style>
+        body.felveteli { max-width: 1100px; }
+        .szuro { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; position: sticky; top: 52px; z-index: 50; background: var(--bg-color); padding: 10px 0; border-bottom: 2px solid var(--border-light); }
+        .szuro select, .szuro input[type=search] { padding: 6px 8px; font-size: .95rem; border-radius: 5px; border: 1px solid var(--border-dark); background: var(--raw-box-bg); color: var(--text); }
+        .t-fejlec { background: var(--primary); color: #fff; padding: 6px 12px; border-radius: 6px; margin: 26px 0 10px; }
+        .t-kartya { background: var(--card-bg); border: 1px solid var(--border-light); border-left: 5px solid var(--secondary); border-radius: 6px; padding: 10px 14px; margin: 10px 0; text-align: left; }
+        .t-meta { font-size: .8em; color: var(--border-dark); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .t-azon { font-family: Consolas, monospace; background: var(--inline-code-bg); padding: 1px 6px; border-radius: 4px; color: var(--text); }
+        .t-gen { background: #f1c40f; color: #333; border-radius: 10px; padding: 0 8px; }
+        .t-kerdes { font-weight: bold; margin: 6px 0; }
+        .t-opciok { margin: 4px 0 4px 0; padding-left: 0; list-style: none; }
+        .t-opciok li { padding: 2px 6px; margin: 2px 0; border-radius: 4px; }
+        .t-opciok li.jo { background: rgba(46, 204, 113, .22); font-weight: bold; }
+        .t-opciok li.jo::before { content: "✔ "; color: #27ae60; }
+        .t-opciok li.rossz::before { content: "✘ "; color: #c0392b; opacity: .6; }
+        .t-jo { background: rgba(46, 204, 113, .3); font-weight: bold; border-radius: 3px; padding: 0 4px; }
+        .t-rossz { color: var(--border-dark); font-size: .85em; margin-left: 3px; }
+        .t-magy { font-size: .88em; border-top: 1px dashed var(--border-light); margin-top: 6px; padding-top: 4px; color: var(--text); opacity: .85; }
+        .t-szoveg { font-size: .9em; max-height: 260px; overflow: auto; }
+        .ujra { font-size: .8rem; padding: 2px 8px; cursor: pointer; border-radius: 4px; border: 1px solid var(--border-dark); background: var(--gomb-bg); color: var(--text); }
+        .rejtve { display: none; }
+        @media print { .szuro, .ujra, .top-nav, #theme-toggle { display: none !important; } .t-kartya { break-inside: avoid; } }
+    </style>
+    <script>window.FV_TANARI = true;</script>
+    <script src="../script.js?v=4"></script>
+    <script src="figura.js?v=1"></script>
+    <script src="felveteli.js?v=5"></script>
+</head>
+<body class="felveteli">
+<h2>🧑‍🏫 Felvételi gyakorló – tanári áttekintés</h2>
+<div class="intro">
+    <p>Itt egyben látod az összes feladatot, a <b>helyes választ zölddel</b> kiemelve. A gyakorlóban a válaszlehetőségek sorrendje minden körben keveredik, itt az eredeti sorrend látszik.
+    A <span class="t-gen">🎲 generált</span> feladatok minden körben új számokat (szavakat) sorsolnak – a „🎲 új példa” gombbal többet is megnézhetsz belőlük.</p>
+    <p>A feladatok azonosítója (pl. <span class="t-azon">helyesiras3-6</span>) ugyanaz, mint ami a táblázat <b>Napló</b> lapján, a „Hibás feladatok” oszlopban szerepel – így visszakeresheted, kinek melyik feladat nem ment.
+    (A „~” jel a Naplóban azt jelenti, hogy a feladat részben volt jó.)</p>
+    <p class="halvany">Ez az oldal nincs a menüben. Nyomtatható is (Ctrl+P): a szűrők és gombok nyomtatáskor eltűnnek.</p>
+</div>
+<div class="szuro">
+    <select id="oldal-v"><option value="magyar">✍️ Magyar</option><option value="matek">🔢 Matek</option></select>
+    <select id="keszseg-v"><option value="">minden készség</option></select>
+    <select id="szint-v"><option value="">minden szint</option><option>1</option><option>2</option><option>3</option></select>
+    <input type="search" id="kereso" placeholder="keresés a szövegben…">
+    <label><input type="checkbox" id="magy-v" checked> magyarázatok</label>
+    <span id="darab" class="halvany"></span>
+</div>
+<div id="lista"></div>
+<button id="theme-toggle" title="Sötét/Világos mód">🌙</button>
+
+<script>
+const param = new URLSearchParams(location.search);
+const OLDAL = param.get("oldal") === "matek" ? "matek" : "magyar";
+document.getElementById("oldal-v").value = OLDAL;
+document.getElementById("oldal-v").addEventListener("change", e => { location.search = "?oldal=" + e.target.value; });
+document.body.classList.add(OLDAL === "matek" ? "theme-matek" : "theme-magyar");
+// a feladatfájlok betöltése sorrendben
+const fajlok = OLDAL === "matek" ? ["matek_feladatok.js?v=4", "matek_temak.js?v=2"] : ["magyar_feladatok.js?v=5", "magyar_temak.js?v=3"];
+(function betolt(i) {
+    if (i >= fajlok.length) return indit();
+    const s = document.createElement("script"); s.src = fajlok[i]; s.onload = () => betolt(i + 1); document.head.appendChild(s);
+})(0);
+
+const st = x => String(x ?? "");
+function feladatHTML(f) {
+    let h = "";
+    if (f.idezet) h += `<div class="idezet">${f.idezet}</div>`;
+    if (f.tipus === "valaszt" || f.tipus === "tobb") {
+        const jo = f.tipus === "valaszt" ? [f.helyes] : f.helyes;
+        h += `<ul class="t-opciok">${f.opciok.map((o, i) => `<li class="${jo.includes(i) ? "jo" : "rossz"}">${o}</li>`).join("")}</ul>`;
+        if (f.tipus === "tobb") h = `<div class="halvany">több jó válasz</div>` + h;
+    } else if (f.tipus === "lyukas") {
+        let s = f.szoveg;
+        f.resek.forEach((r, i) => { s = s.replace(`[[${i}]]`, `<span class="t-jo">${r.opciok[r.helyes]}</span><span class="t-rossz">(${r.opciok.filter((_, j) => j !== r.helyes).join(" / ")})</span>`); });
+        h += `<div class="lyukas">${s}</div>`;
+    } else if (f.tipus === "beir") {
+        let s = f.szoveg;
+        f.resek.forEach((r, i) => { s = s.replace(`[[${i}]]`, `<span class="t-jo">${r.helyes.join(" / ")}</span>`); });
+        h += `<div class="lyukas">${s}</div>${f.kisNagy === false ? '<div class="halvany">kis- és nagybetű nem számít</div>' : ""}`;
+    } else if (f.tipus === "jelol") {
+        h += `<div class="jelolo-szoveg">${f.szoveg.replace(/\{\{([^}]+)\}\}/g, '<span class="t-jo">$1</span>')}</div>`;
+    } else if (f.tipus === "sorrend") {
+        h += `<ol>${f.elemek.map(e => `<li>${e}</li>`).join("")}</ol>`;
+    } else if (f.tipus === "szam") {
+        h += `<ul class="t-opciok">${f.mezok.map(m => `<li class="jo">${m.cimke || "válasz:"} ${m.kiir ?? szamSzoveg(m.helyes)} ${m.egyseg || ""}${m.tures != null && m.tures < 1e-6 ? ' <span class="halvany">(pontos érték kell)</span>' : ""}</li>`).join("")}</ul>`;
+    } else if (f.tipus === "merleg") {
+        h += `<p>${egyenletHTML(oldal(f.bal), oldal(f.jobb))} &nbsp;→&nbsp; <span class="t-jo">x = ${f.megoldas}</span> <span class="halvany">(${f.optimalis} lépésből megoldható; legfeljebb ${f.optimalis + 1} lépés = 2 pont, több lépés = 1 pont)</span></p>`;
+    } else if (f.tipus === "sajat") {
+        h += `<div class="halvany">Saját szavas válasz – a gép csak a hosszát nézi (legalább ${f.minHossz || 30} karakter), a szöveg a Naplóba kerül.</div><div class="idezet">${f.minta}</div><ul>${(f.ellenorzo || []).map(e => `<li>${e}</li>`).join("")}</ul>`;
+    }
+    if (f.magyarazat) h += `<div class="t-magy">💡 ${f.magyarazat}</div>`;
+    return h;
+}
+function kartya(f, gen, ujraFn) {
+    const d = document.createElement("div");
+    d.className = "t-kartya";
+    d.dataset.kereso = (st(f.kerdes) + " " + st(f.idezet) + " " + st(f.szoveg) + " " + JSON.stringify(f.opciok || f.resek || f.elemek || "")).replace(/<[^>]+>/g, " ").toLowerCase();
+    d.innerHTML = `<div class="t-meta"><span class="t-azon">${f.azon}</span><span>${f.tipus}</span>${gen ? '<span class="t-gen">🎲 generált</span>' : ""}${gen ? '<button class="ujra">🎲 új példa</button>' : ""}</div>
+        <div class="t-kerdes">${f.kerdes || ""}</div>${feladatHTML(f)}`;
+    if (gen) d.querySelector(".ujra").addEventListener("click", () => { const uj = ujraFn(); d.replaceWith(...uj); szur(); });
+    return d;
+}
+function indit() {
+    const kv = document.getElementById("keszseg-v");
+    GYAKORLO.keszsegek.forEach(k => kv.insertAdjacentHTML("beforeend", `<option value="${k.id}">${k.nev}</option>`));
+    const lista = document.getElementById("lista");
+    GYAKORLO.keszsegek.forEach(k => [1, 2, 3].forEach(sz => {
+        const blokk = document.createElement("div");
+        blokk.dataset.k = k.id; blokk.dataset.sz = sz; blokk.className = "t-blokk";
+        blokk.innerHTML = `<h3 class="t-fejlec">${k.nev} – ${sz}. szint</h3>`;
+        if (OLDAL === "magyar" && k.id === "szovegertes") {
+            OLVASMANYOK[sz].forEach(o => {
+                blokk.insertAdjacentHTML("beforeend", `<details class="t-kartya"><summary>📖 ${o.cim} <span class="t-azon">${o.id}</span></summary><div class="t-szoveg">${o.html}</div></details>`);
+                o.kerdesek.forEach((q, i) => blokk.appendChild(kartya({ ...q, azon: `${o.id}-${i + 1}` }, false)));
+            });
+        } else {
+            const bank = (OLDAL === "matek" ? MATEK_BANK : MAGYAR_BANK)[k.id][sz];
+            bank.forEach((elem, i) => {
+                const azon = `${k.id}${sz}-${i + 1}`;
+                const gen = typeof elem === "function";
+                const keszit = () => {
+                    let t = typeof elem === "function" ? elem() : elem;
+                    t = Array.isArray(t) ? t : [t];
+                    t = t.map(x => typeof x === "function" ? x() : x);
+                    const ki = [];
+                    const latott = new Set();
+                    t.forEach((f, j) => {
+                        if (f.szovegBlokk && !latott.has(f.szovegBlokk.id)) { latott.add(f.szovegBlokk.id); const d = document.createElement("details"); d.className = "t-kartya"; d.open = true; d.innerHTML = `<summary>📄 ${f.szovegBlokk.cim || "Szöveg"}</summary><div class="t-szoveg">${f.szovegBlokk.html}</div>`; ki.push(d); }
+                        ki.push(kartya({ ...f, azon: azon + (t.length > 1 ? "abc"[j] : "") }, gen, keszit));
+                    });
+                    return ki;
+                };
+                keszit().forEach(e => blokk.appendChild(e));
+            });
+        }
+        lista.appendChild(blokk);
+    }));
+    ["keszseg-v", "szint-v", "kereso", "magy-v"].forEach(id => document.getElementById(id).addEventListener("input", szur));
+    szur();
+}
+function szur() {
+    const k = document.getElementById("keszseg-v").value, sz = document.getElementById("szint-v").value;
+    const q = document.getElementById("kereso").value.trim().toLowerCase();
+    const magy = document.getElementById("magy-v").checked;
+    let db = 0;
+    document.querySelectorAll(".t-blokk").forEach(b => {
+        const lathato = (!k || b.dataset.k === k) && (!sz || b.dataset.sz === sz);
+        b.classList.toggle("rejtve", !lathato);
+        if (!lathato) return;
+        let van = 0;
+        b.querySelectorAll(".t-kartya[data-kereso]").forEach(c => { const ok = !q || c.dataset.kereso.includes(q); c.classList.toggle("rejtve", !ok); if (ok) { van++; db++; } });
+        b.classList.toggle("rejtve", q && !van);
+    });
+    document.querySelectorAll(".t-magy").forEach(m => m.classList.toggle("rejtve", !magy));
+    document.getElementById("darab").textContent = db + " feladat";
+}
+</script>
+</body>
+</html>
